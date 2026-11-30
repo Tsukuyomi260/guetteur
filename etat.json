@@ -3,6 +3,7 @@
     "106630:jouable": "2026-11-24T17:34:13Z",
     "106782:jouable": "2026-11-28T12:01:57Z",
     "107169:preparer": "2026-11-25T01:34:21Z",
+    "107503:jouable": "2026-11-30T15:25:28Z",
     "107511:preparer": "2026-11-20T18:41:56Z",
     "107578:preparer": "2026-11-26T20:29:35Z",
     "107597:preparer": "2026-11-20T18:41:56Z",
@@ -173,16 +174,6 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 2,
-      "recommande": false
-    },
-    "108228": {
-      "assignes": [
-        "Julesssss",
-        "linhvovan29546"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 4,
       "recommande": false
     },
     "108280": {
