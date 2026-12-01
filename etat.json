@@ -1,5 +1,6 @@
 {
   "deja_signale": {
+    "106266:preparer": "2026-12-01T05:59:00Z",
     "106630:jouable": "2026-11-24T17:34:13Z",
     "106782:jouable": "2026-11-28T12:01:57Z",
     "107169:preparer": "2026-11-25T01:34:21Z",
@@ -48,7 +49,10 @@
     "108264:preparer": "2026-11-28T19:54:31Z",
     "108280:preparer": "2026-11-30T04:10:34Z",
     "108281:preparer": "2026-11-30T04:10:34Z",
-    "108282:preparer": "2026-11-30T04:10:34Z"
+    "108282:preparer": "2026-11-30T04:10:34Z",
+    "108386:preparer": "2026-12-01T05:59:00Z",
+    "108408:preparer": "2026-12-01T05:59:00Z",
+    "108409:preparer": "2026-12-01T05:59:00Z"
   },
   "suivis": {
     "107169": {
@@ -129,7 +133,7 @@
       ],
       "ferme": false,
       "help_wanted": true,
-      "propositions": 24,
+      "propositions": 25,
       "recommande": false
     },
     "107862": {
@@ -169,7 +173,8 @@
     "108219": {
       "assignes": [
         "Krishna2323",
-        "dukenv0307"
+        "dukenv0307",
+        "pecanoro"
       ],
       "ferme": false,
       "help_wanted": false,
@@ -194,6 +199,25 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 4,
+      "recommande": false
+    },
+    "108386": {
+      "assignes": [
+        "QichenZhu",
+        "neerajbachani"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
+    "108408": {
+      "assignes": [
+        "abdulrahuman5196"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
       "recommande": false
     }
   }

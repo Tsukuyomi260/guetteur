@@ -1,0 +1,50 @@
+{
+  "numero": 108386,
+  "repo": "Expensify/App",
+  "titre": "[$175] LHN - Add chip disappears for an empty report after submitting another report",
+  "lien": "https://github.com/Expensify/App/issues/108386",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "QichenZhu",
+    "neerajbachani"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "## Problem\nThe **Add** chip disappears from the submitter's workspace chat in the left-hand navigation (LHN) after submitting an expense report, even though a separate empty report remains available for adding expenses.\n\n**Issue reported by:** `neerajbachani`\n**Version / staging / production:** Not specified in the original report. The reporter [confirmed it still reproduced on November 21](https://github.com/Expensify/App/issues/102525#issuecomment-7061453391).\n\n## Action Performed\n**Preconditions:** Use a workspace with manual submission and a submitter whose approver is a different user, so an Approve chip does not mask the result.\n\n1. As the submitter, create an expense without submitting it.\n2. Create a separate empty report in the same workspace chat.\n3. Submit the report containing the expense.\n4. Check the workspace chat's row in the LHN as the submitter.\n\n## Expected Result\nThe workspace chat continues to display the **Add** chip because the submitter can still add expenses to the remaining empty report.\n\n## Actual Result\nThe empty report remains, but the **Add** chip is no longer visible in the LHN.\n\n## Screenshots / Videos\n[Original reproduction video](https://github.com/user-attachments/assets/593bd9a1-d283-490f-8379-59ef4bace9f7)\n\n[Later reproduction video](https://github.com/user-attachments/assets/f1752a62-cd1c-4d7c-adab-9aaa1e268995)\n\n## Context\n- [Original report](https://github.com/Expensify/App/issues/102525#issuecomment-7040446273).\n- [Reporter’s explanation and proposed approach](https://github.com/Expensify/App/issues/102525#issuecomment-7061453391) — not independently verified here.\n- This is a separate follow-up to [To do - The employee held report displays in To do tab](https://github.com/Expensify/App/issues/102525), not the same held-report symptom.\n- Related closed issue: [LHN shows a green dot instead of an Add badge for an empty report](https://github.com/Expensify/App/issues/105103). This follow-up concerns the chip disappearing after submitting a sibling report.\n\n## Assignment and Budget\n- Contributor: `neerajbachani`\n- Contributor+ reviewer: `QichenZhu`\n- Issue price: **$175**, [authorized by mallenexpensify](https://github.com/Expensify/App/issues/102525#issuecomment-7286121391).\n- [Request to create and assign this follow-up](https://github.com/Expensify/App/issues/102525#issuecomment-7297959265).\n\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022127581944556223917\">https://www.upwork.com/jobs/~022127581944556223917</a></li>\n        <li>Upwork Job ID: 2127581944556223917</li>\n        <li>Last Price Increase: 2026-12-01</li>\n    </ul>\n</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-01T01:53:55Z",
+      "texte": "Current assignee @QichenZhu is eligible for the External assigner, not assigning anyone new."
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-01T01:54:01Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022127581944556223917"
+    },
+    {
+      "auteur": "neerajbachani",
+      "date": "2026-12-01T02:16:05Z",
+      "texte": "Hi @QichenZhu, I'll have the PR ready by tomorrow."
+    },
+    {
+      "auteur": "QichenZhu",
+      "date": "2026-12-01T02:18:36Z",
+      "texte": "@MelvinBot, could you assign @neerajbachani here per [this comment](https://github.com/Expensify/App/issues/102525#issuecomment-7286121391)?"
+    },
+    {
+      "auteur": "MelvinBot",
+      "date": "2026-12-01T02:21:08Z",
+      "texte": "Assigned `neerajbachani`, keeping you assigned as well.\n\n\n---\n_[view run](https://github.com/Expensify/melvin/actions/runs/46560089043)_\n"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-01T05:59:00Z"
+}
