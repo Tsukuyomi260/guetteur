@@ -62,13 +62,12 @@
   "suivis": {
     "106265": {
       "assignes": [
-        "cead22",
         "jayeshmangwani",
         "roryabraham"
       ],
       "ferme": false,
-      "help_wanted": false,
-      "propositions": 1,
+      "help_wanted": true,
+      "propositions": 11,
       "recommande": false
     },
     "107169": {
@@ -100,16 +99,6 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 3,
-      "recommande": false
-    },
-    "107642": {
-      "assignes": [
-        "Julesssss",
-        "jayeshmangwani"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 1,
       "recommande": false
     },
     "107644": {
@@ -148,19 +137,6 @@
       "ferme": false,
       "help_wanted": true,
       "propositions": 29,
-      "recommande": false
-    },
-    "107862": {
-      "assignes": [
-        "JS00001",
-        "ShridharGoel",
-        "TaduJR",
-        "heyjennahay",
-        "pecanoro"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 0,
       "recommande": false
     },
     "107966": {
@@ -212,7 +188,7 @@
       ],
       "ferme": false,
       "help_wanted": true,
-      "propositions": 20,
+      "propositions": 25,
       "recommande": false
     },
     "108386": {
@@ -231,7 +207,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 2,
+      "propositions": 3,
       "recommande": false
     },
     "108581": {
@@ -250,7 +226,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 0,
+      "propositions": 1,
       "recommande": false
     },
     "108592": {
