@@ -1,0 +1,131 @@
+{
+  "numero": 106265,
+  "repo": "Expensify/App",
+  "titre": "[$175] $175 - Bill - System message does not match when copied",
+  "lien": "https://github.com/Expensify/App/issues/106265",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Engineering",
+    "Daily",
+    "Bug",
+    "ExpensifyHelp"
+  ],
+  "assignes": [
+    "cead22",
+    "jayeshmangwani",
+    "roryabraham"
+  ],
+  "plateformes": [
+    "Android: App",
+    "iOS: App",
+    "Windows: Chrome",
+    "MacOS: Chrome Safari"
+  ],
+  "corps": "If you haven’t already, check out our [contributing guidelines](https://github.com/Expensify/ReactNativeChat/blob/main/contributingGuides/CONTRIBUTING.md) for onboarding. To join our Slack channel, fill out [this form](https://forms.gle/Q7hnhUJPnQCK7Fe56).\n___\n\n**Version Number:** 9.5.33-0\n**Reproducible in staging?:** Yes\n**Reproducible in production?:** N/A - new feature, doesn't exist in prod\n**If this was caught during regression testing, add the test name, ID and link from BrowserStack:** https://github.com/Expensify/App/pull/105967\n**Email or phone of affected tester (no customers):** applausetester@applause.expensifail.com\n**Issue reported by:** Applause Internal Team\n**Bug source:** Exploratory - Significant User Experience Deterioration\n**Device used:** Mac 26.5 / Chrome\n**App Component:** Money Requests\n\n## Action Performed:\nPrecondition:\n- Enable newDotBillPay beta.\n- Use applausetester+billpay@applause.expensifail.com account to send a bill to applausetester@applause.expensifail.com\n- Perform the steps below as bill receiver applausetester@applause.expensifail.com\n\n\n1. Go to staging.expensify.com\n2. Open the bill on Reports tab.\n3. Copy report ID.\n4. Go to staging.new.expensify.com\n5. Go to self DM.\n6. Paste the link https://staging.new.expensify.com/r/<bill report ID>.\n7. Click on the link.\n8. Right click on system message \"created this bill on behalf of Main Applause QA\" > Copy message.\n9. Paste the message.\n10. Right click on system message \"sent this bill to Main Applause QA\" > Copy message.\n11. Paste the message.\n\n## Expected Result:\nThe copied message should match the system message.\n\n## Actual Result:\nThe copied message does not match the system message.\n\n\"created this bill on behalf of Main Applause QA\" when copied, shows \"applausetester+billpay@applause.expensifail.com created this bill on behalf of you\".\n\n \"sent this bill to Main Applause QA\" when copied, shows \"submitted\".\n\n## Workaround:\nUnknown\n\n## Platforms:\n- [x] Android: App\n- [ ] Android: mWeb Chrome\n- [x] iOS: App\n- [ ] iOS: mWeb Safari\n- [ ] iOS: mWeb Chrome\n- [x] Windows: Chrome\n- [x] MacOS: Chrome Safari\n\n## Screenshots/Videos\n\nhttps://github.com/user-attachments/assets/cd876aaf-7b15-4863-af29-462f583d1d1c\n\n[View all open jobs on GitHub](https://github.com/Expensify/App/issues?q=is%3Aopen+is%3Aissue+label%3A%22Help+Wanted%22)\n\n\n> **Applause Internal Information**\n> Exported by: Julia Ponikarchuk\n> Bug ID: 7307168\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022127931771126025478\">https://www.upwork.com/jobs/~022127931771126025478</a></li>\n        <li>Upwork Job ID: 2127931771126025478</li>\n        <li>Last Price Increase: 2026-12-02</li>\n    </ul>\n</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "applause-bot[bot]",
+      "date": "2026-11-06T21:34:00Z",
+      "texte": "While Applause doesn't embed attachments for this bug, here are the links for quick view:\nhttps://platform.applause.com/services/links/v1/external/8837f5312cc6ae11c3b0d207955352db96248247526aebf16536a569323cf607"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-11-06T21:34:05Z",
+      "texte": "You have been assigned to this deploy blocker because you recently merged this PR: https://github.com/Expensify/App/pull/105967"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-11-06T21:34:12Z",
+      "texte": "@roryabraham you have been assigned to this deploy blocker because you reviewed the offending PR: https://github.com/Expensify/App/pull/105967"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-11-06T21:34:15Z",
+      "texte": "@cead22 you have been assigned to this deploy blocker because you authored the offending PR: https://github.com/Expensify/App/pull/105967"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-11-06T21:34:16Z",
+      "texte": "💬 A slack conversation has been started in [#expensify-open-source](https://expensify.slack.com/archives/C01GTK53T8Q/p1794000856016869)"
+    },
+    {
+      "auteur": "github-actions[bot]",
+      "date": "2026-11-06T21:34:17Z",
+      "texte": ":wave: Friendly reminder that deploy blockers are time-sensitive ⏱ issues! [Check out the open \\`StagingDeployCash\\` deploy checklist](https://github.com/Expensify/App/issues?q=is%3Aopen+is%3Aissue+label%3AStagingDeployCash) to see the list of PRs included in this release, then work quickly to do one of the following:\n\n1. Identify the pull request that introduced this issue and revert it.\n2. Find someone who can quickly fix the issue.\n3. Fix the issue yourself."
+    },
+    {
+      "auteur": "MelvinBot",
+      "date": "2026-11-06T21:42:06Z",
+      "texte": "🤖 Web test steps verification results: ❌ fail\n\nBlocked on dev NewDot web: the handed-off session displayed a blank page, so clipboard behavior could not be verified.\n\nThe deploy-blocker investigation found divergent rendering and copying paths introduced by [Show separate creation and submission history for bills and linked invoices](https://github.com/Expensify/App/pull/105815): [BillPayHistoryContent.tsx:25–64](https://github.com/Expensify/App/blob/0dc7cb4bf5d20b1a29a04245ae0f8b7581d4bf06/src/pages/inbox/report/actionContents/BillPayHistoryContent.tsx#L25-L64) generates the displayed message, while copying uses [generic submission text](https://github.com/Expensify/App/blob/5ee4f935d902ab1d21364c23d8038bff1771e82a/src/pages/inbox/report/ContextMenu/ContextMenuActions.tsx#L1387-L1405) (“submitted”) or [stored-content fallback](https://github.com/Expensify/App/blob/5ee4f935d902ab1d21364c23d8038bff1771e82a/src/pages/inbox/report/ContextMenu/ContextMenuActions.tsx#L1660-L1665) for creation; **recommend rolling forward with a shared Bill Pay message formatter rather than reverting the [initially suspected PR](https://github.com/Expensify/App/pull/105967)**, whose changes do not repair this copy path, although the exact email/“you” payload remains unverified.\n\n<img src=\"https://melvinbot-assets.exops.io/bill-pay-prerequisite-a8780d8e-65eb-4ae0-b624-34585c003484.png\" alt=\"Blank dev NewDot page in the provided session\" height=\"360\">\n\n| Step | Status |\n|------|--------|\n| <details><summary>Open a received Bill Pay bill via report link</summary>The provided session remained blank; snapshots returned zero nodes and waiting for Inbox timed out, preventing confirmation of beta access or a received bill.<br><img src=\"https://melvinbot-assets.exops.io/bill-pay-prerequisite-a8780d8e-65eb-4ae0-b624-34585c003484.png\" alt=\"Blank dev NewDot page in the provided session\" height=\"360\"></details> | ⚠️ |\n| <details><summary>Copied “created this bill on behalf of …” matches displayed message</summary>Blocked: bill and target message were inaccessible.</details> | ⚠️ |\n| <details><summary>Copied “sent this bill to …” matches displayed message</summary>Blocked: bill and target message were inaccessible.</details> | ⚠️ |\n\n\n---\n_[view run](https://github.com/Expensify/melvin/actions/runs/42297790592)_\n"
+    },
+    {
+      "auteur": "roryabraham",
+      "date": "2026-11-06T23:47:17Z",
+      "texte": "Demoting. Bills are behind a beta"
+    },
+    {
+      "auteur": "zaidrain06",
+      "date": "2026-11-07T15:01:40Z",
+      "texte": "## Proposal\n\n### Please re-state the problem that we are trying to solve in this issue.\nWhen viewing a Bill report (or an Invoice report linked to a bill) under the `newDotBillPay` beta and right-clicking to **Copy message** on the Bill Pay history system messages:\n- Copying `\"created this bill on behalf of Main Applause QA\"` copies `\"applausetester+billpay@applause.expensifail.com created this bill on behalf of you\"` (the raw backend message text) instead of the displayed message.\n- Copying `\"sent this bill to Main Applause QA\"` copies `\"submitted\"` instead of the displayed message.\n\n### What is the root cause of that problem?\n1. PR `#105815` introduced custom rendering for Bill Pay creation and submission actions (`CREATED`, `SUBMITTED`, and `SUBMITTED_AND_CLOSED` when `isBillPayHistoryAction(action, report, isInvoiceLinkedToBill)` is true) via `src/pages/inbox/report/actionContents/BillPayHistoryContent.tsx` (lines 27-65). `BillPayHistoryContent` formats the message using:\n   - `translate('billPay.invoiceCreated', {sender: participant})` / `translate('billPay.billCreated', {sender: participant})` for `CREATED` actions, and\n   - `translate('billPay.invoiceSubmitted', {receiver: participant})` / `translate('billPay.billSubmitted', {receiver: participant})` for `SUBMITTED` / `SUBMITTED_AND_CLOSED` actions.\n2. However, the **Copy message** handler in `src/pages/inbox/report/ContextMenu/ContextMenuActions.tsx` was not updated to handle `isBillPayHistoryAction`:\n   - For `SUBMITTED` / `SUBMITTED_AND_CLOSED` actions, `ContextMenuActions.tsx` (lines 1388-1406) unconditionally hits the generic expense submission branch and copies `translate('iou.submitted', getOriginalMessage(reportAction)?.message)` (`\"submitted\"`).\n   - For `CREATED` actions, `ContextMenuActions.tsx` falls all the way through to the generic `content` / `messageText` fallback (lines 1660-1665), which copies `getActionHtml(reportAction)` / `getReportActionMessageText(reportAction)` — i.e., the raw backend `reportAction.message[0].text` (`\"<email> created this bill on behalf of you\"`).\n\n### What changes do you think we should make in order to solve the problem?\n1. Extract a pure helper function `getBillPayHistoryActionMessage` in `src/libs/BillPayReportActionUtils.ts` (shared by both `BillPayHistoryContent.tsx` and `ContextMenuActions.tsx`):\n   ```ts\n   function getBillPayHistoryActionMessage({\n       translate,\n       formatPhoneNumber,\n       report,\n       reportActions,\n       reportAction,\n       personalDetails,\n   }: {\n       translate: LocaleContextProps['translate'];\n       formatPhoneNumber: LocaleContextProps['formatPhoneNumber'];\n       report: OnyxEntry<Report>;\n       reportActions: OnyxEntry<ReportActions>;\n       reportAction: OnyxEntry<ReportAction>;\n       personalDetails: OnyxEntry<PersonalDetailsList>;\n   }): string {\n       const isInvoice = report?.type === CONST.REPORT.TYPE.INVOICE;\n       const historyParticipant = reportAction?.reportActionID\n           ? getBillPayHistoryParticipantSelector(reportActions, reportAction.reportActionID)\n           : undefined;\n       const isCreatedAction = historyParticipant?.isCreatedAction ?? reportAction?.actionName === CONST.REPORT.ACTIONS.TYPE.CREATED;\n       const senderAccountID = isInvoice ? report?.ownerAccountID : report?.billSenderAccountID;\n       const receiverAccountID = isInvoice ? report?.managerID : report?.ownerAccountID;\n       const participantAccountID = isCreatedAction\n           ? senderAccountID\n           : (historyParticipant?.receiverAccountID ?? receiverAccountID);\n       const participant = temporaryGetDisplayNameOrDefault({\n           passedPersonalDetails: participantAccountID ? personalDetails?.[participantAccountID] : undefined,\n           defaultValue: formatPhoneNumber((isCreatedAction ? historyParticipant?.senderLogin : historyParticipant?.receiverLogin) ?? ''),\n           translate,\n           formatPhoneNumber,\n       });\n       if (isCreatedAction) {\n           return isInvoice\n               ? translate('billPay.invoiceCreated', {sender: participant})\n               : translate('billPay.billCreated', {sender: participant});\n       }\n       return isInvoice\n           ? translate('billPay.invoiceSubmitted', {receiver: participant})\n           : translate('billPay.billSubmitted', {receiver: participant});\n   }\n   ```\n2. In `src/pages/inbox/report/ContextMenu/BaseReportActionContextMenu.tsx` and `ContextMenuActions.tsx`:\n   - Pass `reportNameValuePairs` (or `isInvoiceLinkedToBill = isLinkedToBillSelector(reportNameValuePairs)`) in the `ContextMenuActionPayload`.\n   - Before the generic `SUBMITTED` / `SUBMITTED_AND_CLOSED` branch in `ContextMenuActions.tsx` (around line 1387), check `if (isBillPayHistoryAction(reportAction, originalReport ?? report, isInvoiceLinkedToBill))` and call `Clipboard.setString(getBillPayHistoryActionMessage({translate, formatPhoneNumber, report: originalReport ?? report, reportActions: originalReportActions ?? reportActions, reportAction, personalDetails}))`.\n3. Reuse the same formatting logic in `BillPayHistoryContent.tsx` so rendered text and copied clipboard text can never diverge.\n\n### What alternative solutions did you explore? (Optional)\nWe considered mutating `reportAction.message` in an Onyx selector, but `BillPayHistoryContent` resolves participant display names dynamically from `personalDetails` and `report` (`billSenderAccountID` / `ownerAccountID` / `managerID`), so computing the string via a shared helper in `BillPayReportActionUtils.ts` is cleaner and matches existing system-message copy handlers in `ContextMenuActions.tsx`."
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-11-10T21:57:12Z",
+      "texte": "@cead22, @roryabraham Uh oh! This issue is overdue by 2 days. Don't forget to update your issues!"
+    },
+    {
+      "auteur": "roryabraham",
+      "date": "2026-11-11T06:31:29Z",
+      "texte": "No update on bills in NewDot from me. Focused on security issues and more critical backend issues for billpay"
+    },
+    {
+      "auteur": "roryabraham",
+      "date": "2026-11-16T23:12:51Z",
+      "texte": "No update"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-11-20T21:48:20Z",
+      "texte": "@cead22 @roryabraham this issue was created 2 weeks ago. Are we close to a solution? Let's make sure we're treating this as a top priority. Don't hesitate to create a thread in #expensify-open-source to align faster in real time. Thanks!"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-11-20T21:53:17Z",
+      "texte": "@cead22, @roryabraham Uh oh! This issue is overdue by 2 days. Don't forget to update your issues!"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-11-24T21:59:42Z",
+      "texte": "@cead22, @roryabraham 6 days overdue. This is scarier than being forced to listen to Vogon poetry!"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-11-26T21:50:27Z",
+      "texte": "@cead22, @roryabraham Now this issue is 8 days overdue. Are you sure this should be a Daily? Feel free to change it!"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-11-30T21:50:51Z",
+      "texte": "@cead22, @roryabraham 12 days overdue now... This issue's end is nigh!"
+    },
+    {
+      "auteur": "cead22",
+      "date": "2026-12-01T03:08:20Z",
+      "texte": "@zaidrain06, thanks for the proposal! The shared-formatter approach looks good. Could you update it to cover these points?\n\n- Resolve the report, report actions, and linked-invoice metadata from the action’s owning report consistently.\n- Keep the helper’s inputs narrow, preserving the renderer’s existing selectors and single-participant subscription.\n- Preserve highlighted-text copying and ensure HTML decoding matches the displayed message.\n- Add regression coverage for bills and linked invoices across all three action types, participant fallbacks, differing original/current report IDs, and unchanged ordinary expense/unlinked-invoice behavior.\n\nOnce the proposal is updated, we can review it again and, if everything looks good, assign the issue to you.\n\n_Reported by @cead22 via DM with MelvinBot._"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-02T01:03:59Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @jayeshmangwani (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-02T01:04:06Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022127931771126025478"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-02T01:54:42Z"
+}

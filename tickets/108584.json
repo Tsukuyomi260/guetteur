@@ -1,0 +1,54 @@
+{
+  "numero": 108584,
+  "repo": "Expensify/App",
+  "titre": "[$175] Inbox - Card expense stays as an unread Inbox row on web after it no longer needs action, until opened",
+  "lien": "https://github.com/Expensify/App/issues/108584",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "Krishna2323"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "Matt's AI agent:\n\n**Summary**\nA new Expensify Card expense showed as an unread row in the Inbox on web. The row stayed for hours, until I opened the report. Then it disappeared. A second client on the same account never showed the row. The report needs no action from me, so under the current code it must not be in the Inbox. As a result, the web row was stale.\n\n**Steps to reproduce**\n1. Use a workspace with automatic submit and an Expensify Card.\n2. Make a purchase with the card. Concierge posts \"Add your receipt\" on the expense.\n3. Forward the receipt email. Wait until the receipt merges with the card expense.\n4. On a web tab that was open during steps 2-3, look at Inbox > All.\n5. Click the expense row, then go back to the Inbox.\n6. On a second client that loads after step 3, look at Inbox > All.\n\n**Expected result**\nAfter the receipt merges, the expense needs no action, and no client shows it in the Inbox. All clients show the same Inbox and the same Unread count.\n\n**Actual result**\n- Step 4: \"$149.99 for Henckels\" shows as an unread row. Unread is 24.\n- Step 5: after I open the report and go back, the row disappears. Unread is 23.\n- Step 6: the row never shows. Unread is 23.\n\n**Platform**\nWeb (Chrome), and the macOS desktop web-app window (it reports `platform: 'web'`). App 9.5.55-6.\n\n**Details**\n- Expense report 5463785787863035, transaction thread 5301070395589515, workspace chat 4493749345829249, transaction 6866092646592424088.\n- Card expense created 2026-12-01 19:54:45 UTC (request `a634a53edc05b6a5-IAD`). Receipt merged 19:58:00 UTC.\n- Report data on both clients: GBR false, RBR false, nextStep `waitingForAutomaticSubmit`. The owner's `notificationPreference` is `\"\"`, which is hidden by design (`buildOptimisticExpenseReport`).\n- Likely cause (Unverified): the row entered the Inbox while the expense needed a receipt (19:54-19:58 UTC). `SidebarUtils.updateReportsToDisplayInLHN` recomputes only the reports in `updatedReportsKeys`. The change that removed the need for action did not trigger a recompute for this report.\n- Related, from the comments: workspace chats do not move up the Inbox when a new expense preview arrives, because REPORTPREVIEW does not update `lastVisibleActionCreated`.\n- Product question: must a new card expense show in the Inbox, or only in Spend?\n\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022127927553215420023\">https://www.upwork.com/jobs/~022127927553215420023</a></li>\n        <li>Upwork Job ID: 2127927553215420023</li>\n        <li>Last Price Increase: 2026-12-02</li>\n    </ul>\n</details>",
+  "melvin_confiance": "low",
+  "commentaires": [
+    {
+      "auteur": "mallenexpensify",
+      "date": "2026-12-02T00:38:49Z",
+      "texte": "Matt's AI agent:\n\nCorrection to the cause in the issue body. More checks show that the empty owner preference is by design:\n- The App creates expense reports with the owner set to `hidden` (`buildOptimisticExpenseReport`, `src/libs/ReportUtils.ts` near line 8818).\n- In my Onyx export, 26 of 62 workspace chats have REPORTPREVIEW actions newer than their `lastVisibleActionCreated`. In every case the sort date comes from an ADDCOMMENT or CREATED action, from 2023 to 2026. As a result, a new expense does not move its workspace chat up the Inbox.\n- My own workspace chat has 140 report previews, but it sorts as if its last activity was 2026-09-29.\n\nSo a new expense that needs no action does not show in the Inbox. It shows in Spend and inside the workspace chat.\n\nThe open bug is narrower: the Chrome tab showed \"$149.99 for Henckels\" as an unread row, and the row disappeared only after I opened the report. The desktop window never showed it. Likely cause (Unverified): the expense needed attention for about 3 minutes (no receipt), then the forwarded receipt merged at 19:58 UTC, and the Chrome tab kept the stale row.\n\nProduct question: must a new Expensify Card expense show in the Inbox, or only in Spend?\n"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-02T00:47:14Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @Krishna2323 (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-02T00:47:20Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022127927553215420023"
+    },
+    {
+      "auteur": "MelvinBot",
+      "date": "2026-12-02T00:47:24Z",
+      "texte": "> ⚠️ **Preliminary analysis (low confidence)** — the stale-row hypothesis is plausible, but the specific failure is not yet verified.\n\n### Findings\n\nIn the reported **9.5.55-6 release**, unread status alone **cannot** keep a hidden expense report in the Inbox. With no attention, errors, draft, pin, or focus override, the row should be excluded.\n\nHowever, the code already schedules eligibility checks when derived attention changes, transactions change, or the associated transaction thread changes. The fact that updates are incremental does **not**, by itself, establish a missing-invalidation bug.\n\n<details>\n<summary>Code evidence</summary>\n\n- Empty notification preference resolves to hidden: [ReportUtils.ts:1995–2000](https://github.com/Expensify/App/blob/67d64be9eee8d90887ed255c927f25ef09acc367/src/libs/ReportUtils.ts#L1995-L2000).\n- The hidden-report gate runs before unread handling; unread is not an override: [SidebarUtils.ts:216–263](https://github.com/Expensify/App/blob/67d64be9eee8d90887ed255c927f25ef09acc367/src/libs/SidebarUtils.ts#L216-L263).\n- Rechecking an ineligible report removes its cached row: [SidebarUtils.ts:491–534](https://github.com/Expensify/App/blob/67d64be9eee8d90887ed255c927f25ef09acc367/src/libs/SidebarUtils.ts#L491-L534).\n- Attention, transaction, and thread changes already trigger rechecks. Opening/leaving also forces reevaluation: [useSidebarOrderedReports.tsx:193–262](https://github.com/Expensify/App/blob/67d64be9eee8d90887ed255c927f25ef09acc367/src/hooks/useSidebarOrderedReports.tsx#L193-L262).\n\n</details>\n\n### What remains unproven\n\nThe two clients’ disagreement and disappearance after opening are consistent with stale eligibility—but opening also refreshes data and marks activity read. These observations cannot distinguish a stale cached row from stale underlying data or another visibility override.\n\nIt is also unverified that the missing receipt originally admitted this **expense report**, rather than surfacing attention on its workspace chat.\n\n### Recommended next diagnostic\n\nBefore opening an affected row, compare both clients’ derived attention/errors, notification preference, draft/pin state, and report/thread read timestamps. On the affected client, compare cached eligibility against a fresh calculation and record whether the expense report enters `updatedReportsKeys` after merging.\n\nProduction verification was blocked because VictoriaLogs tools were unavailable. **No specific code fix is justified yet.** The separate workspace-chat sorting observation should not be treated as the cause of this row’s persistence.\n\n---\n**Next Steps:** `@MelvinBot <your feedback>` to refine this analysis.\n\n\n---\n_[view run](https://github.com/Expensify/melvin/actions/runs/46780989880)_\n"
+    },
+    {
+      "auteur": "mallenexpensify",
+      "date": "2026-12-02T00:50:15Z",
+      "texte": "@Krishna2323 screenshots, in case they help\n\n<img width=\"1401\" height=\"1046\" alt=\"image\" src=\"https://github.com/user-attachments/assets/dd9fa07d-ce5f-43d6-ab7b-6c94dc42e8f1\" />\n\n<img width=\"1397\" height=\"936\" alt=\"image\" src=\"https://github.com/user-attachments/assets/f666f57c-801f-4fa1-bf89-eaa8865dfd38\" />\n\n<img width=\"1401\" height=\"1060\" alt=\"image\" src=\"https://github.com/user-attachments/assets/de39514b-f175-4ee0-ba5e-a341d85ec880\" />"
+    },
+    {
+      "auteur": "yusufdeveloper2903",
+      "date": "2026-12-02T01:10:57Z",
+      "texte": "@Krishna2323 Melvin's analysis looks for what keeps the hidden expense report listed, but `$149.99 for Henckels` is the transaction thread's name (`threadExpenseReportName`), and the LHN only rechecks in the thread-to-report direction:\n\nhttps://github.com/Expensify/App/blob/b41c17bfad2ad9cbd3c025c095534cb7205cf3fa/src/hooks/useSidebarOrderedReports.tsx#L254-L262\n\nA single-expense report's thread is hidden by `isOneTransactionThread` in `shouldDisplayReportInLHN`, which reads the parent's report actions, and the provider does not subscribe to `REPORT_ACTIONS`. So when the report goes from two expenses to one, only the expense report key is rechecked and the thread keeps its unread row until it is opened or a client builds the list from scratch, which matches steps 4-6. I tested this locally — after one Onyx update removed a report's second IOU action and transaction, the parent's `oneTransactionThreadReportID` became the remaining thread, yet that thread stayed in `orderedReportIDs` with the Unread count unchanged, and a reload dropped it. Rechecking each changed report's previous and current `oneTransactionThreadReportID` in `getUpdatedReports` covers a report gaining or losing its second expense without touching `shouldDisplayReportInLHN` or its callers.\n\nHappy to put up a full proposal for this if that's useful.\n"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin low",
+  "enregistre_le": "2026-12-02T01:54:42Z"
+}

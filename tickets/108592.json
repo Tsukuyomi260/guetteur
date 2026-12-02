@@ -1,0 +1,45 @@
+{
+  "numero": 108592,
+  "repo": "Expensify/App",
+  "titre": "[$175] BA-Unexpected error occurred for Onfido credentials after confirm personal information page",
+  "lien": "https://github.com/Expensify/App/issues/108592",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "samranahm"
+  ],
+  "plateformes": [
+    "Android: App",
+    "Windows: Chrome"
+  ],
+  "corps": "If you haven’t already, check out our [contributing guidelines](https://github.com/Expensify/ReactNativeChat/blob/main/contributingGuides/CONTRIBUTING.md) for onboarding. To join our Slack channel, fill out [this form](https://forms.gle/Q7hnhUJPnQCK7Fe56).\n___\n\n**Version Number:** v9.5.57-0\n**Reproducible in staging?:** Yes\n**Reproducible in production?:** Unable to validate in Prod - Provide reasoning.\n**If this was caught during regression testing, add the test name, ID and link from BrowserStack:** https://test-management.browserstack.com/projects/2219752/test-runs/179762410/folder/57527100/41236747/4951471609?sort=%2Bidentifier\n**Email or phone of affected tester (no customers):** N/A\n**Issue reported by:** Applause Internal Team\n**Bug source:** Regression TC Execution\n**Device used:** Windows 10 / Chrome, Honor x6b/ Android 16\n**App Component:** Other\n\n## Action Performed:\n1. Navigate to the add bank account modal in Workspace settings\n2. Start and follow the flow for adding a Verifying bank account using the credentials found below \n3. On \"Let's double check information\" page, Click on \"confirm\" button\nResult: \"An unexpected error occurred while trying to add your bank account. Please try again.\" error triggers\n\nCredentials:\nAccount type: Plaid Saving (2nd option)\nCompanyName: Expensify\nCompanyTaxID: 123456789\nFirst Name: First\nLast Name: Last\n\n## Expected Result:\nUsing the credentials, user reach the Onfido screen\n\n## Actual Result:\nFor Windows: \"An unexpected error occurred while trying to add your bank account. Please try again.\" error triggers after confirm personal information\n\nFor Android: Sorry, you have attempted this action too many times in a short period. Please try again later, thanks!\n\n## Workaround:\nUnknown\n\n## Platforms:\n- [x] Android: App\n- [ ] Android: mWeb Chrome\n- [ ] iOS: App\n- [ ] iOS: mWeb Safari\n- [ ] iOS: mWeb Chrome\n- [x] Windows: Chrome\n- [ ] MacOS: Chrome Safari\n\n## Screenshots/Videos\n\nhttps://github.com/user-attachments/assets/a91738f5-7460-453b-bb58-53d6e7bbea94\n\nhttps://github.com/user-attachments/assets/cd0950d7-2944-48a6-8436-69844348090d\n\n[View all open jobs on GitHub](https://github.com/Expensify/App/issues?q=is%3Aopen+is%3Aissue+label%3A%22Help+Wanted%22)\n\n\n> **Applause Internal Information**\n> Exported by: Chandana Kiran\n> Bug ID: 7328863\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022127942792912819831\">https://www.upwork.com/jobs/~022127942792912819831</a></li>\n        <li>Upwork Job ID: 2127942792912819831</li>\n        <li>Last Price Increase: 2026-12-02</li>\n    </ul>\n</details>",
+  "melvin_confiance": "low",
+  "commentaires": [
+    {
+      "auteur": "applause-bot[bot]",
+      "date": "2026-12-02T01:40:02Z",
+      "texte": "While Applause doesn't embed attachments for this bug, here are the links for quick view:\nhttps://platform.applause.com/services/links/v1/external/8f0bd891a7d6cd3537f94178ff3d940763117e951ddc4de83bf9cd0dae0dcb27\n\nhttps://platform.applause.com/services/links/v1/external/f1e8380de7a028a813ff38177b1e4008edbb9e637cce46b9084f939a49f8fd26"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-02T01:47:47Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @samranahm (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-02T01:47:53Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022127942792912819831"
+    },
+    {
+      "auteur": "MelvinBot",
+      "date": "2026-12-02T01:47:56Z",
+      "texte": "## Issue Analysis\n\n> ⚠️ **Preliminary analysis — low confidence in the underlying cause.** The failure-handling path is identified, but the actual rejection is not.\n\n### Confirmed behavior\n\nConfirming personal information submits `UpdatePersonalInformationForBankAccount` with `confirm=true`. If it fails, App supplies the reported generic error and prevents advancement to identity verification.\n\n<details>\n<summary>Code evidence</summary>\n\n- [BankAccounts.ts:908–927](https://github.com/Expensify/App/blob/a8a4efefce8b70d7f92f553d4a8985f8563370e8/src/libs/actions/BankAccounts.ts#L908-L927): submits confirmation, triggering external checks.\n- [BankAccounts.ts:455–482](https://github.com/Expensify/App/blob/a8a4efefce8b70d7f92f553d4a8985f8563370e8/src/libs/actions/BankAccounts.ts#L455-L482): supplies the generic add-bank-account error on failure.\n- [useReimbursementAccountSubmitCallback.ts:19–34](https://github.com/Expensify/App/blob/a8a4efefce8b70d7f92f553d4a8985f8563370e8/src/hooks/useReimbursementAccountSubmitCallback.ts#L19-L34): stops navigation when errors exist.\n\nThese references describe the inspected checkout; behavior in the reported release has not been independently reproduced.\n\n</details>\n\n### What remains unverified\n\nThe Windows message does **not** identify which check failed or establish an Onfido outage. Android’s retry-limit message may represent a different failure; there is insufficient evidence to combine them.\n\nA possible diagnostic issue is that the generic fallback can hide a specific server error under client clock skew. That mechanism is supported by code, but **not confirmed for this report**, and correcting it would not resolve the underlying rejection.\n\n### Next evidence needed\n\nLog access was unavailable. The issue also lacks a tester identifier, request ID, and reproduction time.\n\nCapture a sanitized confirmation response containing `jsonCode`, server error details, and request ID, plus an approximate UTC timestamp. Supply the tester account privately. This will distinguish an API rejection, transport failure, or verification-provider problem before choosing a fix.\n\n**Recommendation:** Do not implement an App fix from the generic message alone. If the response identifies a backend failure, escalate to an internal engineer.\n\n---\n**Next Steps:** Reply with `@MelvinBot <your feedback>` to refine this analysis.\n\n\n---\n_[view run](https://github.com/Expensify/melvin/actions/runs/46789040126)_\n"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin low",
+  "enregistre_le": "2026-12-02T01:54:42Z"
+}

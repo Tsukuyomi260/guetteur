@@ -1,0 +1,45 @@
+{
+  "numero": 108581,
+  "repo": "Expensify/App",
+  "titre": "[$125] Add hover state for switch toggle",
+  "lien": "https://github.com/Expensify/App/issues/108581",
+  "montant": 125,
+  "labels": [
+    "External",
+    "Daily",
+    "Improvement"
+  ],
+  "assignes": [
+    "Ollyws",
+    "dubielzyk-expensify"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "The current switch toggle doesn't have a hover effect. This isn't good for feedback or accessibility. \n\nhttps://github.com/user-attachments/assets/5831fa8b-6ca4-4af4-aeeb-e2cfa4f3c3fe\n\nThe switch is also not perfectly aligned, so let's fix that too:\n\n<img width=\"1332\" height=\"1284\" alt=\"image\" src=\"https://github.com/user-attachments/assets/4c54e79c-2019-4ce1-87ed-7e82b91b8cb9\" />\n\ncc @Expensify/design \n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022127914727647218950\">https://www.upwork.com/jobs/~022127914727647218950</a></li>\n        <li>Upwork Job ID: 2127914727647218950</li>\n        <li>Last Price Increase: 2026-12-01</li>\n    </ul>\n</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-01T23:56:16Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @Ollyws (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-01T23:56:22Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022127914727647218950"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-01T23:56:53Z",
+      "texte": "Upwork job price has been updated to $125"
+    },
+    {
+      "auteur": "dubielzyk-expensify",
+      "date": "2026-12-01T23:57:36Z",
+      "texte": "@Ollyws I've prepped a PR [here](https://github.com/Expensify/App/pull/108295)"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-02T01:54:42Z"
+}

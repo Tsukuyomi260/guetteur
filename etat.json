@@ -1,5 +1,6 @@
 {
   "deja_signale": {
+    "106265:preparer": "2026-12-02T01:54:42Z",
     "106266:preparer": "2026-12-01T05:59:00Z",
     "106630:jouable": "2026-11-24T17:34:13Z",
     "106782:jouable": "2026-11-28T12:01:57Z",
@@ -52,12 +53,26 @@
     "108282:preparer": "2026-11-30T04:10:34Z",
     "108386:preparer": "2026-12-01T05:59:00Z",
     "108408:preparer": "2026-12-01T05:59:00Z",
-    "108409:preparer": "2026-12-01T05:59:00Z"
+    "108409:preparer": "2026-12-01T05:59:00Z",
+    "108552:preparer": "2026-12-02T01:54:42Z",
+    "108581:preparer": "2026-12-02T01:54:42Z",
+    "108584:preparer": "2026-12-02T01:54:42Z",
+    "108592:preparer": "2026-12-02T01:54:42Z"
   },
   "suivis": {
+    "106265": {
+      "assignes": [
+        "cead22",
+        "jayeshmangwani",
+        "roryabraham"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 1,
+      "recommande": false
+    },
     "107169": {
       "assignes": [
-        "aimane-chnaif",
         "getusha",
         "mountiny"
       ],
@@ -99,8 +114,7 @@
     },
     "107644": {
       "assignes": [
-        "Julesssss",
-        "hoangzinh"
+        "Julesssss"
       ],
       "ferme": false,
       "help_wanted": false,
@@ -133,7 +147,7 @@
       ],
       "ferme": false,
       "help_wanted": true,
-      "propositions": 25,
+      "propositions": 29,
       "recommande": false
     },
     "107862": {
@@ -197,8 +211,8 @@
         "mountiny"
       ],
       "ferme": false,
-      "help_wanted": false,
-      "propositions": 4,
+      "help_wanted": true,
+      "propositions": 20,
       "recommande": false
     },
     "108386": {
@@ -214,6 +228,34 @@
     "108408": {
       "assignes": [
         "abdulrahuman5196"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 2,
+      "recommande": false
+    },
+    "108581": {
+      "assignes": [
+        "Ollyws",
+        "dubielzyk-expensify"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
+    "108584": {
+      "assignes": [
+        "Krishna2323"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
+    "108592": {
+      "assignes": [
+        "samranahm"
       ],
       "ferme": false,
       "help_wanted": false,
