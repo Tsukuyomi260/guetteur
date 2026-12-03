@@ -1,0 +1,40 @@
+{
+  "numero": 108846,
+  "repo": "Expensify/App",
+  "titre": "[$175] Mark the Getting Started Categories to-do complete when categories are disabled",
+  "lien": "https://github.com/Expensify/App/issues/108846",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily"
+  ],
+  "assignes": [
+    "adamgrzybowski",
+    "ZhenjaHorbach",
+    "flaviadefaria"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "Coming from [this Slack thread](https://expensify.slack.com/archives/C0BUQ9G4MAR/p1796299529576769), let's count disabling categories as setting them up, so the Categories to-do  in Getting Started gets marked complete for any intent.\n\n### Details\n\n- Today, a user can open the Categories to-do from Getting Started, disable a few categories, and the to-do stays incomplete ([FullStory session](https://app.fullstory.com/ui/o-1WN56P-na1/session/3114632687472738613:5306945444587835058:1795482551896)).\n- Turning off the categories a workspace doesn't need is a valid way to set them up, so leaving the to-do open makes it look like the user missed a step.\n- **Completion rule:** disabling one or more categories marks the Categories to-do complete, the same as any category change that already completes it today.\n- The to-do should only complete because of something the user did. It should not complete for a workspace whose categories were never touched. See https://github.com/Expensify/App/issues/100220, where the to-do was checked off automatically on new workspaces outside the US.\n\n\n<details><summary>Issue Owner</summary>Current Issue Owner: @adamgrzybowski</details>\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022128599579245348918\">https://www.upwork.com/jobs/~022128599579245348918</a></li>\n        <li>Upwork Job ID: 2128599579245348918</li>\n        <li>Last Price Increase: 2026-12-03</li>\n    </ul>\n</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-03T21:17:36Z",
+      "texte": "Current assignee @ZhenjaHorbach is eligible for the External assigner, not assigning anyone new."
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-03T21:17:43Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022128599579245348918"
+    },
+    {
+      "auteur": "fitzyracing1",
+      "date": "2026-12-03T22:10:21Z",
+      "texte": "## Proposal\n\n### Please re-state the problem that we are trying to solve in this issue.\nIn Home > Getting Started, the Categories to-do stays incomplete when the user opens it and disables categories they don't need. Disabling categories should count as setting them up and check the to-do off, but only because the user did something (not on a fresh workspace, see #100220).\n\n### What is the root cause of that problem?\nEvery categories row in `src/pages/home/GettingStartedSection/hooks/useGettingStartedItems.ts` (`customizeExpenseCategories`, `customizeSpendCategories`, `customizeCategories`) uses the same completion check:\n\n```ts\nisComplete: hasCustomCategories(policyCategories),\n```\n\n`hasCustomCategories` in `src/libs/PolicyUtils/rules.ts` only looks at category names:\n\n```ts\nconst defaultCategoryNames = new Set<string>(Object.values(CONST.POLICY.DEFAULT_CATEGORIES));\n\nreturn Object.values(policyCategories).some((category) => category && category.pendingAction !== CONST.RED_BRICK_ROAD_PENDING_ACTION.DELETE && !defaultCategoryNames.has(category.name));\n```\n\nDisabling a category (`setWorkspaceCategoryEnabled` in `src/libs/actions/Policy/Category.ts`, called from `WorkspaceCategoriesPage` and `CategorySettingsPage`) only flips `enabled` to `false`; the name stays in the default list, so the check never sees it as a change. Interestingly that same action already completes the old onboarding task via `appendSetupCategoriesOnboardingData(...)`, so the two \"setup categories\" signals disagree.\n\n### What changes do you think we should make in order to solve the problem?\nAdd a helper next to `hasCustomCategories` in `src/libs/PolicyUtils/rules.ts`, e.g. `hasSetUpCategories(policyCategories)`, that returns true when either:\n- `hasCustomCategories(policyCategories)` is true (current behavior), or\n- at least one category that isn't pending delete has `enabled === false`.\n\nThen use it for `isComplete` on all categories rows in `useGettingStartedItems.ts`.\n\nWhy this only completes from user action: workspaces are seeded with every default category enabled (`buildOptimisticPolicyCategories` in `OptimisticPolicyCategoriesAndMccGroups.ts` writes `enabled: true` for each one), so a disabled category can only exist because someone turned it off. That keeps us away from the #100220 situation (we're not adding any name-based check). And since `setWorkspaceCategoryEnabled` writes `enabled: false` optimistically and restores it in `failureData`, the row checks off immediately and un-checks if the request fails.\n\n### What specific scenarios should we cover in automated tests to prevent reintroducing this issue in the future?\nIn `tests/unit/hooks/useGettingStartedItems.test.ts` (and a small unit test for the helper):\n- Fresh workspace with only default categories, all enabled: categories to-do is incomplete.\n- Disabling one default category: to-do becomes complete (for each intent that shows a categories row: Submit, Manage team, Track workspace/personal).\n- Disabling several categories via bulk action: complete.\n- A disabled category that is pending delete doesn't count.\n- Adding a custom category still completes it (existing behavior).\n\n### What alternative solutions did you explore? (Optional)\n- Reading the `SETUP_CATEGORIES` onboarding task report (which `setWorkspaceCategoryEnabled` already completes) as the source of truth. That task doesn't exist for every Getting Started intent/workspace, so it can't be the only signal.\n- Storing a \"user touched categories\" flag on the policy/NVP from `setWorkspaceCategoryEnabled`. Most robust (stays complete even if they re-enable everything later), but needs a backend change; I'd only go there if we want the to-do to stay checked after re-enabling.\n"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-03T22:20:05Z"
+}

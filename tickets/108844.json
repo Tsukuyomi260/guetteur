@@ -1,0 +1,39 @@
+{
+  "numero": 108844,
+  "repo": "Expensify/App",
+  "titre": "[$175] [Sentry: APP-PYA / APP-DQ2 / APP-DS9 / APP-G8G] Maximum update depth exceeded in FlashList sortItems on Search",
+  "lien": "https://github.com/Expensify/App/issues/108844",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "hoangzinh"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "## Sentry\n- [APP-PYA](https://expensify.sentry.io/issues/APP-PYA)\n- Similar-stack groups, shared cause unconfirmed: [APP-DQ2](https://expensify.sentry.io/issues/APP-DQ2), [APP-DS9](https://expensify.sentry.io/issues/APP-DS9), [APP-G8G](https://expensify.sentry.io/issues/APP-G8G)\n\n## Impact\nAPP-PYA investigation snapshot:\n- 1 event, 1 user.\n- First seen December 2, 2026, 17:43 UTC.\n- Unhandled, fatal, app-blocking React error.\n- Session replay corroborates React error #185, followed seconds later by the user clicking Refresh.\n\n## Platform and release\n- Web, Firefox on macOS.\n- Release: `new.expensify@9.5.56`.\n- Route: `/search`.\n\n## Relevant frames\nNo `src/` frames appear. The deepest application-patched frames are:\n```text\n@shopify/flash-list/dist/recyclerview/ViewHolderCollection.js:317 — sortItems()\n@shopify/flash-list/dist/recyclerview/ViewHolderCollection.js:206 — bumpSortVersion()\nReact layout effects → dispatchReducerAction → Maximum update depth exceeded\n```\n\n## Root-cause assessment\nThe terminal state update originates in [Expensify’s FlashList DOM-order patch](https://github.com/Expensify/App/blob/65b19f6c54a9c54bacf4b2a3d53cf81ef1552870/patches/@shopify/flash-list/@shopify+flash-list+2.3.2+011+sort-for-natural-DOM-order.patch#L255-L292), not an unrelated third-party script.\n\n**The initiating cycle remains unknown.** The [sorting effect](https://github.com/Expensify/App/blob/65b19f6c54a9c54bacf4b2a3d53cf81ef1552870/patches/@shopify/flash-list/@shopify+flash-list+2.3.2+011+sort-for-natural-DOM-order.patch#L395-L416) does not depend on `sortVersion`, so its state update alone does not establish an infinite sorting loop.\n\n## Suggested fix\nReproduce with a populated Search list and instrument layout commits, recycled row indices, sorting, and focus restoration. Identify and break the repeating layout/recycling/focus transition, then add regression coverage. Do not suppress `bumpSortVersion()` without establishing the cycle.\n\n## Related issues\n- [Search focus/composer crash](https://github.com/Expensify/App/issues/108681): potentially related; duplication unconfirmed.\n- [Previous APP-DQ2 FlashList crash](https://github.com/Expensify/App/issues/104501): closed after fixing an Add Existing Expenses pagination loop. This event occurs after that fix; Sentry similarity does not establish the same cause.\n\n**Slack thread:** https://expensify.slack.com/archives/C027V2LD9D1/p1796310422389859\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022128595016279448529\">https://www.upwork.com/jobs/~022128595016279448529</a></li>\n        <li>Upwork Job ID: 2128595016279448529</li>\n        <li>Last Price Increase: 2026-12-03</li>\n    </ul>\n</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-03T20:59:30Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @hoangzinh (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-03T20:59:36Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022128595016279448529"
+    },
+    {
+      "auteur": "mountiny",
+      "date": "2026-12-03T21:08:54Z",
+      "texte": "## Issue Analysis\n\n> ⚠️ **Preliminary analysis — low confidence in the initiating cause.** The code confirms the terminal sorting update, but not what repeatedly drives the layout cycle.\n\n### Findings\n\nThe reported stack does **not** establish a self-triggering sorting loop:\n\n- `sortItems()` returns without updating state when entries are already sorted.\n- The sorting effect depends on `renderStack` and `renderId`, **not** `sortVersion`.\n- Therefore, another transition must repeatedly disturb row order or drive layout updates—or a separate loop exhausts React’s update budget before a legitimate sorting update.\n\n<details>\n<summary>Code evidence and leading hypothesis</summary>\n\nThe [sorting guard and dispatch](https://github.com/Expensify/App/blob/65b19f6c54a9c54bacf4b2a3d53cf81ef1552870/patches/@shopify/flash-list/@shopify+flash-list+2.3.2+011+sort-for-natural-DOM-order.patch#L255-L292) and [effect dependencies](https://github.com/Expensify/App/blob/65b19f6c54a9c54bacf4b2a3d53cf81ef1552870/patches/@shopify/flash-list/@shopify+flash-list+2.3.2+011+sort-for-natural-DOM-order.patch#L395-L416) contradict the simplest “sorting updates itself forever” explanation.\n\n**Focus/recycling feedback remains the strongest lead:** Search DOM focus can change the focused index and request scrolling through [BaseSearchList:94–140](https://github.com/Expensify/App/blob/af3fbf9f71fe12df232b4d7f143e7be9a7c7f17b/src/components/Search/SearchList/BaseSearchList/index.tsx#L94-L140). FlashList sorting also reorders DOM nodes and independently restores focus.\n\nHowever, ordinary focus synchronization should settle: the [same-index setter bails out](https://github.com/Expensify/App/blob/65b19f6c54a9c54bacf4b2a3d53cf81ef1552870/src/hooks/useArrowKeyFocusManager.ts#L78-L87). The missing evidence is a transition that repeatedly makes another row reclaim focus or changes recycled row indices after sorting.\n\nAn independent measurement/layout loop remains possible. The terminal stack cannot distinguish these mechanisms.\n\n</details>\n\n### Related work\n\n- [Search focus/composer crash](https://github.com/Expensify/App/issues/108681) now has a human-reported arrow-key reproduction. Its [focus synchronization fix](https://github.com/Expensify/App/pull/108769) is open and has [human verification](https://github.com/Expensify/App/pull/108769#issuecomment-7373633766), but the documented desktop testing covers Chrome/Safari, not this Firefox event.\n- That fix guards hook-originated `.focus()` calls; FlashList’s independent focus restoration is not generally covered. **Do not mark these issues duplicates yet.**\n- The previous [Add existing expense pagination fix](https://github.com/Expensify/App/pull/105119) addressed a demonstrated, different cycle. Similar Sentry grouping does not prove recurrence.\n\n### Recommended next investigation\n\nReproduce a populated Search list in **Firefox**, comparing behavior before and after the focus synchronization fix. Capture focused row identities, recycled indices, layout dimensions, and sorting dispatches during the failing burst.\n\nThe decisive question is: **does sorting repeatedly dispatch, and what changes between those dispatches?**\n\nI did not reproduce this event or independently retrieve its full Sentry event/replay. Until that feedback edge is captured, suppressing `bumpSortVersion()` or selecting a code fix would be premature.\n\n---\n**Next Steps:** Reply with `@MelvinBot <your feedback>` to refine this analysis.\n\n\n---\n_[view run](https://github.com/Expensify/melvin/actions/runs/47201817133)_\n\n\n<!-- melvin-reply -->\n"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-03T22:20:05Z"
+}

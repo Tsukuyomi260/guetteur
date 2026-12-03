@@ -57,7 +57,11 @@
     "108552:preparer": "2026-12-02T01:54:42Z",
     "108581:preparer": "2026-12-02T01:54:42Z",
     "108584:preparer": "2026-12-02T01:54:42Z",
-    "108592:preparer": "2026-12-02T01:54:42Z"
+    "108592:preparer": "2026-12-02T01:54:42Z",
+    "108833:preparer": "2026-12-03T22:20:05Z",
+    "108846:preparer": "2026-12-03T22:20:05Z",
+    "108848:preparer": "2026-12-03T22:20:05Z",
+    "108852:preparer": "2026-12-03T22:20:05Z"
   },
   "suivis": {
     "106265": {
@@ -67,7 +71,7 @@
       ],
       "ferme": false,
       "help_wanted": true,
-      "propositions": 11,
+      "propositions": 17,
       "recommande": false
     },
     "107169": {
@@ -136,16 +140,18 @@
       ],
       "ferme": false,
       "help_wanted": true,
-      "propositions": 29,
+      "propositions": 30,
       "recommande": false
     },
-    "107966": {
+    "107866": {
       "assignes": [
-        "gijoe0295"
+        "KJ21-ENG",
+        "roryabraham",
+        "thelullabyy"
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 4,
+      "propositions": 0,
       "recommande": false
     },
     "108160": {
@@ -184,11 +190,12 @@
     "108281": {
       "assignes": [
         "Eskalifer1",
-        "mountiny"
+        "mountiny",
+        "mukhrr"
       ],
       "ferme": false,
-      "help_wanted": true,
-      "propositions": 25,
+      "help_wanted": false,
+      "propositions": 33,
       "recommande": false
     },
     "108386": {
@@ -236,6 +243,65 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 0,
+      "recommande": false
+    },
+    "108833": {
+      "assignes": [
+        "KJ21-ENG",
+        "blimpich",
+        "nkdengineer"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
+    "108844": {
+      "assignes": [
+        "hoangzinh"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
+    "108846": {
+      "assignes": [
+        "ZhenjaHorbach",
+        "adamgrzybowski",
+        "flaviadefaria"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 1,
+      "recommande": false
+    },
+    "108848": {
+      "assignes": [
+        "huult",
+        "mountiny"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 1,
+      "recommande": false
+    },
+    "108849": {
+      "assignes": [
+        "linhvovan29546"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
+    "108852": {
+      "assignes": [
+        "gijoe0295"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 1,
       "recommande": false
     }
   }

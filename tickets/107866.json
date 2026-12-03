@@ -1,0 +1,50 @@
+{
+  "numero": 107866,
+  "repo": "Expensify/App",
+  "titre": "[$175] [Performance] iOS / Android — Sentry tap-label regex blocks the JS thread on touch-down",
+  "lien": "https://github.com/Expensify/App/issues/107866",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Weekly"
+  ],
+  "assignes": [
+    "roryabraham",
+    "KJ21-ENG",
+    "thelullabyy"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "### Problem\nSentry’s touch handler checks component names and labels along the path from the tapped element to the app root against a regex containing 3,097 label alternatives. This adds synchronous JS-thread work on every touch start in the native apps.\n\nReported measurements on a Realme 5 Pro release build: **37.6 ms median per tap**, reduced to **21.2 ms** with the proposed fix. These measure the handler only, not end-to-end UI responsiveness.\n\n### Proposed fix\nReject strings that do not match the existing label schema before evaluating the large regex. Preserve which taps are reported and how they are named, with regression tests.\n\nDraft implementation: https://github.com/Expensify/App/pull/107826\n\n### Verification\n- Validate performance in a Hermes release build.\n- Verify tap labels and breadcrumbs remain unchanged.\n- Verify taps, scrolling, and swipe-back behave normally on iOS and Android.\n\n[Original discussion](https://expensify.slack.com/archives/C01GTK53T8Q/p1795540837553249?thread_ts=1795540803.079989)\n\nReported by @roryabraham via DM with MelvinBot\n\n\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022128579424601469527\">https://www.upwork.com/jobs/~022128579424601469527</a></li>\n        <li>Upwork Job ID: 2128579424601469527</li>\n        <li>Last Price Increase: 2026-12-03</li>\n    </ul>\n</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "KJ21-ENG",
+      "date": "2026-11-24T17:49:51Z",
+      "texte": "@roryabraham Heyy, waiting for assignments. Thanks!"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-11-24T19:22:05Z",
+      "texte": "@roryabraham — to hire @KJ21-ENG on Upwork, add the External label so a job is created and the offer is sent automatically."
+    },
+    {
+      "auteur": "KJ21-ENG",
+      "date": "2026-12-03T09:56:48Z",
+      "texte": "@roryabraham Kind ping — PR #107826 is merged and on staging (9.5.58-0). Could we please get the `External` label (and bounty/Upwork job) added here when you have a moment? Thanks!"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-03T19:57:31Z",
+      "texte": "Current assignee @thelullabyy is eligible for the External assigner, not assigning anyone new."
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-03T19:57:38Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022128579424601469527"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-03T22:20:05Z"
+}

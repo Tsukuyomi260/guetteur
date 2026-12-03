@@ -1,0 +1,60 @@
+{
+  "numero": 108833,
+  "repo": "Expensify/App",
+  "titre": "[$1250] Existing unsafe `as` type casts can still crash the app at runtime",
+  "lien": "https://github.com/Expensify/App/issues/108833",
+  "montant": 1250,
+  "labels": [
+    "External",
+    "Daily"
+  ],
+  "assignes": [
+    "blimpich",
+    "KJ21-ENG",
+    "nkdengineer"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "### Problem\n\nFollow-up to [#92882](https://github.com/Expensify/App/issues/92882) and https://github.com/Expensify/App/issues/94739. New unsafe `as` type casts are now blocked, but about 1,300 existing ones are still grandfathered in `App`. Each of them can hide a value that is really `undefined` or the wrong shape, so the app can still crash at runtime the same way [Sentry APP-714](https://expensify.sentry.io/issues/7313984580/?project=4510228107427840) did.\n\n### Reproduction Steps\n\nLocal development, on `main`:\n\n1. Open `config/oxlint/oxlint.seatbelt.tsv`.\n2. Filter rows for `@typescript-eslint/no-unsafe-type-assertion`.\n\n- **Expected Behavior:** No grandfathered unsafe type assertions remain, and the rule applies everywhere with no baseline entries.\n- **Actual Behavior:** 1,314 grandfathered violations across 570 files, plus 58 inline `eslint-disable` comments for the rule in `src/`.\n\n**Price:** $1250 for getting rid of virtually all the violations (some may not be possible and that's okay).\n\n<details>\n<summary>Extra context</summary>\n\n- Counts are from `origin/main` on 2026-12-03. The baseline moved from ESLint to oxlint seatbelt and auto-tightens as files are fixed.\n- Highest-count files: `src/libs/ReportActionsUtils.ts` (107), `SearchUIUtils.ts` (50), `SearchQueryUtils.ts` (46), `src/components/Icon/BankIconsUtils.ts` (45), `ReportUtils.ts` (30), `DebugUtils.ts` (20), `actions/Report/index.ts` (18), `actions/IOU/SplitTransactionUpdate.ts` (18).\n- Earlier cleanup PRs moved test mocks onto a typed `createMock<T>()` helper: [#92979](https://github.com/Expensify/App/pull/92979) and [#94623](https://github.com/Expensify/App/pull/94623). Almost no test-file rows remain in the baseline, so what's left is production code. Confirm whether tests are still covered by the rule under oxlint, or just no longer reported.\n- Production casts need a real fix for each one (a type guard, narrowing, or a corrected type), not a mechanical rewrite. Batch by file or domain so reviews stay small.\n- Some casts work around real type-system limits (index-signature intersections, computed template-literal keys). Those may need a justified inline disable instead of a fix.\n\n</details>\n\n– written by Claude on Ben's behalf\n\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022128559154745367505\">https://www.upwork.com/jobs/~022128559154745367505</a></li>\n        <li>Upwork Job ID: 2128559154745367505</li>\n        <li>Last Price Increase: 2026-12-03</li>\n    </ul>\n</details>\n\n<details><summary>Issue Owner</summary>Current Issue Owner: @nkdengineer</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "KJ21-ENG",
+      "date": "2026-12-03T18:21:30Z",
+      "texte": "@blimpich Heyy 👋🏻"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-03T18:22:10Z",
+      "texte": "@blimpich — to hire @KJ21-ENG on Upwork, add the External label so a job is created and the offer is sent automatically."
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-03T18:36:57Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @mukhrr (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-03T18:37:06Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022128559154745367505"
+    },
+    {
+      "auteur": "blimpich",
+      "date": "2026-12-03T18:38:29Z",
+      "texte": "@KJ21-ENG will implement this and @nkdengineer will be the C+ reviewer. Please no one post any proposals here 🙏."
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-03T18:38:37Z",
+      "texte": "⚠️ This issue has had its price increased by 4x or more. Please review the issue and ensure the price is correct."
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-03T18:38:40Z",
+      "texte": "Upwork job price has been updated to $1250"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-03T22:20:05Z"
+}

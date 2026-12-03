@@ -1,0 +1,40 @@
+{
+  "numero": 108849,
+  "repo": "Expensify/App",
+  "titre": "[$175] RuleBot - Approves remaining expenses on a report when the workspace rule only instructs it to reject cash expenses",
+  "lien": "https://github.com/Expensify/App/issues/108849",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "linhvovan29546"
+  ],
+  "plateformes": [
+    "Windows: Chrome",
+    "MacOS: Chrome / Safari"
+  ],
+  "corps": "If you haven’t already, check out our [contributing guidelines](https://github.com/Expensify/ReactNativeChat/blob/main/contributingGuides/CONTRIBUTING.md) for onboarding. To join our Slack channel, fill out [this form](https://forms.gle/Q7hnhUJPnQCK7Fe56).\n___\n\n**Version Number:**\n**Reproducible in staging?:** Needs reproduction (Reproduction blocked - Needs card expense)\n**Reproducible in production?:** Needs Reproduction\n**If this was caught during regression testing, add the test name, ID and link from BrowserStack:**\n**Email or phone of affected tester (no customers):**\n**Logs:** https://stackoverflow.com/c/expensify/questions/4856\n**Expensify/Expensify Issue URL:**\n**Issue reported by:**  @CortneyOfstad \n**Slack conversation** (hyperlinked to channel name): [#Expensify Bugs](https://expensify.slack.com/archives/C049HHMV9SM/p1796326417391809)\n\n## Description\nRuleBot approved the remaining non-cash expenses on a report even though the workspace rule it was following contained no approval instruction. \n\n## Preconditions\nA workspace rule configured as: *\"When a report contains cash expenses, take control of the report and reject all cash expenses.\"*\n\n## Action Performed\n1. Configure the workspace rule above.\n2. Submit a report containing both **cash** and **company-card** expenses\n3. RuleBot took control of the report, rejected three cash expenses, and then approved the remaining expenses.\n\n\n## Expected Result:\nRuleBot rejects the cash expenses as instructed and does **not** approve the remaining expenses. Approval should only happen when the rule explicitly instructs it.\n\n## Actual Result:\nRuleBot became the report's approver through the authorized takeover, then successfully approved the remaining non-cash expenses without any instruction to do so.\n\n## Workaround:\nUnknown\n## Platforms:\nSelect the officially supported platforms where the issue was reproduced:\n- [ ] Android: App\n- [ ] Android: mWeb Chrome\n- [ ] iOS: App\n- [ ] iOS: mWeb Safari\n- [ ] iOS: mWeb Chrome\n- [x] Windows: Chrome\n- [x] MacOS: Chrome / Safari\n\n## Screenshots/Videos\n\n\n[View all open jobs on GitHub](https://github.com/Expensify/App/issues?q=is%3Aopen+is%3Aissue+label%3A%22Help+Wanted%22)\n\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022128604122017018132\">https://www.upwork.com/jobs/~022128604122017018132</a></li>\n        <li>Upwork Job ID: 2128604122017018132</li>\n        <li>Last Price Increase: 2026-12-03</li>\n    </ul>\n</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-03T21:35:40Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @linhvovan29546 (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-03T21:35:47Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022128604122017018132"
+    },
+    {
+      "auteur": "m-natarajan",
+      "date": "2026-12-03T21:35:49Z",
+      "texte": "## Issue Analysis\n\n> ⚠️ **Preliminary analysis (low confidence)** — the reported approval’s cause is not yet verified.\n\n### Findings\n\nThe rule authorizes takeover and cash-expense rejection, **not approval of the remaining expenses**. A possible explanation is that RuleBot treated becoming the approver as permission to approve, but the available evidence does not establish that mechanism.\n\n<details>\n<summary>Verified App code evidence</summary>\n\n- App saves the rule through `AddPolicyAgentRule`, sending only `policyID`, `agentRuleID`, and `prompt` ([Rules.ts:659–665](https://github.com/Expensify/App/blob/cc87eb8fba88193453454c789fa3675ffee68879/src/libs/actions/Policy/Rules.ts#L659-L665)).\n- Taking control makes the caller the final approver but preserves the report’s current status; it does not itself approve the report ([ReportWorkflow.ts:1399–1427](https://github.com/Expensify/App/blob/cc87eb8fba88193453454c789fa3675ffee68879/src/libs/actions/IOU/ReportWorkflow.ts#L1399-L1427)).\n- Client rejection sends `RejectMoneyRequest` without chaining approval ([RejectMoneyRequest.ts:964–973](https://github.com/Expensify/App/blob/cc87eb8fba88193453454c789fa3675ffee68879/src/libs/actions/IOU/RejectMoneyRequest.ts#L964-L973)). Approval uses a separate command ([ReportWorkflow.ts:509–524](https://github.com/Expensify/App/blob/cc87eb8fba88193453454c789fa3675ffee68879/src/libs/actions/IOU/ReportWorkflow.ts#L509-L524)).\n\nThese findings locate the investigation beyond App’s rule-configuration flow, but do not prove what triggered this approval.\n\n</details>\n\n### Alternatives to rule out\n\nAnother effective workspace rule, automatic-approval settings, or a backend workflow side effect could explain the final transition. The reported sequence alone cannot distinguish these from an unintended RuleBot approval action.\n\n### Blocker and next steps\n\nThe issue contains no affected report/workspace identifiers or incident time. Backend source, production logs, and the linked internal discussion were unavailable, so the execution sequence could not be verified.\n\nAn internal engineer with backend access should obtain those identifiers privately and correlate:\n1. The takeover, three cash-expense rejections, and approval event.\n2. The approval actor and originating command/rule.\n3. All effective workspace rules and automatic-approval settings.\n\n**No App code fix is justified yet.** If the trace confirms unintended RuleBot execution, remediation requires escalation to the team owning that backend executor.\n\n---\n**Next Steps:** Reply with `@MelvinBot <your feedback>` to refine this analysis.\n\n\n---\n_[view run](https://github.com/Expensify/melvin/actions/runs/47207237535)_\n\n\n<!-- melvin-reply -->\n"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-03T22:20:05Z"
+}

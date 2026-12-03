@@ -1,0 +1,40 @@
+{
+  "numero": 108848,
+  "repo": "Expensify/App",
+  "titre": "[$175] [Sentry: APP-PYE / APP-PYK] Investigate unhandled FullStory identity errors",
+  "lien": "https://github.com/Expensify/App/issues/108848",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Task"
+  ],
+  "assignes": [
+    "huult",
+    "mountiny"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "### Problem\nFullStory’s identity call throws an unhandled promise rejection while accessing its internal `behaviorSignalSettings`:\n\n- [APP-PYE](https://expensify.sentry.io/issues/APP-PYE): `Cannot read properties of null (reading 'behaviorSignalSettings')`\n- [APP-PYK](https://expensify.sentry.io/issues/APP-PYK): `null is not an object (evaluating 'this.vv.behaviorSignalSettings')`\n\nInitially reported as 23 events affecting 16 users since December 2, 2026. Observed on Chrome and Safari, releases 9.5.56–9.5.57, and routes `/search` and `/home`.\n\nThe stack passes through `src/libs/Fullstory/index.ts` into FullStory’s `fs.js`. The surrounding synchronous `try/catch` does not catch failures inside the promise callbacks.\n\n**User-facing impact is unverified.** The error occurs during analytics identification; broken search or an application crash has not been established.\n\n### Investigation\n- Review affected sessions for user-visible disruption.\n- Determine whether SDK internals or our initialization/shutdown sequencing causes the failure.\n- Evaluate appropriate error handling without hiding actionable failures.\n\nNo dedicated tracker was found in the prior searches of Expensify/App and Expensify/Expensify.\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022128600413023351060\">https://www.upwork.com/jobs/~022128600413023351060</a></li>\n        <li>Upwork Job ID: 2128600413023351060</li>\n        <li>Last Price Increase: 2026-12-03</li>\n    </ul>\n</details>\n\n<details><summary>Issue Owner</summary>Current Issue Owner: @huult</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-03T21:20:56Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @huult (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-03T21:21:02Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022128600413023351060"
+    },
+    {
+      "auteur": "fitzyracing1",
+      "date": "2026-12-03T22:10:20Z",
+      "texte": "## Proposal\n\n### Please re-state the problem that we are trying to solve in this issue.\nOn web, FullStory's identify call sometimes throws inside its own SDK (`Cannot read properties of null (reading 'behaviorSignalSettings')` / `null is not an object (evaluating 'this.vv.behaviorSignalSettings')`). Because of where we call it, the error surfaces as an unhandled promise rejection that ends up in Sentry (APP-PYE / APP-PYK), even though it's only analytics.\n\n### What is the root cause of that problem?\nThe identify flow lives in `FS.consentAndIdentify` in `src/libs/Fullstory/index.ts`. The actual `setIdentity` calls happen two promise callbacks deep:\n\n```ts\ntry {\n    getEnvironment().then((envName: string) => {\n        ...\n        if (isInitialized()) {\n            FullStory(CONST.FULLSTORY.OPERATION.RESTART);\n        }\n\n        FS.onReady().then(() => {\n            FS.consent(true);\n            ...\n            FS.identify(localMetadata);\n        });\n    });\n} catch (e) {\n    // error handler\n}\n```\n\n`FS.consent` and `FS.identify` both call `FullStory(CONST.FULLSTORY.OPERATION.SET_IDENTITY, ...)` synchronously. When the FullStory recorder isn't in a usable state at that moment, `fs.js` throws while reading its internal settings object (`behaviorSignalSettings` on a null object). That throw happens inside the `.then` callback, so it just rejects the promise returned by `FS.onReady().then(...)`. Nobody `.catch`es that promise (or the outer `getEnvironment().then(...)` one), and the surrounding `try/catch` only covers the synchronous part, so it's reported as an unhandled rejection.\n\nThe reason the recorder can be \"not ready\" when we call it comes from the same function:\n- `FS.onReady()` resolves through a blind fallback, `setTimeout(resolve, 1000)`, after `init(...)`, so we can call `setIdentity` before FullStory has actually started/loaded its org settings.\n- `consentAndIdentify` runs on every `USER_METADATA` Onyx update (the `Onyx.connectWithoutView` at the bottom of the file), and each run may `SHUTDOWN` or `RESTART` the session right before calling `setIdentity`, so identify can land while FullStory is mid-restart/shut down.\n\nUnlike the other helpers in this file (`event`, `log`, `setUserVars`), `consent` and `identify` also have no `isInitialized()` guard.\n\n### What changes do you think we should make in order to solve the problem?\n1. Make the identify chain handle its own failures instead of relying on the sync `try/catch`. Return the inner promise and add a single `.catch` at the end that logs and swallows the analytics error, same as `FullstoryInitHandler` already does for `getSessionURL`:\n\n```ts\ngetEnvironment()\n    .then((envName) => {\n        ...\n        return FS.onReady().then(() => {\n            FS.consent(true);\n            FS.identify({...userMetadata, environment: envName});\n        });\n    })\n    .catch((error: unknown) => {\n        Log.warn('[Fullstory] consentAndIdentify failed', {error: error instanceof Error ? error.message : String(error)});\n    });\n```\nand drop the now-useless outer `try/catch`.\n\n2. Don't identify into a session we just shut down or that never started: guard `consent`/`identify` with `isInitialized()` like the other helpers, and skip the identify if a newer `consentAndIdentify` call has started since (a simple incrementing call id checked inside the `onReady` callback), so overlapping metadata updates can't race a `SHUTDOWN`/`RESTART`.\n\n3. (Small hardening) Stop mutating the Onyx value (`localMetadata = userMetadata; localMetadata.environment = envName`) and pass a copy instead.\n\nThis keeps real failures visible in logs, without turning a third-party analytics hiccup into a Sentry error, and doesn't change anything for users.\n\n### What specific scenarios should we cover in automated tests to prevent reintroducing this issue in the future?\nIn `tests/unit/FullstoryTest.ts`, mock `@fullstory/browser`:\n- `FullStory('setIdentity', ...)` throws (simulating the `behaviorSignalSettings` error): `consentAndIdentify` resolves, no unhandled rejection is raised, and `Log.warn` is called.\n- `isInitialized()` returns false when `onReady` resolves via the 1s fallback: `setIdentity` is not called.\n- Two quick `consentAndIdentify` calls where the second one shuts FullStory down: the first call doesn't call `setIdentity` afterwards.\n- Happy path still calls `setIdentity` with `uid` = accountID and `environment` set, without mutating the passed metadata object.\n\n### What alternative solutions did you explore? (Optional)\n- Wrapping only `FullStory(SET_IDENTITY)` in a local `try/catch` inside `identify`/`consent`. It fixes the symptom, but leaves the promise chain un-handled for any other failure in that flow, so I'd rather fix the chain.\n- Using FullStory's `observe`/`start` callback as the only readiness signal and removing the 1s `setTimeout` fallback. Cleaner, but the comment there explains it's needed for the head-snippet race, so I'd keep it and rely on the guards above.\n"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-03T22:20:05Z"
+}
