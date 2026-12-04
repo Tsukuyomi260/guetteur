@@ -84,17 +84,6 @@
       "propositions": 1,
       "recommande": false
     },
-    "107511": {
-      "assignes": [
-        "KJ21-ENG",
-        "mallenexpensify",
-        "roryabraham"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 0,
-      "recommande": false
-    },
     "107597": {
       "assignes": [
         "DylanDylann",
@@ -273,17 +262,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 1,
-      "recommande": false
-    },
-    "108848": {
-      "assignes": [
-        "huult",
-        "mountiny"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 1,
+      "propositions": 2,
       "recommande": false
     },
     "108849": {
@@ -301,7 +280,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 1,
+      "propositions": 2,
       "recommande": false
     }
   }
