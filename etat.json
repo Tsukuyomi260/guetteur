@@ -61,7 +61,8 @@
     "108833:preparer": "2026-12-03T22:20:05Z",
     "108846:preparer": "2026-12-03T22:20:05Z",
     "108848:preparer": "2026-12-03T22:20:05Z",
-    "108852:preparer": "2026-12-03T22:20:05Z"
+    "108852:preparer": "2026-12-03T22:20:05Z",
+    "108957:preparer": "2026-12-05T02:05:31Z"
   },
   "suivis": {
     "106265": {
@@ -121,15 +122,6 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 1,
-      "recommande": false
-    },
-    "107808": {
-      "assignes": [
-        "samranahm"
-      ],
-      "ferme": false,
-      "help_wanted": true,
-      "propositions": 32,
       "recommande": false
     },
     "107866": {
@@ -281,6 +273,16 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 2,
+      "recommande": false
+    },
+    "108957": {
+      "assignes": [
+        "carlosmiceli",
+        "dmkt9"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 1,
       "recommande": false
     }
   }
