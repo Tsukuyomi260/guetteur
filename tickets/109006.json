@@ -1,0 +1,44 @@
+{
+  "numero": 109006,
+  "repo": "Expensify/App",
+  "titre": "[$175] Insights Launch - Add persistent bottom-right product marketing window",
+  "lien": "https://github.com/Expensify/App/issues/109006",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily"
+  ],
+  "assignes": [
+    "Krishna2323",
+    "catdevore"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "### Background\nI'm helping create the persistent window for the Insights launch: https://github.com/Expensify/Expensify/issues/694123\n\n**Ship date: December 14th**\nhttps://github.com/Expensify/App/issues/95791 where we created the original persistent window. Please review the GH for how the window will look/work.\n\n### Deliverables\n\n**Audience:** Admins only\n**Title:** Insights: Your spend, explained.\n**Subtext:** See where your money goes, what’s slowing your close, and the numbers behind it all in one click.\n**Buttons:** [Dismiss] [Try it out]\n**Learn more takes them to the Insights page in-product:** https://new.expensify.com/insights/spend\n**Image file:** \n\n<img width=\"1360\" height=\"760\" alt=\"newsletter-insights-00\" src=\"https://github.com/user-attachments/assets/f37e621d-31ea-4976-8352-38174c3600a4\" />\n\n### Mockup:\n\n<img width=\"1400\" height=\"840\" alt=\"persistent-window-insights-v4\" src=\"https://github.com/user-attachments/assets/f9172fa0-65d6-4d13-8511-37599c156355\" />\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022129243284274333737\">https://www.upwork.com/jobs/~022129243284274333737</a></li>\n        <li>Upwork Job ID: 2129243284274333737</li>\n        <li>Last Price Increase: 2026-12-05</li>\n    </ul>\n</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-05T15:55:28Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @Krishna2323 (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-05T15:55:35Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022129243284274333737"
+    },
+    {
+      "auteur": "bash-king",
+      "date": "2026-12-05T16:53:01Z",
+      "texte": "## Proposal\n\n### Please re-state the problem that we are trying to solve in this issue.\nWe need to replace the current (October 2026 mileage) persistent bottom-right product marketing window with the Insights launch window. It should show only to admins, use the new image, title and subtext, and its \"Try it out\" button should take the user to the in-app Insights Spend page (`/insights/spend`) instead of opening an external help article.\n\n### What is the root cause of that problem?\nThis is a new feature. The window content is hard-coded in `getActiveProductMarketingAnnouncement(isAdmin)` in `src/libs/ProductMarketingWindowUtils.ts`, which currently returns the October 2026 announcement (`CONST.MARKETING_WINDOW_UPDATE_KEYS.PRODUCT_UPDATE_OCTOBER_2026`) for both admins and members. There is no Insights announcement yet, and two things in the current framework don't fit this request:\n1. The function always returns a variant for members, so there is no way to target admins only.\n2. `ProductMarketingAnnouncement` only has `ctaUrl`, described as an external page, and `completeCta` in `ProductMarketingWindowManager.tsx` always calls `openExternalLink(announcement.ctaUrl)`. That would open `new.expensify.com/insights/spend` in a new tab instead of navigating inside the app.\n\n### What changes do you think we should make in order to solve the problem?\n1. **Update key**: Add `PRODUCT_UPDATE_DECEMBER_2026_INSIGHTS: 'productUpdateDecember2026Insights'` to `CONST.MARKETING_WINDOW_UPDATE_KEYS`, keeping the older keys so `isProductMarketingAnnouncementDismissed` still treats them as known. Because dismissal is stored per update key in `NVP_LAST_DISMISSED_MARKETING_WINDOW` (via `dismissMarketingWindow`), admins who dismissed the October window will still see this one, and dismissing it won't bring the old one back.\n2. **Asset**: Add the image from the issue as `assets/images/insights-launch-promo.png`, and remove the October images once nothing uses them.\n3. **Copy**: Replace `productMarketingWindow.admin/member` in `src/languages/en.ts` (and the other locale files) with an `insights` entry that has `heading: 'Insights: Your spend, explained.'` and the body text from the issue. Add a `tryItOut` label, or reuse an existing \"Try it out\" string if one is already there.\n4. **Admins only**: In `getActiveProductMarketingAnnouncement(isAdmin)`, return `null` when `isAdmin` is false. Admin status still comes from `hasActiveAdminPoliciesSelector` (admin on at least one active workspace) in `ProductMarketingWindowManager`. The manager already returns nothing when `announcement` is `null`, and it already waits for `IS_LOADING_APP`, so admins won't see a flash while policies load.\n5. **In-app CTA**: Let `ProductMarketingAnnouncement` take an in-app route as well as an external URL, for example `cta: {type: 'route', route: Route} | {type: 'url', url: string}`. Set the Insights announcement to `ROUTES.INSIGHTS.getRoute(CONST.INSIGHTS.DASHBOARD.SPEND)`. In `completeCta`, keep calling `persistDismissal()` first, then call `Navigation.navigate(route)` for routes and `openExternalLink(url)` for URLs. Future announcements can then use either kind of CTA.\n\n**Tests**: Update `tests/unit/ProductMarketingWindowUtilsTest.ts`, `tests/unit/ProductMarketingWindowTest.tsx` and `tests/ui/ProductMarketingWindowNavigationTest.tsx`, which are currently tied to the October announcement and its member variant. Cover these cases:\n- Admins get the Insights announcement and non-admins get `null`.\n- A dismissed Insights key hides the window, and a dismissed October key doesn't.\n- Pressing the CTA records the dismissal and calls `Navigation.navigate` with the Insights Spend route instead of `openExternalLink`.\n\n### What alternative solutions did you explore? (Optional)\nSet `ctaUrl` to `https://new.expensify.com/insights/spend` and keep `openExternalLink`. That needs fewer changes, but it opens a new tab or browser on web and native, which isn't what \"in-product\" asks for, and on staging or dev it would send users to production.\n"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-05T16:53:09Z",
+      "texte": "📣 @bash-king! 📣\nHey, it seems we don’t have your contributor details yet! You'll only have to do this once, and this is how we'll hire you on Upwork.\nPlease follow these steps:\n1. Make sure you've read and understood the [contributing guidelines](https://github.com/Expensify/App/blob/main/contributingGuides/CONTRIBUTING.md).\n2. Get the email address used to login to your Expensify account. If you don't already have an Expensify account, create one [here](https://new.expensify.com/). If you have multiple accounts (e.g. one for testing), please use your main account email.\n3. Get the link to your Upwork profile. It's necessary because we only pay via Upwork. You can access it by logging in, and then clicking on your name. It'll look like [this](https://www.upwork.com/freelancers/~01ca8ad8ce36b9eceb). If you don't already have an account, sign up for one [here](https://www.upwork.com/nx/signup/?dest=home).\n4. Copy the format below and paste it in a comment on this issue. Replace the placeholder text with your actual details.\n![Screen Shot 2022-11-16 at 4 42 54 PM](https://user-images.githubusercontent.com/30609178/231263719-a8a3b7d3-36a0-4d7f-8ad4-cebe1f560fa4.png)\nFormat:\n```\nContributor details\nYour Expensify account email: <REPLACE EMAIL HERE>\nUpwork Profile Link: <REPLACE LINK HERE>\n```"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-05T18:56:24Z"
+}

@@ -62,7 +62,8 @@
     "108846:preparer": "2026-12-03T22:20:05Z",
     "108848:preparer": "2026-12-03T22:20:05Z",
     "108852:preparer": "2026-12-03T22:20:05Z",
-    "108957:preparer": "2026-12-05T02:05:31Z"
+    "108957:preparer": "2026-12-05T02:05:31Z",
+    "109006:preparer": "2026-12-05T18:56:24Z"
   },
   "suivis": {
     "106265": {
@@ -72,7 +73,7 @@
       ],
       "ferme": false,
       "help_wanted": true,
-      "propositions": 17,
+      "propositions": 18,
       "recommande": false
     },
     "107169": {
@@ -279,6 +280,16 @@
       "assignes": [
         "carlosmiceli",
         "dmkt9"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 1,
+      "recommande": false
+    },
+    "109006": {
+      "assignes": [
+        "Krishna2323",
+        "catdevore"
       ],
       "ferme": false,
       "help_wanted": false,
