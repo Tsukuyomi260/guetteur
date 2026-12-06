@@ -54,6 +54,7 @@
     "108386:preparer": "2026-12-01T05:59:00Z",
     "108408:preparer": "2026-12-01T05:59:00Z",
     "108409:preparer": "2026-12-01T05:59:00Z",
+    "108443:preparer": "2026-12-06T17:16:14Z",
     "108552:preparer": "2026-12-02T01:54:42Z",
     "108581:preparer": "2026-12-02T01:54:42Z",
     "108584:preparer": "2026-12-02T01:54:42Z",
@@ -73,7 +74,7 @@
       ],
       "ferme": false,
       "help_wanted": true,
-      "propositions": 18,
+      "propositions": 19,
       "recommande": false
     },
     "107169": {
@@ -199,6 +200,15 @@
       "propositions": 3,
       "recommande": false
     },
+    "108443": {
+      "assignes": [
+        "QichenZhu"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 2,
+      "recommande": false
+    },
     "108581": {
       "assignes": [
         "Ollyws",
@@ -293,7 +303,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 1,
+      "propositions": 2,
       "recommande": false
     }
   }
