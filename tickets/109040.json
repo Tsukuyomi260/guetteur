@@ -1,0 +1,46 @@
+{
+  "numero": 109040,
+  "repo": "Expensify/App",
+  "titre": "[$175] Optimize workspace tax bulk-deletion, distance rate toggling, report-field and per-diem bulk deletion, ",
+  "lien": "https://github.com/Expensify/App/issues/109040",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Task"
+  ],
+  "assignes": [
+    "Beamanator",
+    "jayeshmangwani",
+    "abbasifaizan70"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "### Problem\nBulk tax deletion repeatedly scans selected tax IDs when clearing distance-rate references and checking the foreign default, creating unnecessary work with large selections.\n\n### Proposed solution\nReuse a Set of selected tax IDs. Preserve API payloads, optimistic updates, rollback behavior, and existing default-tax handling.\n\n### Validation\nVerify selected taxes are deleted, unselected taxes remain, and affected distance-rate references are cleared correctly.\n\nRelated PR: https://github.com/Expensify/App/pull/109038\n\nSource: [Slack discussion](https://expensify.enterprise.slack.com/archives/C01GTK53T8Q/p1796591375554919)\n\nReported by @roryabraham via DM with MelvinBot\n\n<details><summary>Issue Owner</summary>Current Issue Owner: @abbasifaizan70</details>\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022129771781536220352\">https://www.upwork.com/jobs/~022129771781536220352</a></li>\n        <li>Upwork Job ID: 2129771781536220352</li>\n        <li>Last Price Increase: 2026-12-07</li>\n    </ul>\n</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "abbasifaizan70",
+      "date": "2026-12-06T21:20:48Z",
+      "texte": "@roryabraham Adding comment to get assigned."
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-07T02:55:29Z",
+      "texte": "@mountiny — to hire @abbasifaizan70 on Upwork, add the External label so a job is created and the offer is sent automatically."
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-07T02:55:33Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @jayeshmangwani (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-07T02:55:38Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022129771781536220352"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-07T04:25:49Z"
+}
