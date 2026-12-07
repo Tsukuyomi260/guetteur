@@ -206,8 +206,8 @@
         "QichenZhu"
       ],
       "ferme": false,
-      "help_wanted": false,
-      "propositions": 2,
+      "help_wanted": true,
+      "propositions": 13,
       "recommande": false
     },
     "108581": {
@@ -260,6 +260,7 @@
     },
     "108846": {
       "assignes": [
+        "Julesssss",
         "ZhenjaHorbach",
         "adamgrzybowski",
         "flaviadefaria"
@@ -285,16 +286,6 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 2,
-      "recommande": false
-    },
-    "108957": {
-      "assignes": [
-        "carlosmiceli",
-        "dmkt9"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 1,
       "recommande": false
     },
     "109006": {
