@@ -1,0 +1,40 @@
+{
+  "numero": 109160,
+  "repo": "Expensify/App",
+  "titre": "[$175] Plaid company cards lose the bank logo after assignment",
+  "lien": "https://github.com/Expensify/App/issues/109160",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "rojiphil"
+  ],
+  "plateformes": [
+    "Windows: Chrome",
+    "MacOS: Chrome / Safari"
+  ],
+  "corps": "If you haven’t already, check out our [contributing guidelines](https://github.com/Expensify/ReactNativeChat/blob/main/contributingGuides/CONTRIBUTING.md) for onboarding. To join our Slack channel, fill out [this form](https://forms.gle/Q7hnhUJPnQCK7Fe56).\n___\n\n**Version Number:** 9.5.59-6\n**Reproducible in staging?:** Y\n**Reproducible in production?:** Y\n**If this was caught during regression testing, add the test name, ID and link from BrowserStack:**\n**Email or phone of affected tester (no customers):**\n**Logs:** https://stackoverflow.com/c/expensify/questions/4856\n**Expensify/Expensify Issue URL:**\n**Issue reported by:** @joekaufmanexpensify \n**Slack conversation** (hyperlinked to channel name): [#Expensify Bugs](https://expensify.slack.com/archives/C049HHMV9SM/p1796676658265149)\n\n## Action Performed:\n\n1. Go to Workspace > Company cards and connect a Plaid feed that shows the bank logo on the card icon. \n2. Assign an unassigned card to a workspace member.\n3. Check the card badge on the member’s avatar on the company cards table\n\n## Expected Result:\nThe badge shows the same bank logo that appeared before assignment.\n## Actual Result:\nThe badge shows a generic gray card.\n## Workaround:\nUnknown\n## Platforms:\nSelect the officially supported platforms where the issue was reproduced:\n- [ ] Android: App\n- [ ] Android: mWeb Chrome\n- [ ] iOS: App\n- [ ] iOS: mWeb Safari\n- [ ] iOS: mWeb Chrome\n- [x] Windows: Chrome\n- [x] MacOS: Chrome / Safari\n\n## Screenshots/Videos\n\nhttps://github.com/user-attachments/assets/4a950582-042e-459c-8a53-9e096ed548df\n\n\n<img width=\"1535\" height=\"772\" alt=\"Snip - (1) Nata A&#39;s Workspace - Company cards - Google Chrome\" src=\"https://github.com/user-attachments/assets/591fc962-17ea-417e-b4f3-facbf3a7e792\" />\n\n\n[View all open jobs on GitHub](https://github.com/Expensify/App/issues?q=is%3Aopen+is%3Aissue+label%3A%22Help+Wanted%22)\n\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022130290228732352318\">https://www.upwork.com/jobs/~022130290228732352318</a></li>\n        <li>Upwork Job ID: 2130290228732352318</li>\n        <li>Last Price Increase: 2026-12-08</li>\n    </ul>\n</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-07T21:25:23Z",
+      "texte": "Investigation Progress:\n- [x] Step 1: Extract symptoms and identifiers\n- [x] Step 2: Form hypothesis\n- [x] Step 3: Pre-fetch investigation hints and scan related issues\n- [x] Step 4: Gather evidence from two researchers\n- [x] Step 5: Evaluate evidence\n- [x] Step 6: Challenge the hypothesis against metadata loss and image-load failure\n- [x] Step 7: Assess production confirmation — no affected-card identifiers supplied\n- [x] Step 8: Prepare structured analysis\n\nBoth investigations found the same rendering mismatch. The code explains the reported behavior, but the affected production card’s data and reported release were not independently verified.## Proposal\n\n### What is the root cause of that problem?\n\nAssigned and unassigned cards use different icon renderers. The unassigned renderer supports Plaid bank logos; the assigned avatar badge uses a static icon lookup without Plaid support, so it displays the generic gray card—even when the institution identifier remains intact.\n\n**Confidence: Medium.** This mechanism is verified in the current code and explains the reported behavior. The affected production card and version 9.5.59-6 were not independently tested.\n\n<details>\n<summary>Code evidence and data flow</summary>\n\n1. The [table row switches renderers after assignment](https://github.com/Expensify/App/blob/2e8d096e8d15b87160eae6f3b9a455569b8c9e3f/src/components/Tables/WorkspaceCompanyCardsTable/WorkspaceCompanyCardsTableRow.tsx#L170-L181): unassigned cards show `CardFeedIcon`; assigned cards show `AccountAvatarWithCardFeed`.\n2. [CardFeedIcon explicitly handles Plaid](https://github.com/Expensify/App/blob/2e8d096e8d15b87160eae6f3b9a455569b8c9e3f/src/components/CardFeedIcon.tsx#L30-L43), resolving the institution image.\n3. The [assigned avatar badge instead calls getCardFeedIcon](https://github.com/Expensify/App/blob/2e8d096e8d15b87160eae6f3b9a455569b8c9e3f/src/components/Avatar/layouts/SubscriptCardFeedAvatar.tsx#L76-L92). That [static lookup falls back to GenericCompanyCardLarge](https://github.com/Expensify/App/blob/2e8d096e8d15b87160eae6f3b9a455569b8c9e3f/src/libs/CardUtils.ts#L862-L909) for Plaid feeds.\n\nThe logo therefore disappears because the rendering path changes, not necessarily because assignment deletes information.\n\n</details>\n\n### What changes do you think we should make in order to solve the problem?\n\nMake the shared avatar badge support Plaid institution logos, reusing the existing Plaid card rendering and preserving static icons for other feeds.\n\nPreserve the badge’s dimensions, border, loading behavior, and generic fallback when an institution image genuinely fails to load.\n\n<details>\n<summary>Implementation considerations and regression coverage</summary>\n\nThe [existing Plaid component computes its own sizes](https://github.com/Expensify/App/blob/2e8d096e8d15b87160eae6f3b9a455569b8c9e3f/src/components/PlaidCardFeedIcon.tsx#L17-L40). Support the avatar badge’s actual dimensions rather than replacing its icon without adjusting the logo composition.\n\nVerify:\n- The same bank logo remains before and after assignment, on wide and narrow layouts.\n- Correct institution selection after rerendering.\n- Loading and failed-image fallback behavior.\n- Existing non-Plaid icons remain unchanged.\n- Other consumers of the shared avatar, including card-grouped Search, retain correct layout.\n\n</details>\n\n### What alternative solutions did you explore?\n\nChanging assignment data alone would not fix this renderer: a valid Plaid identifier still reaches the generic fallback.\n\n<details>\n<summary>Alternative explanations checked</summary>\n\nThe [assignment action forwards bankName and does not optimistically replace card records](https://github.com/Expensify/App/blob/2e8d096e8d15b87160eae6f3b9a455569b8c9e3f/src/libs/actions/CompanyCards.ts#L526-L610). This argues against client-side metadata deletion.\n\nA malformed server-returned bank identifier remains unverified. However, neither that nor an image-loading failure is required to explain the defect: the assigned badge never attempts to render the Plaid institution image.\n\n</details>\n\n---\n**Next Steps for Contributor+ team:**\n**To accept:** `@MelvinBot implement [this](https://github.com/Expensify/App/issues/109160)` to create a draft PR.\n**To refine:** `@MelvinBot <your feedback>`\n**To reject:** Explain why you are rejecting Melvin's proposal.\n\n<!-- melvin-opencode:d1b7afcf-ec2d-47ad-8d49-400e70c373e5 -->"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-08T13:15:40Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @rojiphil (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-08T13:15:45Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022130290228732352318"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-08T16:01:49Z"
+}

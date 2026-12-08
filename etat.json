@@ -65,7 +65,9 @@
     "108852:preparer": "2026-12-03T22:20:05Z",
     "108957:preparer": "2026-12-05T02:05:31Z",
     "109006:preparer": "2026-12-05T18:56:24Z",
-    "109040:preparer": "2026-12-07T04:25:49Z"
+    "109040:preparer": "2026-12-07T04:25:49Z",
+    "109160:preparer": "2026-12-08T16:01:49Z",
+    "109286:preparer": "2026-12-08T16:01:49Z"
   },
   "suivis": {
     "106265": {
@@ -208,7 +210,7 @@
       ],
       "ferme": false,
       "help_wanted": true,
-      "propositions": 16,
+      "propositions": 19,
       "recommande": false
     },
     "108581": {
@@ -256,7 +258,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 0,
+      "propositions": 1,
       "recommande": false
     },
     "108846": {
@@ -296,7 +298,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 2,
+      "propositions": 3,
       "recommande": false
     },
     "109040": {
@@ -304,6 +306,15 @@
         "Beamanator",
         "abbasifaizan70",
         "jayeshmangwani"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
+    "109160": {
+      "assignes": [
+        "rojiphil"
       ],
       "ferme": false,
       "help_wanted": false,
