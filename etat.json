@@ -68,7 +68,8 @@
     "109040:preparer": "2026-12-07T04:25:49Z",
     "109141:preparer": "2026-12-09T01:46:46Z",
     "109160:preparer": "2026-12-08T16:01:49Z",
-    "109286:preparer": "2026-12-08T16:01:49Z"
+    "109286:preparer": "2026-12-08T16:01:49Z",
+    "109418:preparer": "2026-12-09T13:43:52Z"
   },
   "suivis": {
     "106265": {
@@ -78,7 +79,7 @@
       ],
       "ferme": false,
       "help_wanted": true,
-      "propositions": 20,
+      "propositions": 21,
       "recommande": false
     },
     "107169": {
@@ -200,7 +201,7 @@
       ],
       "ferme": false,
       "help_wanted": true,
-      "propositions": 20,
+      "propositions": 22,
       "recommande": false
     },
     "108581": {
@@ -242,15 +243,6 @@
       "propositions": 0,
       "recommande": false
     },
-    "108844": {
-      "assignes": [
-        "hoangzinh"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 1,
-      "recommande": false
-    },
     "108846": {
       "assignes": [
         "Julesssss",
@@ -264,9 +256,7 @@
       "recommande": false
     },
     "108849": {
-      "assignes": [
-        "linhvovan29546"
-      ],
+      "assignes": [],
       "ferme": false,
       "help_wanted": false,
       "propositions": 0,
