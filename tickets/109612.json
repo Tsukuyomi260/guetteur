@@ -1,0 +1,58 @@
+{
+  "numero": 109612,
+  "repo": "Expensify/App",
+  "titre": "[$175] Only offer Concierge response notifications after the user sends a message",
+  "lien": "https://github.com/Expensify/App/issues/109612",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily"
+  ],
+  "assignes": [
+    "rojiphil"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "## Problem\nThe Concierge chat can show “Want to be notified when Concierge responds?” before the user has sent a message. Asking about response notifications before the user has asked anything is premature.\n\nThis is the browser-notification opt-in banner, not an email/SMS notification preference.\n\n## Solution\nOnly show the response-notification prompt once the user has actually sent a message to Concierge. Opening the chat, typing without sending, or receiving proactive Concierge messages should not make the prompt eligible to appear. Preserve the banner's other existing eligibility and dismissal behavior.\n\n## Acceptance criteria\n- Before the user's first sent message to Concierge, the prompt is not shown.\n- After the user sends a message, the prompt can appear if its other eligibility conditions are met.\n- Typing an unsent draft or receiving a proactive Concierge message does not trigger the prompt.\n\n## Context\nTrack this separately from the work to move Concierge into the LHN, as requested in the Slack discussion.\n\nRelated implementation: https://github.com/Expensify/App/pull/92244\n\n[Slack discussion](https://expensify.slack.com/archives/C07HPDRELLD/p1794437037606859)\n\n## Screenshot\n![Concierge response-notification banner shown before the user sends a message](https://melvinbot-assets.exops.io/0-image-935fbf79-2471-4f2d-82bf-de6bb1db46a0.png)\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022131030439450618528\">https://www.upwork.com/jobs/~022131030439450618528</a></li>\n        <li>Upwork Job ID: 2131030439450618528</li>\n        <li>Last Price Increase: 2026-12-10</li>\n    </ul>\n</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-10T14:16:57Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @rojiphil (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-10T14:17:06Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022131030439450618528"
+    },
+    {
+      "auteur": "Qidianyan",
+      "date": "2026-12-10T14:22:08Z",
+      "texte": "## Proposal\n\n### Please re-state the problem that we are trying to solve in this issue.\nIn the Concierge chat, the browser-notification opt-in banner (`EnableNotificationsBanner` - \"Want to be notified when Concierge responds?\") can appear immediately when the user opens the chat, before the user has actually sent any message to Concierge. The banner should stay hidden until the user has sent a message, while keeping all existing eligibility (Concierge chat only, browser permission `'default'`, not dismissed this session) and dismissal behavior intact.\n\n### What is the root cause of that problem?\nIn [`src/pages/inbox/report/useShouldShowEnableNotificationsBanner.ts`](https://github.com/Expensify/App/blob/main/src/pages/inbox/report/useShouldShowEnableNotificationsBanner.ts#L14-L50), eligibility is currently computed solely from whether the report is the Concierge chat, whether the session dismissal flag is unset, and whether browser notification permission is `'default'`:\n\n```ts\nreturn isConcierge && !hasDismissed && permissionStatus === 'default';\n```\n\nIt never checks whether the current user has sent a message in the Concierge report, so opening a fresh Concierge chat (which only contains a `CREATED` action and/or proactive messages sent by Concierge) or typing an unsent draft immediately satisfies all three conditions and renders the banner.\n\n### What changes do you think we should make in order to solve the problem?\nUpdate [`src/pages/inbox/report/useShouldShowEnableNotificationsBanner.ts`](https://github.com/Expensify/App/blob/main/src/pages/inbox/report/useShouldShowEnableNotificationsBanner.ts) to gate both the permission-probe effect and the returned boolean on whether the current user has sent at least one non-deleted comment action in the Concierge report:\n\n1. Read the current user's account ID via `useOnyx(ONYXKEYS.SESSION, {selector: accountIDSelector})` (from `@selectors/Session`, avoiding any extra React context dependency).\n2. Subscribe to `${ONYXKEYS.COLLECTION.REPORT_ACTIONS}${report?.reportID}` with a memoized selector (`useCallback`) that short-circuits to `false` when `!isConcierge || !actions || !currentUserAccountID`, and otherwise returns:\n   ```ts\n   Object.values(actions).some(\n       (action) =>\n           isAddCommentAction(action) &&\n           action.actorAccountID === currentUserAccountID &&\n           !isDeletedAction(action),\n   )\n   ```\n   Using `isAddCommentAction` + `actorAccountID === currentUserAccountID` + `!isDeletedAction` handles all acceptance cases cleanly:\n   - **Fresh Concierge chat (`CREATED` action only)**: `isAddCommentAction` is `false`, so even if `CREATED` has the user's `actorAccountID`, the banner stays hidden.\n   - **Proactive Concierge messages**: `actorAccountID` is `CONST.ACCOUNT_ID.CONCIERGE` (`!== currentUserAccountID`), so the banner stays hidden.\n   - **Unsent draft**: drafts live in `REPORT_DRAFT_COMMENT` rather than `REPORT_ACTIONS`, so typing without sending never triggers the banner.\n   - **User sends a message (text or attachment)**: optimistic `ADD_COMMENT` with `actorAccountID === currentUserAccountID` is written immediately to `REPORT_ACTIONS`, flipping `hasUserSentMessage` to `true` right away so the banner becomes eligible if permission is `'default'` and not dismissed.\n   - **Non-Concierge chats**: selector short-circuits immediately on `!isConcierge`.\n3. Update the `useEffect` guard and dependency array in `useShouldShowEnableNotificationsBanner.ts` to include `hasUserSentMessage`:\n   ```ts\n   useEffect(() => {\n       if (!isConcierge || hasDismissed || !hasUserSentMessage) {\n           return;\n       }\n       ...\n   }, [isConcierge, hasDismissed, hasUserSentMessage]);\n\n   return isConcierge && !hasDismissed && hasUserSentMessage && permissionStatus === 'default';\n   ```\n   This also avoids probing browser permissions or attaching the `window` `focus` listener before the user has sent a message, and re-checks permission automatically once `hasUserSentMessage` transitions to `true`.\n4. Update [`tests/unit/hooks/useShouldShowEnableNotificationsBanner.test.ts`](https://github.com/Expensify/App/blob/main/tests/unit/hooks/useShouldShowEnableNotificationsBanner.test.ts) to cover:\n   - returns `false` in Concierge when there are no actions, only a `CREATED` action, only proactive Concierge `ADD_COMMENT` actions, or only deleted user `ADD_COMMENT` actions;\n   - remains `false` when an unsent draft exists in `REPORT_DRAFT_COMMENT`;\n   - flips from `false` to `true` once a non-deleted `ADD_COMMENT` from the current user is added to `REPORT_ACTIONS` (when permission is `'default'` and not dismissed), and still preserves the initial-render synchronous `true` behavior when a user-sent message is already present in Onyx.\n\n### What alternative solutions did you explore? (Optional)\n- **Checking `report.lastActorAccountID === currentUserAccountID`**: Rejected because as soon as Concierge sends a reply, `lastActorAccountID` changes to `CONST.ACCOUNT_ID.CONCIERGE`, which would immediately hide the banner while the user is waiting on or reading responses.\n- **Session-only `RAM_ONLY` flag set on submit (mirroring `RAM_ONLY_HAS_DISMISSED_CONCIERGE_NOTIFICATION_BANNER`)**: This would require coupling `addComment` / `addAttachment` (or `ReportActionCompose`) to Concierge banner state and would reset on page reload even after the user has already messaged Concierge. Deriving directly from `REPORT_ACTIONS` keeps `useShouldShowEnableNotificationsBanner` self-contained and strictly matches \"before the user's first sent message to Concierge, the prompt is not shown.\" (If product instead prefers re-gating per session or suppressing the banner while the Ask Concierge welcome screen `shouldShowWelcome` is displayed, that can be layered cleanly on top.)\n"
+    },
+    {
+      "auteur": "imjaa",
+      "date": "2026-12-10T19:04:17Z",
+      "texte": "Hi @everyone, is it still worth proposing for issues? I haven't seen anyone get hired in a while."
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-10T19:04:27Z",
+      "texte": "📣 @imjaa! 📣\nHey, it seems we don’t have your contributor details yet! You'll only have to do this once, and this is how we'll hire you on Upwork.\nPlease follow these steps:\n1. Make sure you've read and understood the [contributing guidelines](https://github.com/Expensify/App/blob/main/contributingGuides/CONTRIBUTING.md).\n2. Get the email address used to login to your Expensify account. If you don't already have an Expensify account, create one [here](https://new.expensify.com/). If you have multiple accounts (e.g. one for testing), please use your main account email.\n3. Get the link to your Upwork profile. It's necessary because we only pay via Upwork. You can access it by logging in, and then clicking on your name. It'll look like [this](https://www.upwork.com/freelancers/~01ca8ad8ce36b9eceb). If you don't already have an account, sign up for one [here](https://www.upwork.com/nx/signup/?dest=home).\n4. Copy the format below and paste it in a comment on this issue. Replace the placeholder text with your actual details.\n![Screen Shot 2022-11-16 at 4 42 54 PM](https://user-images.githubusercontent.com/30609178/231263719-a8a3b7d3-36a0-4d7f-8ad4-cebe1f560fa4.png)\nFormat:\n```\nContributor details\nYour Expensify account email: <REPLACE EMAIL HERE>\nUpwork Profile Link: <REPLACE LINK HERE>\n```"
+    },
+    {
+      "auteur": "imjaa",
+      "date": "2026-12-10T19:15:24Z",
+      "texte": "Contributor details\nYour Expensify account email: jaletakebede@gmail.com\nUpwork Profile Link: https://www.upwork.com/freelancers/~01e9bd46b6350d34af\n"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-10T19:15:28Z",
+      "texte": "✅ Contributor details stored successfully. Thank you for contributing to Expensify!"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-10T20:15:27Z"
+}

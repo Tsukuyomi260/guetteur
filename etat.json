@@ -70,7 +70,9 @@
     "109160:preparer": "2026-12-08T16:01:49Z",
     "109286:preparer": "2026-12-08T16:01:49Z",
     "109418:preparer": "2026-12-09T13:43:52Z",
-    "109524:preparer": "2026-12-10T04:39:47Z"
+    "109524:preparer": "2026-12-10T04:39:47Z",
+    "109612:preparer": "2026-12-10T20:15:27Z",
+    "109630:preparer": "2026-12-10T20:15:27Z"
   },
   "suivis": {
     "106265": {
@@ -202,7 +204,7 @@
       ],
       "ferme": false,
       "help_wanted": true,
-      "propositions": 23,
+      "propositions": 24,
       "recommande": false
     },
     "108581": {
@@ -299,6 +301,15 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 2,
+      "recommande": false
+    },
+    "109612": {
+      "assignes": [
+        "rojiphil"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 1,
       "recommande": false
     }
   }
