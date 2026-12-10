@@ -69,7 +69,8 @@
     "109141:preparer": "2026-12-09T01:46:46Z",
     "109160:preparer": "2026-12-08T16:01:49Z",
     "109286:preparer": "2026-12-08T16:01:49Z",
-    "109418:preparer": "2026-12-09T13:43:52Z"
+    "109418:preparer": "2026-12-09T13:43:52Z",
+    "109524:preparer": "2026-12-10T04:39:47Z"
   },
   "suivis": {
     "106265": {
@@ -79,7 +80,7 @@
       ],
       "ferme": false,
       "help_wanted": true,
-      "propositions": 21,
+      "propositions": 22,
       "recommande": false
     },
     "107169": {
@@ -201,7 +202,7 @@
       ],
       "ferme": false,
       "help_wanted": true,
-      "propositions": 22,
+      "propositions": 23,
       "recommande": false
     },
     "108581": {
@@ -259,7 +260,7 @@
       "assignes": [],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 0,
+      "propositions": 1,
       "recommande": false
     },
     "108852": {
@@ -269,16 +270,6 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 2,
-      "recommande": false
-    },
-    "109006": {
-      "assignes": [
-        "Krishna2323",
-        "catdevore"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 3,
       "recommande": false
     },
     "109040": {
@@ -299,6 +290,15 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 1,
+      "recommande": false
+    },
+    "109524": {
+      "assignes": [
+        "Pujan92"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 2,
       "recommande": false
     }
   }
