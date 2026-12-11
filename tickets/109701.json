@@ -1,0 +1,46 @@
+{
+  "numero": 109701,
+  "repo": "Expensify/App",
+  "titre": "[$175] Concierge- Link not appeared when user Upload a clear receipt image into the Concierge DM",
+  "lien": "https://github.com/Expensify/App/issues/109701",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "Ollyws"
+  ],
+  "plateformes": [
+    "Android: App",
+    "iOS: App",
+    "Windows: Chrome"
+  ],
+  "corps": "If you haven’t already, check out our [contributing guidelines](https://github.com/Expensify/ReactNativeChat/blob/main/contributingGuides/CONTRIBUTING.md) for onboarding. To join our Slack channel, fill out [this form](https://forms.gle/Q7hnhUJPnQCK7Fe56).\n___\n\n**Version Number:** v9.5.63-1\n**Reproducible in staging?:** Yes\n**Reproducible in production?:** Yes\n**If this was caught during regression testing, add the test name, ID and link from BrowserStack:** https://test-management.browserstack.com/tc/TC-5226\n**Email or phone of affected tester (no customers):** tinvuongduong+applause@gmail.com\n**Issue reported by:** Applause Internal Team\n**Bug source:** Regression TC Execution\n**Device used:** All\n**App Component:** Other\n\n## Action Performed:\n1. Open the link www.staging.new.expensify.com\n2. Sign up with brand new gmail account\n3. Follow onboarding flow (Managed my team 10 -50 >> QBD)\n4. Go to Concierge DM >> Upload a clear receipt image into the Concierge DM\n5. Wait for the Concierge to think and reply.\n6. Verify message includes a link to the transaction thread\n\n## Expected Result:\nmessage includes a link to the transaction thread, when user click on link, user is redirected to WS chat.\n\n## Actual Result:\nthe Scan transaction appeared in WS chat but the Link not appeared upon Concierge replies.\nNote: the issue is reproduced on v9.5.63-1\n\n## Workaround:\nUnknown\n\n## Platforms:\n- [x] Android: App\n- [ ] Android: mWeb Chrome\n- [x] iOS: App\n- [ ] iOS: mWeb Safari\n- [ ] iOS: mWeb Chrome\n- [x] Windows: Chrome\n- [ ] MacOS: Chrome Safari\n\n## Screenshots/Videos\n\nhttps://github.com/user-attachments/assets/388c3630-14fa-4c0e-a583-b2e32a3d8c62\n\n[View all open jobs on GitHub](https://github.com/Expensify/App/issues?q=is%3Aopen+is%3Aissue+label%3A%22Help+Wanted%22)\n\n\n> **Applause Internal Information**\n> Exported by: Julia Ponikarchuk\n> Bug ID: 7336808\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022131268147229297783\">https://www.upwork.com/jobs/~022131268147229297783</a></li>\n        <li>Upwork Job ID: 2131268147229297783</li>\n        <li>Last Price Increase: 2026-12-11</li>\n    </ul>\n</details>",
+  "melvin_confiance": "low",
+  "commentaires": [
+    {
+      "auteur": "applause-bot[bot]",
+      "date": "2026-12-11T05:56:00Z",
+      "texte": "While Applause doesn't embed attachments for this bug, here are the links for quick view:\nhttps://platform.applause.com/services/links/v1/external/dc69f7d354d68187837cb053410cbecd4549081df11c74931045842ed7ac0a8b\n\nhttps://platform.applause.com/services/links/v1/external/d4f28242b1f4e77a08f4b8ba2ec843aa602aab3336c501251376e6f6e72ac6cb\n\nhttps://platform.applause.com/services/links/v1/external/c19b7bc61d5538a7a7261de9eaa3248852b9f44b7050ec1082d57cf189f3802d"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-11T06:01:33Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @Ollyws (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-11T06:01:40Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022131268147229297783"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-11T06:01:42Z",
+      "texte": "## Issue Analysis\n\n> ⚠️ **Preliminary analysis — low confidence in root cause.**\n\n**Symptom:** The receipt creates an expense in workspace chat, but Concierge’s reply lacks the expected transaction link. This is reported on production and staging across web, iOS, and Android.\n\n**Hypothesis:** Concierge’s reply may omit the link or supply it in a format the App does not turn into a hyperlink. The available evidence does **not** establish which occurred.\n\n<details>\n<summary>Code evidence and alternative explanations</summary>\n\n- **Uploading the receipt does not locally generate the expense-link reply.** App sends the attachment and reserves a Concierge reply identity; the server supplies the response content ([attachment handling](https://github.com/Expensify/App/blob/d5496d03ee6845500bd8212fc65e971df079847a/src/libs/actions/Report/index.ts#L1013-L1042), [reply identity](https://github.com/Expensify/App/blob/d5496d03ee6845500bd8212fc65e971df079847a/src/libs/actions/Report/index.ts#L1178-L1191)).\n- **Bare URLs can remain unlinked.** Received HTML is processed with emoji conversion only, not automatic URL linking ([RenderHTML.tsx:73–81](https://github.com/Expensify/App/blob/d5496d03ee6845500bd8212fc65e971df079847a/src/components/RenderHTML.tsx#L73-L81)). This explains a non-clickable URL, but not necessarily an entirely absent one.\n- **A valid ordinary anchor should render.** The anchor renderer preserves its destination and children ([AnchorRenderer.tsx:147–177](https://github.com/Expensify/App/blob/d5496d03ee6845500bd8212fc65e971df079847a/src/components/HTMLEngineProvider/HTMLRenderers/AnchorRenderer.tsx#L147-L177)).\n- **Alternative:** App could display different stored content: `previousMessage` takes precedence over `message` ([ReportActionsUtils.ts:3398–3402](https://github.com/Expensify/App/blob/d5496d03ee6845500bd8212fc65e971df079847a/src/libs/ReportActionsUtils.ts#L3398-L3402)). That possibility remains unverified.\n\nThese findings describe the current checkout; parity with the reported release was not established.\n\n</details>\n\n### Required confirmation\n\nCapture the affected reply’s report/action IDs, raw response, and corresponding Onyx `message`/`previousMessage`:\n- **No transaction reference in supplied content:** escalate to an internal engineer to investigate message generation outside App.\n- **Bare URL supplied:** investigate reply formatting.\n- **Valid anchor supplied but missing onscreen:** investigate App state/rendering.\n\nNo affected payload was supplied, production logs were unavailable, and no live reproduction was performed. A specific code fix would therefore be premature.\n\n### Possibly related\n\n[SMS US — Concierge creates an expense but its URL appears as plain text](https://github.com/Expensify/App/issues/100533) may share the formatting mechanism, but it reports an **unlinked URL**, not an absent one; duplication is unconfirmed.\n\n---\n**Next Steps:** Provide a sanitized affected reply payload or Onyx export to confirm the failing layer.\n\n<!-- melvin-opencode:640d4122-8756-47e9-b3a7-f1d7f760ba5e -->"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin low",
+  "enregistre_le": "2026-12-11T10:21:46Z"
+}

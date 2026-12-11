@@ -1,0 +1,54 @@
+{
+  "numero": 109696,
+  "repo": "Expensify/App",
+  "titre": "[$175] Personal chat fails to load after accumulating hundreds of unread actions",
+  "lien": "https://github.com/Expensify/App/issues/109696",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "mukhrr"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "### Problem\nPersonal chat opens with a blank conversation area. Navigating away and back does not fix it, and no JavaScript errors were observed in the console.\n\n### Reported reproduction\n1. Leave personal chat unread.\n2. Import a large batch of personal-card expenses.\n3. Allow expense and agent activity to accumulate hundreds of unread actions.\n4. Open personal chat.\n\n**Expected:** The conversation and expenses load normally.\n**Actual:** The conversation remains blank.\n\n### Investigation\nmukhrr reported reproducing the issue after the chat accumulated more than 360 actions. The affected account had imported 241 expenses, with subsequent agent comments and log entries increasing the action count. This is the suspected trigger, not a verified exact threshold.\n\n[Original Slack discussion](https://expensify.slack.com/archives/C05LX9D6E07/p1796924412624279)\n\n<details><summary>Issue Owner</summary>Current Issue Owner: @mukhrr</details>\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022131259471227587703\">https://www.upwork.com/jobs/~022131259471227587703</a></li>\n        <li>Upwork Job ID: 2131259471227587703</li>\n        <li>Last Price Increase: 2026-12-11</li>\n    </ul>\n</details>",
+  "melvin_confiance": "low",
+  "commentaires": [
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-11T05:27:06Z",
+      "texte": "Current assignee @mukhrr is eligible for the External assigner, not assigning anyone new."
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-11T05:27:11Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022131259471227587703"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-11T05:33:39Z",
+      "texte": "## Issue Analysis\n\n> ⚠️ **Preliminary analysis — low confidence.** I found a plausible pagination/filtering failure, but cannot yet connect it to the affected chat. **360 actions is not a verified limit.**\n\n### Suspected mechanism\n\nAn invisible unread action could select a history window that becomes empty after filtering, with no automatic pagination recovery.\n\n<details>\n<summary>Supporting code evidence</summary>\n\n1. **Unread selection includes invisible actions.** The initial unread anchor is chosen before visibility filtering: [`usePaginatedReportActions.ts:44–88`](https://github.com/Expensify/App/blob/d5496d03ee6845500bd8212fc65e971df079847a/src/hooks/usePaginatedReportActions.ts#L44-L88).\n2. **An anchor outside saved page ranges can become isolated.** Pagination returns that action alone and disables both pagination directions: [`PaginationUtils.ts:405–430`](https://github.com/Expensify/App/blob/d5496d03ee6845500bd8212fc65e971df079847a/src/libs/PaginationUtils.ts#L405-L430).\n3. **Filtering can then remove the only action**, leaving no visible conversation rows: [`useReportActionsVisibility.ts:64–95`](https://github.com/Expensify/App/blob/d5496d03ee6845500bd8212fc65e971df079847a/src/hooks/useReportActionsVisibility.ts#L64-L95).\n4. **Existing empty-window recovery would skip this state**, because it requires older actions to be available: [`useBackfillWhenNoVisibleActions.ts:35–90`](https://github.com/Expensify/App/blob/d5496d03ee6845500bd8212fc65e971df079847a/src/hooks/useBackfillWhenNoVisibleActions.ts#L35-L90).\n\nThis conditional path can produce an empty conversation without throwing a JavaScript error.\n\n</details>\n\n### What challenges this explanation?\n\n- Normal personal-expense `TRACK` actions are explicitly preserved by transaction filtering; importing many expenses alone does not establish an empty window ([code](https://github.com/Expensify/App/blob/d5496d03ee6845500bd8212fc65e971df079847a/src/libs/ReportActionsUtils.ts#L2699-L2730)).\n- Existing code already recovers from some hidden-only pages.\n- The suspected mechanism does **not yet explain persistence after navigating away and back**.\n- A populated list failing to paint, or an unresolved loading state, remains an alternative explanation.\n\n### Evidence needed before proposing a fix\n\nCapture the affected chat’s state **while blank**, shared privately where appropriate:\n- Report ID, occurrence time, and App version.\n- An Onyx export containing actions, pagination pages, and read state.\n- `OpenReport` and subsequent pagination responses.\n\nThe decisive check is whether the selected unread action is invisible and outside every saved page range. Also distinguish an empty list from persistent skeletons or a populated-but-unpainted list. Without this evidence, recommending a particular code change would be premature.\n\n### Related investigation\n\n[Self DM chat doesn't load — persistent skeletons despite OpenReport returning](https://github.com/Expensify/App/issues/97574) is a closed, similar report referenced by the existing recovery code—not a confirmed duplicate.\n\n---\n**Next Steps:** Reply with `@MelvinBot <your feedback>` to refine this analysis.\n\n<!-- melvin-opencode:4bf9f1a7-51df-4cff-905e-c4c739f7b17f -->"
+    },
+    {
+      "auteur": "mukhrr",
+      "date": "2026-12-11T06:26:07Z",
+      "texte": "@MelvinBot please open a PR for this, root cause and fix below.\n\n**Repro** (opening the chat alone is fine, it breaks after posting)\n1. Have a chat with a few hundred actions and the unread marker on an old one (on affected account card import + agent comments added ~360 actions while the chat was never opened)\n2. Open the chat, it opens on the unread page and newest page is not loaded\n3. Post a message\n4. List collapses to one old message, or blank if that action is hidden. Back and tab switch dont fix it, reload does\n\n**Root cause**\n`usePaginatedReportActions` keeps `lastReadTime` from mount and anchors the list on the oldest unread action. Posting runs the jump to newest in `useReportActionsNewActionLiveTail`: `setTreatAsNoPaginationAnchor(true)`, then `pruneReportActionPagesToNewestWindow`, then `setTreatAsNoPaginationAnchor(false)`. After the prune the stale anchor is outside every page, so `getContinuousChain` returns it alone. The state lives on the mounted screen, so there is no refetch on Back.\n\n**Fix**, only in `src/hooks/useReportActionsPagination.ts`\n- rename the existing state setter to `setTreatAsNoPaginationAnchorState`\n- add `const [isUnreadAnchorReleased, setIsUnreadAnchorReleased] = useState(false)`\n- add a wrapper `setTreatAsNoPaginationAnchor(value)` that calls `setIsUnreadAnchorReleased(true)` when `value` is true, then calls the state setter. The hook keeps returning the wrapper under the same name\n- pass `shouldLinkToOldestUnreadReportAction: !shouldBeAlignedToTop && !isUnreadAnchorReleased` to `usePaginatedReportActions`\n\nDont touch `PaginationUtils`, `usePaginatedReportActions` or the live tail hook.\n\n**Test**, in `tests/unit/hooks/useReportActionsPagination.test.ts`\n- chat report with `lastReadTime` between action 1 and 2, four ADDCOMMENT actions `1..4`, pages `[['4','3'],['2','1']]`\n- expect the list to be `['2','1']` on mount\n- call `setTreatAsNoPaginationAnchor(true)`, set pages to `[['4','3']]`, call `setTreatAsNoPaginationAnchor(false)`\n- expect `['4','3']`. Without the fix it gives `['2']`\n\n"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-11T06:38:23Z",
+      "texte": "🤖 Draft PR created: https://github.com/Expensify/App/pull/109707\nMark it as \"Ready for review\" or ask me to do that for you when it is ready for review."
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-11T06:38:58Z",
+      "texte": "🤖 Web test steps verification results: ⚠️ partial\n\nOpened draft [Prevent chat collapse after posting from an old unread page](https://github.com/Expensify/App/pull/109707) with your requested fix and regression test; all 5 scoped unit tests and static checks passed. Browser verification was blocked by a disconnected session and snapshot timeout.\n\n| Step | Status |\n|------|--------|\n| <details><summary>Ordinary chat posting</summary>Session unavailable; behavior could not be verified.</details> | ➖ |\n| <details><summary>Open old unread messages, post, then navigate away/back</summary>Session unavailable; the full scenario could not be verified in-app. The unit regression reproduced the failure before the fix and passed afterward.</details> | ➖ |\n\n_no recording available_\n\n<!-- melvin-opencode:1f38d04f-f6b2-42cd-9302-dae609f99641 -->"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin low",
+  "enregistre_le": "2026-12-11T10:21:46Z"
+}

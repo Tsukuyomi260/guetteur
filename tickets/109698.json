@@ -1,0 +1,44 @@
+{
+  "numero": 109698,
+  "repo": "Expensify/App",
+  "titre": "[$175] Copilot-Card assignment failed error triggers when limited copilot try to assign card",
+  "lien": "https://github.com/Expensify/App/issues/109698",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "nkdengineer"
+  ],
+  "plateformes": [
+    "Windows: Chrome"
+  ],
+  "corps": "If you haven’t already, check out our [contributing guidelines](https://github.com/Expensify/ReactNativeChat/blob/main/contributingGuides/CONTRIBUTING.md) for onboarding. To join our Slack channel, fill out [this form](https://forms.gle/Q7hnhUJPnQCK7Fe56).\n___\n\n**Version Number:** v9.5.63-1\n**Reproducible in staging?:** Yes\n**Reproducible in production?:** Yes\n**If this was caught during regression testing, add the test name, ID and link from BrowserStack:** https://test-management.browserstack.com/projects/2219752/test-runs/182716332/folder/57604648/41236699/5020653224?sort=%2Bidentifier\n**Email or phone of affected tester (no customers):** N/A\n**Issue reported by:** Applause Internal Team\n**Bug source:** Regression TC Execution\n**Device used:** Windows 10 / Chrome\n**App Component:** User Settings\n\n## Action Performed:\nPrecondition: Owner workspace has and active Company feed and added a limit Copilot\n\n1. Login as the account that has limited copilot access\n2. Navigate to Workspace < Company Cards\n3. Start the card assigment flow until reach \"Let's double check that everything looks right.\"\n4. Click on \"Add card\"\nResult: Card assignment failed error triggers\n\n## Expected Result:\nThe card is assigned to the member\n\n## Actual Result:\nCard assignment failed error triggers\n\n## Workaround:\nUnknown\n\n## Platforms:\n- [ ] Android: App\n- [ ] Android: mWeb Chrome\n- [ ] iOS: App\n- [ ] iOS: mWeb Safari\n- [ ] iOS: mWeb Chrome\n- [x] Windows: Chrome\n- [ ] MacOS: Chrome Safari\n\n## Screenshots/Videos\n\nhttps://github.com/user-attachments/assets/420d43bb-8039-4a2d-aef0-e5ffe5c6fb63\n\n[View all open jobs on GitHub](https://github.com/Expensify/App/issues?q=is%3Aopen+is%3Aissue+label%3A%22Help+Wanted%22)\n\n\n> **Applause Internal Information**\n> Exported by: Julia Ponikarchuk\n> Bug ID: 7336801\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022131261642636418537\">https://www.upwork.com/jobs/~022131261642636418537</a></li>\n        <li>Upwork Job ID: 2131261642636418537</li>\n        <li>Last Price Increase: 2026-12-11</li>\n    </ul>\n</details>",
+  "melvin_confiance": "low",
+  "commentaires": [
+    {
+      "auteur": "applause-bot[bot]",
+      "date": "2026-12-11T05:31:01Z",
+      "texte": "While Applause doesn't embed attachments for this bug, here are the links for quick view:\nhttps://platform.applause.com/services/links/v1/external/d6b50d7796c2b1c1eba9085764f24f9e8a6b4041962a6f1a683cc70dd4d1d957"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-11T05:35:43Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @nkdengineer (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-11T05:35:49Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022131261642636418537"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-11T05:35:53Z",
+      "texte": "## Issue Analysis\n\n> ⚠️ **Preliminary — low confidence in the root cause.** The client failure path is identified, but the actual rejection reason is not.\n\n**Reported behavior:** A limited copilot reaches company-card assignment confirmation, then receives “Card assignment failed.” instead of completing assignment.\n\n### Findings\n\nThe initial permission-mismatch hypothesis is plausible, but **not confirmed**:\n\n- Assignment eligibility checks workspace/domain permissions and feed status, without checking limited-copilot access.\n- Confirmation submits `AssignCard`. The reported message comes from generic failure handling—not a specific permission-denied response.\n- Connecting a **new feed** explicitly blocks limited copilots, but that does not establish the intended permissions for assigning an **existing-feed card**.\n\n<details>\n<summary>Code evidence and alternative explanations</summary>\n\n- [Assignment eligibility checks](https://github.com/Expensify/App/blob/d5496d03ee6845500bd8212fc65e971df079847a/src/hooks/useAssignCard.ts#L38-L104) explain why the copilot can enter the flow.\n- [Confirmation submission](https://github.com/Expensify/App/blob/d5496d03ee6845500bd8212fc65e971df079847a/src/pages/workspace/companyCards/assignCard/ConfirmationStep.tsx#L103-L144) checks feed expiration and duplicate assignment, then invokes assignment.\n- [Assignment request and failure handling](https://github.com/Expensify/App/blob/d5496d03ee6845500bd8212fc65e971df079847a/src/libs/actions/CompanyCards.ts#L526-L610) map an unsuccessful operation to the generic error.\n- [Request enhancement](https://github.com/Expensify/App/blob/d5496d03ee6845500bd8212fc65e971df079847a/src/libs/Network/enhanceParameters.ts#L80-L101) preserves delegated authorization; entering the flow does not grant unrestricted owner access.\n- [New-feed setup](https://github.com/Expensify/App/blob/d5496d03ee6845500bd8212fc65e971df079847a/src/pages/workspace/companyCards/addNew/DynamicAddNewCardPage.tsx#L89-L99) has an explicit limited-copilot restriction.\n- [Copilot documentation](https://github.com/Expensify/App/blob/d5496d03ee6845500bd8212fc65e971df079847a/docs/articles/new-expensify/settings/Manage-Copilot-Access.md#L27-L50) does not explicitly exclude existing-feed card assignment.\n\nInvalid feed/card/assignee data or a terminal request failure could also produce the generic error. These findings describe the inspected checkout; parity with the reported release has not been verified.\n\n</details>\n\n### Required confirmation\n\nObtain a sanitized failed `AssignCard` response containing its `jsonCode` and error text, plus a request ID and approximate UTC timestamp. No correlatable request identifiers were supplied, and production-log access was unavailable.\n\n**Do not add a blanket copilot restriction yet:** first establish whether assignment is intentionally forbidden. If supported, a server-side rejection would require escalation to an internal engineer; if forbidden, the App should prevent submission with the established no-access treatment.\n\n### Possibly related\n\n[Red dot without error when a copilot freezes a member’s card](https://github.com/Expensify/App/issues/109540) involves another limited-copilot card action, but is not a confirmed duplicate.\n\n---\n**Next Steps:** Provide the sanitized response or request details to confirm the cause before implementation.\n\n<!-- melvin-opencode:b507f194-4d9e-4d56-a7da-1248f3740486 -->"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin low",
+  "enregistre_le": "2026-12-11T10:21:46Z"
+}
