@@ -85,16 +85,6 @@
     "109732:preparer": "2026-12-11T10:21:46Z"
   },
   "suivis": {
-    "106265": {
-      "assignes": [
-        "jayeshmangwani",
-        "roryabraham"
-      ],
-      "ferme": false,
-      "help_wanted": true,
-      "propositions": 22,
-      "recommande": false
-    },
     "107169": {
       "assignes": [
         "getusha",
@@ -312,15 +302,6 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 2,
-      "recommande": false
-    },
-    "109701": {
-      "assignes": [
-        "Ollyws"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 0,
       "recommande": false
     }
   }
