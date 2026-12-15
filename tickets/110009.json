@@ -1,0 +1,52 @@
+{
+  "numero": 110009,
+  "repo": "Expensify/App",
+  "titre": "[$175] Onboarding - Work email verification rejects valid magic code",
+  "lien": "https://github.com/Expensify/App/issues/110009",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "huult"
+  ],
+  "plateformes": [
+    "Android: App",
+    "iOS: App",
+    "Windows: Chrome",
+    "MacOS: Chrome Safari"
+  ],
+  "corps": "If you haven’t already, check out our [contributing guidelines](https://github.com/Expensify/ReactNativeChat/blob/main/contributingGuides/CONTRIBUTING.md) for onboarding. To join our Slack channel, fill out [this form](https://forms.gle/Q7hnhUJPnQCK7Fe56).\n___\n\n**Version Number:** 9.5.64-3\n**Reproducible in staging?:** Yes\n**Reproducible in production?:** Yes\n**If this was caught during regression testing, add the test name, ID and link from BrowserStack:** https://github.com/Expensify/App/pull/109552\n**Email or phone of affected tester (no customers):** qatesterdevice+33pjh@gmail.com\n**Issue reported by:** Applause Internal Team\n**Bug source:** Pull Request QA execution\n**Device used:** MacBook Pro/13.7.8, Samsung Galaxy S21/Android 15, iPhone 13/18.6.2\n**App Component:** Other\n\n## Action Performed:\n1. Launch Expensify app\n2. Log in with valid credentials\n3. Open the app with an email address not associated with an existing Expensify account.\n4. Proceed to the \"What's your work email?\" onboarding screen.\n5. Enter a work email address that is already associated with an existing Expensify account that does not have 2FA enabled\n6. Enter the valid verification code received by email.\n\n## Expected Result:\nThe valid verification code is accepted, allowing the user to proceed with the work email onboarding flow.\n\n## Actual Result:\nThe app displays an error when entering magic code, even when entering the correct verification code.\n\n## Workaround:\nUnknown\n\n## Platforms:\n- [x] Android: App\n- [ ] Android: mWeb Chrome\n- [x] iOS: App\n- [ ] iOS: mWeb Safari\n- [ ] iOS: mWeb Chrome\n- [x] Windows: Chrome\n- [x] MacOS: Chrome Safari\n\n## Screenshots/Videos\n\nhttps://github.com/user-attachments/assets/249020d7-193b-496d-803f-68ce230ec702\n\n[View all open jobs on GitHub](https://github.com/Expensify/App/issues?q=is%3Aopen+is%3Aissue+label%3A%22Help+Wanted%22)\n\n\n> **Applause Internal Information**\n> Exported by: Julia Ponikarchuk\n> Bug ID: 7339716\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022132744443644089824\">https://www.upwork.com/jobs/~022132744443644089824</a></li>\n        <li>Upwork Job ID: 2132744443644089824</li>\n        <li>Last Price Increase: 2026-12-15</li>\n    </ul>\n</details>",
+  "melvin_confiance": "low",
+  "commentaires": [
+    {
+      "auteur": "applause-bot[bot]",
+      "date": "2026-12-15T07:39:59Z",
+      "texte": "While Applause doesn't embed attachments for this bug, here are the links for quick view:\nhttps://platform.applause.com/services/links/v1/external/c6943362aeb7d38431bcb2e481ab38f18c68e1350457ea4ea1966fe792b58d29"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-15T07:47:50Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @huult (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-15T07:47:56Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022132744443644089824"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-15T07:48:02Z",
+      "texte": "## Issue Analysis\n\n> ⚠️ **Preliminary analysis — low confidence in the incident’s root cause.** The code distinguishes an invalid verification code from an account-merge restriction; the report does not establish which occurred.\n\n### Findings\n\nSubmitting this screen performs **account merging**, not just email verification. Therefore, a correct code alone does not guarantee that onboarding can advance.\n\n<details>\n<summary>Code evidence and alternative explanations</summary>\n\n- **Submission:** The client sends `workEmail`, the entered `validateCode`, and the source `accountID` to the merge endpoint. No wrong-endpoint routing was established: [Session/index.ts:2086–2089](https://github.com/Expensify/App/blob/ae879baea3049d5d3279436b3f312c92981e2862/src/libs/actions/Session/index.ts#L2086-L2089).\n- **Invalid code versus blocked merge:** The exact invalid-code response produces retryable code feedback. Other `666` responses, or an explicit server merge-block flag, produce the blocking screen: [Session/index.ts:2095–2117](https://github.com/Expensify/App/blob/ae879baea3049d5d3279436b3f312c92981e2862/src/libs/actions/Session/index.ts#L2095-L2117).\n- **Post-merge failure:** Even after successful authentication, destination-account initialization must complete. An error after code entry therefore does not necessarily mean the code was rejected: [Session/index.ts:2132–2147](https://github.com/Expensify/App/blob/ae879baea3049d5d3279436b3f312c92981e2862/src/libs/actions/Session/index.ts#L2132-L2147).\n- **Conditional resend concern:** Resend targets `credentials.login`, while merge submission targets `workEmail`. This warrants investigation **if the tester used resend**, but does not explain the documented first-code flow by itself: [BaseOnboardingWorkEmailValidation.tsx:266–270](https://github.com/Expensify/App/blob/ae879baea3049d5d3279436b3f312c92981e2862/src/pages/OnboardingWorkEmailValidation/BaseOnboardingWorkEmailValidation.tsx#L266-L270).\n\n</details>\n\n### What would confirm the cause?\n\nCapture the **exact visible error** and a sanitized failed merge response containing `jsonCode`, `message`, `title`, and relevant onboarding flags. Also confirm whether resend was used. Exclude verification codes, authentication tokens, and unrelated personal data.\n\nThese distinguish genuine code rejection, an account-merge restriction, and a failure after successful merging. **No implementation recommendation is justified yet; merge restrictions should not be bypassed.**\n\n### Related context\n\n[Onboarding — Explain how to merge when “We couldn't add [work email]” blocks the user](https://github.com/Expensify/App/issues/105015) explicitly covers blocked existing-account merges. The [associated guidance PR](https://github.com/Expensify/App/pull/109552) preserves the invalid-code branch; discovery during its QA does not establish that it introduced this failure.\n\n**Verification limitation:** Dependency installation failed, so I could not verify behavior in the App. No production confirmation was obtained.\n\n---\n**Next Steps:** Reply with `@MelvinBot <your feedback>` and the sanitized error evidence to refine this analysis.\n\n<!-- melvin-opencode:82cf6ad8-a5c3-48d5-a7a2-3afd06627553 -->"
+    },
+    {
+      "auteur": "Aryaa1704",
+      "date": "2026-12-15T08:00:11Z",
+      "texte": "### Proposal\n\n### Please re-state the problem that we are trying to solve in this issue.\nDuring onboarding, when a user enters a work email that belongs to an existing Expensify account (without 2FA) and enters the magic code, the app rejects the valid verification code and displays an error.\n\n### What is the root cause of that problem?\nIn \\src/pages/OnboardingWorkEmailValidation/BaseOnboardingWorkEmailValidation.tsx\\, \\sendValidateCode\\ calls \\\resendValidateCode({reasonCode: null}, credentials.login)\\, which sends the verification code to \\credentials.login\\ (the current personal account) instead of \\workEmail\\ (the target work account being merged). When \\mergeIntoAccountAndLogin\\ is later called in \\src/libs/actions/Session/index.ts\\, it validates the entered \\\u000balidateCode\\ against \\workEmail\\, causing a mismatch if the user used resend or if the code was issued for \\credentials.login\\.\n\n### What changes do you think we should make in order to solve the problem?\n- Update \\sendValidateCode\\ in \\src/pages/OnboardingWorkEmailValidation/BaseOnboardingWorkEmailValidation.tsx\\ to pass \\workEmail\\ (falling back to \\credentials?.login\\ only if \\workEmail\\ is unavailable) to \\\resendValidateCode\\.\n- Ensure \\mergeIntoAccountAndLogin\\ in \\src/libs/actions/Session/index.ts\\ only sets \\ONYXKEYS.ONBOARDING_ERROR_MESSAGE_TRANSLATION_KEY\\ for invalid-code responses and surfaces the appropriate error state without rejecting valid codes.\n\n### What alternative solutions did you explore? (Optional)\nN/A\n\n---\n- Expensify account email: \\\u0007ryansharma6745@gmail.com\\\n- Business / Working Email: \\\u0007dmin@synkrocast.dev\\\n- Upwork Profile Link: https://www.upwork.com/freelancers/~01e11869b3c0918808"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin low",
+  "enregistre_le": "2026-12-15T08:01:49Z"
+}

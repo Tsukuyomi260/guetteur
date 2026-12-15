@@ -83,12 +83,15 @@
     "109711:preparer": "2026-12-11T10:21:46Z",
     "109723:preparer": "2026-12-11T10:21:46Z",
     "109732:preparer": "2026-12-11T10:21:46Z",
-    "109858:preparer": "2026-12-14T10:47:21Z"
+    "109858:preparer": "2026-12-14T10:47:21Z",
+    "110008:preparer": "2026-12-15T08:01:49Z",
+    "110009:preparer": "2026-12-15T08:01:49Z"
   },
   "suivis": {
     "107169": {
       "assignes": [
         "getusha",
+        "mallenexpensify",
         "mountiny"
       ],
       "ferme": false,
@@ -123,18 +126,6 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 1,
-      "recommande": false
-    },
-    "107866": {
-      "assignes": [
-        "KJ21-ENG",
-        "mallenexpensify",
-        "roryabraham",
-        "thelullabyy"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 0,
       "recommande": false
     },
     "108160": {
@@ -184,6 +175,7 @@
     "108386": {
       "assignes": [
         "QichenZhu",
+        "madmax330",
         "neerajbachani"
       ],
       "ferme": false,
@@ -225,7 +217,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 1,
+      "propositions": 2,
       "recommande": false
     },
     "108833": {
@@ -255,7 +247,7 @@
       "assignes": [],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 1,
+      "propositions": 2,
       "recommande": false
     },
     "109040": {
@@ -275,7 +267,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 2,
+      "propositions": 3,
       "recommande": false
     },
     "109696": {
@@ -287,16 +279,16 @@
       "propositions": 0,
       "recommande": false
     },
-    "109698": {
+    "110008": {
       "assignes": [
-        "nkdengineer"
+        "thelullabyy"
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 2,
+      "propositions": 1,
       "recommande": false
     },
-    "109858": {
+    "110009": {
       "assignes": [
         "huult"
       ],
