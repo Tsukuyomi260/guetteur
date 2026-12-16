@@ -83,6 +83,7 @@
     "109711:preparer": "2026-12-11T10:21:46Z",
     "109723:preparer": "2026-12-11T10:21:46Z",
     "109732:preparer": "2026-12-11T10:21:46Z",
+    "109838:preparer": "2026-12-16T03:38:52Z",
     "109858:preparer": "2026-12-14T10:47:21Z",
     "110008:preparer": "2026-12-15T08:01:49Z",
     "110009:preparer": "2026-12-15T08:01:49Z"
@@ -120,6 +121,7 @@
     },
     "107765": {
       "assignes": [
+        "mallenexpensify",
         "mountiny",
         "truph01"
       ],
@@ -236,7 +238,8 @@
         "Julesssss",
         "ZhenjaHorbach",
         "adamgrzybowski",
-        "flaviadefaria"
+        "flaviadefaria",
+        "mallenexpensify"
       ],
       "ferme": false,
       "help_wanted": false,
@@ -254,7 +257,8 @@
       "assignes": [
         "Beamanator",
         "abbasifaizan70",
-        "jayeshmangwani"
+        "jayeshmangwani",
+        "mallenexpensify"
       ],
       "ferme": false,
       "help_wanted": false,
@@ -285,16 +289,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 1,
-      "recommande": false
-    },
-    "110009": {
-      "assignes": [
-        "huult"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 1,
+      "propositions": 4,
       "recommande": false
     }
   }
