@@ -86,7 +86,9 @@
     "109838:preparer": "2026-12-16T03:38:52Z",
     "109858:preparer": "2026-12-14T10:47:21Z",
     "110008:preparer": "2026-12-15T08:01:49Z",
-    "110009:preparer": "2026-12-15T08:01:49Z"
+    "110009:preparer": "2026-12-15T08:01:49Z",
+    "110133:preparer": "2026-12-16T14:51:52Z",
+    "110174:preparer": "2026-12-16T14:51:52Z"
   },
   "suivis": {
     "107169": {
@@ -290,6 +292,15 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 4,
+      "recommande": false
+    },
+    "110174": {
+      "assignes": [
+        "FitseTLT"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 3,
       "recommande": false
     }
   }
