@@ -88,7 +88,8 @@
     "110008:preparer": "2026-12-15T08:01:49Z",
     "110009:preparer": "2026-12-15T08:01:49Z",
     "110133:preparer": "2026-12-16T14:51:52Z",
-    "110174:preparer": "2026-12-16T14:51:52Z"
+    "110174:preparer": "2026-12-16T14:51:52Z",
+    "110253:preparer": "2026-12-16T22:25:26Z"
   },
   "suivis": {
     "107169": {
@@ -301,6 +302,15 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 3,
+      "recommande": false
+    },
+    "110253": {
+      "assignes": [
+        "suneox"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 2,
       "recommande": false
     }
   }
