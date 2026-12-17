@@ -92,17 +92,6 @@
     "110253:preparer": "2026-12-16T22:25:26Z"
   },
   "suivis": {
-    "107169": {
-      "assignes": [
-        "getusha",
-        "mallenexpensify",
-        "mountiny"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 1,
-      "recommande": false
-    },
     "107597": {
       "assignes": [
         "DylanDylann",
@@ -310,7 +299,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 2,
+      "propositions": 3,
       "recommande": false
     }
   }
