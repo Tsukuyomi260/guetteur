@@ -89,13 +89,16 @@
     "110009:preparer": "2026-12-15T08:01:49Z",
     "110133:preparer": "2026-12-16T14:51:52Z",
     "110174:preparer": "2026-12-16T14:51:52Z",
-    "110253:preparer": "2026-12-16T22:25:26Z"
+    "110253:preparer": "2026-12-16T22:25:26Z",
+    "110329:preparer": "2026-12-17T08:53:07Z",
+    "110336:preparer": "2026-12-17T08:53:07Z"
   },
   "suivis": {
     "107597": {
       "assignes": [
         "DylanDylann",
-        "garrettmknight"
+        "garrettmknight",
+        "iwiznia"
       ],
       "ferme": false,
       "help_wanted": false,
@@ -242,7 +245,7 @@
       "assignes": [],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 2,
+      "propositions": 3,
       "recommande": false
     },
     "109040": {
@@ -300,6 +303,15 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 3,
+      "recommande": false
+    },
+    "110329": {
+      "assignes": [
+        "parasharrajat"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 1,
       "recommande": false
     }
   }
