@@ -1,5 +1,6 @@
 {
   "deja_signale": {
+    "105153:jouable": "2026-12-17T15:29:50Z",
     "106265:preparer": "2026-12-02T01:54:42Z",
     "106266:preparer": "2026-12-01T05:59:00Z",
     "106630:jouable": "2026-11-24T17:34:13Z",
@@ -59,6 +60,7 @@
     "108581:preparer": "2026-12-02T01:54:42Z",
     "108584:preparer": "2026-12-02T01:54:42Z",
     "108592:preparer": "2026-12-02T01:54:42Z",
+    "108736:jouable": "2026-12-17T15:29:50Z",
     "108833:preparer": "2026-12-03T22:20:05Z",
     "108846:preparer": "2026-12-03T22:20:05Z",
     "108848:preparer": "2026-12-03T22:20:05Z",
@@ -91,7 +93,11 @@
     "110174:preparer": "2026-12-16T14:51:52Z",
     "110253:preparer": "2026-12-16T22:25:26Z",
     "110329:preparer": "2026-12-17T08:53:07Z",
-    "110336:preparer": "2026-12-17T08:53:07Z"
+    "110336:preparer": "2026-12-17T08:53:07Z",
+    "110362:preparer": "2026-12-17T15:29:50Z",
+    "110384:preparer": "2026-12-17T15:29:50Z",
+    "110386:preparer": "2026-12-17T15:29:50Z",
+    "110390:preparer": "2026-12-17T15:29:50Z"
   },
   "suivis": {
     "107597": {
@@ -312,6 +318,42 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 1,
+      "recommande": false
+    },
+    "110362": {
+      "assignes": [
+        "cretadn22"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 2,
+      "recommande": false
+    },
+    "110384": {
+      "assignes": [
+        "getusha"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 2,
+      "recommande": false
+    },
+    "110386": {
+      "assignes": [
+        "bernhardoj"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 2,
+      "recommande": false
+    },
+    "110390": {
+      "assignes": [
+        "FitseTLT"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
       "recommande": false
     }
   }

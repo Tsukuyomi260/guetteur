@@ -1,0 +1,40 @@
+{
+  "numero": 110390,
+  "repo": "Expensify/App",
+  "titre": "[$175] New Expensify incorrectly displays Monthly settlements are enabled when set to Daily in Classic",
+  "lien": "https://github.com/Expensify/App/issues/110390",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "FitseTLT"
+  ],
+  "plateformes": [
+    "Windows: Chrome",
+    "MacOS: Chrome / Safari"
+  ],
+  "corps": "If you haven’t already, check out our [contributing guidelines](https://github.com/Expensify/ReactNativeChat/blob/main/contributingGuides/CONTRIBUTING.md) for onboarding. To join our Slack channel, fill out [this form](https://forms.gle/Q7hnhUJPnQCK7Fe56).\n___\n\n**Version Number:** 9.5.64-6\n**Reproducible in staging?:** Needs Reproduction (Blocked as this requires an bank account with 90 day balance)\n**Reproducible in production?:** Needs Reproduction\n**If this was caught during regression testing, add the test name, ID and link from BrowserStack:**\n**Email or phone of affected tester (no customers):**\n**Logs:** https://stackoverflow.com/c/expensify/questions/4856\n**Expensify/Expensify Issue URL:**\n**Issue reported by:** @Justin-Hayes-PH \n**Slack conversation** (hyperlinked to channel name): [#Expensify Bugs](https://expensify.slack.com/archives/C049HHMV9SM/p1797462621114349)\n\n## Action Performed:\n\n1. Check Classic settlement frequency for Expensify \n2. Check New Expensify settlement frequency\n\n## Expected Result:\nReflect the true settlement frequency in both locations\n## Actual Result:\nNew Expensify shows Monthly, Classic shows Daily. Settlements are truly processed Daily.\n## Workaround:\nUnknown\n## Platforms:\nSelect the officially supported platforms where the issue was reproduced:\n- [ ] Android: App\n- [ ] Android: mWeb Chrome\n- [ ] iOS: App\n- [ ] iOS: mWeb Safari\n- [ ] iOS: mWeb Chrome\n- [x] Windows: Chrome\n- [x] MacOS: Chrome / Safari\n\n## Screenshots/Videos\n\n\n[View all open jobs on GitHub](https://github.com/Expensify/App/issues?q=is%3Aopen+is%3Aissue+label%3A%22Help+Wanted%22)\n\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022133561058297408900\">https://www.upwork.com/jobs/~022133561058297408900</a></li>\n        <li>Upwork Job ID: 2133561058297408900</li>\n        <li>Last Price Increase: 2026-12-17</li>\n    </ul>\n</details>",
+  "melvin_confiance": "low",
+  "commentaires": [
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-17T13:52:47Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @FitseTLT (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-17T13:52:52Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022133561058297408900"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-17T13:52:58Z",
+      "texte": "## Issue Analysis\n\n> ⚠️ **Preliminary analysis (low confidence)** — the display logic is identified, but the reported mismatch’s root cause is not confirmed.\n\n### Findings\n\nNew Expensify displays **Monthly whenever `monthlySettlementDate` is truthy**. It does not independently check the actual settlement schedule.\n\nImportantly, `isMonthlySettlementAllowed` controls whether Monthly can be selected—not necessarily the current frequency. Requiring that flag for the Monthly label would be unsafe: existing tests explicitly support monthly settlement after eligibility is lost.\n\n<details>\n<summary>Code evidence and alternative explanations</summary>\n\n- **Display logic:** [WorkspaceCardSettingsPage.tsx:60–70](https://github.com/Expensify/App/blob/58aa109811afd72800b8e560b0375913719047bd/src/pages/workspace/expensifyCard/WorkspaceCardSettingsPage.tsx#L60-L70).\n- **Eligibility is separate from configured frequency:** [WorkspaceSettlementFrequencyPageTest.tsx:134–173](https://github.com/Expensify/App/blob/58aa109811afd72800b8e560b0375913719047bd/tests/ui/WorkspaceSettlementFrequencyPageTest.tsx#L134-L173).\n\nTwo plausible alternatives remain:\n1. **Failed setting change leaves Monthly cached.** An existing test documents that a failed Daily→Monthly change can retain the optimistic monthly date when the previous date was absent: [CardSettlementFrequencyTest.ts:114–126](https://github.com/Expensify/App/blob/58aa109811afd72800b8e560b0375913719047bd/tests/actions/CardSettlementFrequencyTest.ts#L114-L126). The issue does not say whether such a change was attempted.\n2. **Different fund/program or inherited settings.** NewDot chooses a settlement fund and merges root settings with program-specific settings. Comparing different funds, or inheriting a retained root date, could produce different labels: [useDefaultFundID.ts:22–70](https://github.com/Expensify/App/blob/58aa109811afd72800b8e560b0375913719047bd/src/hooks/useDefaultFundID.ts#L22-L70), [CardUtils.ts:2023–2064](https://github.com/Expensify/App/blob/58aa109811afd72800b8e560b0375913719047bd/src/libs/CardUtils.ts#L2023-L2064).\n\nNeither alternative is confirmed for this report.\n\n</details>\n\n### Evidence needed to confirm\n\nThrough an appropriate private support channel, collect:\n- The affected workspace/fund and card program, confirming both interfaces show the same account.\n- NewDot’s cached card settings and a fresh settings response.\n- Whether a Monthly change was recently attempted and whether it failed.\n\nThese distinguish a client rollback/cache problem from incorrect server-provided settings. **No specific fix is justified yet.**\n\n**Verification:** Browser verification was unavailable because dependency installation failed. No code was changed.\n\n---\n**Next Steps:** Reply with `@MelvinBot <your feedback>` to refine this analysis.\n\n<!-- melvin-opencode:a0d79377-ac8b-437e-87fb-34f66a1ff475 -->"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin low",
+  "enregistre_le": "2026-12-17T15:29:50Z"
+}
