@@ -1,0 +1,44 @@
+{
+  "numero": 110473,
+  "repo": "Expensify/App",
+  "titre": "[$175] Accounting - Connected and removed messages posted in different threads",
+  "lien": "https://github.com/Expensify/App/issues/110473",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "suneox"
+  ],
+  "plateformes": [
+    "Windows: Chrome"
+  ],
+  "corps": "If you haven’t already, check out our [contributing guidelines](https://github.com/Expensify/ReactNativeChat/blob/main/contributingGuides/CONTRIBUTING.md) for onboarding. To join our Slack channel, fill out [this form](https://forms.gle/Q7hnhUJPnQCK7Fe56).\n___\n\n**Version Number:** 9.5.65-1\n**Reproducible in staging?:** Yes\n**Reproducible in production?:** Yes\n**If this was caught during regression testing, add the test name, ID and link from BrowserStack:** https://github.com/Expensify/App/pull/109834\n**Email or phone of affected tester (no customers):** -\n**Issue reported by:** Applause Internal Team\n**Bug source:** Exploratory - Significant User Experience Deterioration\n**Device used:** Win 11 / Chrome\n**App Component:** Other\n\n## Action Performed:\nPrecondition: better to use new workspace. \n\n1. Go to workspace > Connections \n2. Connect integration (e.g. Count, SageIntacct)\n3. Go to #admins room and note posted messages\n4. Go to workspace > Connections \n5. Disconnect integration\n6. Go to #admins room and note posted messages\n\n## Expected Result:\nStep 3 and 6: connected and removed messsages posted in same thread: it can be in the main chat history or in the thread under 'enabled accounting' message.\n\n## Actual Result:\nStep 3. 'Connected to <..>' messsage posted in thread under 'enabled accounting' message.\nStep 6. 'Removed <..>' messsage posted in main chat history.\n\n## Workaround:\nUnknown\n\n## Platforms:\n- [ ] Android: App\n- [ ] Android: mWeb Chrome\n- [ ] iOS: App\n- [ ] iOS: mWeb Safari\n- [ ] iOS: mWeb Chrome\n- [x] Windows: Chrome\n- [ ] MacOS: Chrome Safari\n\n## Screenshots/Videos\n\nhttps://github.com/user-attachments/assets/3e989fba-5ef3-4c1c-922d-3744629a851c\n\n[View all open jobs on GitHub](https://github.com/Expensify/App/issues?q=is%3Aopen+is%3Aissue+label%3A%22Help+Wanted%22)\n\n\n> **Applause Internal Information**\n> Exported by: Svetlana Lazutkina\n> Bug ID: 7341952\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022133667780683841005\">https://www.upwork.com/jobs/~022133667780683841005</a></li>\n        <li>Upwork Job ID: 2133667780683841005</li>\n        <li>Last Price Increase: 2026-12-17</li>\n    </ul>\n</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "applause-bot[bot]",
+      "date": "2026-12-17T20:48:58Z",
+      "texte": "While Applause doesn't embed attachments for this bug, here are the links for quick view:\nhttps://platform.applause.com/services/links/v1/external/d1829760fa19f8195d36b34f5d86832134e486e76b67194942f7356702a70804"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-17T20:56:51Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @suneox (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-17T20:56:56Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022133667780683841005"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-17T20:57:07Z",
+      "texte": "## Issue Analysis\n\n> ⚠️ **Preliminary analysis:** Server-side audit-message routing is the leading hypothesis, but the exact root cause is not yet confirmed.\n\n### Findings\n\nThe reported behavior is consistent with the server placing “Connected to…” in the accounting-enabled thread and “Removed…” in the admins room. **No App-side code was found that deliberately routes these messages differently.**\n\n<details>\n<summary>Supporting code evidence</summary>\n\n- Connect requests supply workspace information, not thread destinations: [COUNT connection:29–34](https://github.com/Expensify/App/blob/425e9f60fbd44912927ce34bc8c1a588d0288369/src/libs/actions/connections/Count.ts#L29-L34) and [Sage Intacct connection:29–37](https://github.com/Expensify/App/blob/425e9f60fbd44912927ce34bc8c1a588d0288369/src/libs/actions/connections/SageIntacct.ts#L29-L37).\n- Disconnect supplies only `policyID` and `connectionName`; its local updates clear connection state rather than create or relocate audit messages: [connections/index.ts:23–125](https://github.com/Expensify/App/blob/425e9f60fbd44912927ce34bc8c1a588d0288369/src/libs/actions/connections/index.ts#L23-L125).\n- App reads messages from the currently opened report’s collection: [usePaginatedReportActions.ts:40–52](https://github.com/Expensify/App/blob/425e9f60fbd44912927ce34bc8c1a588d0288369/src/hooks/usePaginatedReportActions.ts#L40-L52).\n- Connected/removed message handlers format text without choosing a destination: [ReportActionsUtils.ts:5430–5445](https://github.com/Expensify/App/blob/425e9f60fbd44912927ce34bc8c1a588d0288369/src/libs/ReportActionsUtils.ts#L5430-L5445).\n\n</details>\n\n### Alternative explanations checked\n\nClient filtering could hide a message, but does not explain moving it into another report. Incorrect parent/thread metadata or temporary first-connect state remain possible.\n\nThe referenced [Show the connected COUNT workspace in a read-only Workspace row](https://github.com/Expensify/App/pull/109834) changes settings presentation, not audit-message routing; its inclusion as regression-test context does not establish it as the cause.\n\n### What is needed to confirm\n\nCapture a sanitized fresh-workspace connect/disconnect sequence showing:\n- The destination `reportActions_<reportID>` keys for both messages.\n- The accounting thread’s parent-report/action metadata.\n- Whether the split persists after reload.\n\nIf those payloads confirm different destinations, an internal engineer should investigate server-side changelog routing outside App. **An App code fix is not justified by the current evidence.**\n\n**Verification limits:** Browser verification was unavailable. Production confirmation was also blocked by unavailable log tooling and missing reproduction identifiers. Static findings use current App source, not a verified checkout of the reported release.\n\nAdded the `External` label.\n\n---\n**Next Steps:** Provide sanitized reproduction payloads or reply with `@MelvinBot <your feedback>` to refine this analysis.\n\n<!-- melvin-opencode:5723bd3c-a650-4bb6-85d2-9cf8438584ff -->"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-17T23:17:53Z"
+}

@@ -97,7 +97,9 @@
     "110362:preparer": "2026-12-17T15:29:50Z",
     "110384:preparer": "2026-12-17T15:29:50Z",
     "110386:preparer": "2026-12-17T15:29:50Z",
-    "110390:preparer": "2026-12-17T15:29:50Z"
+    "110390:preparer": "2026-12-17T15:29:50Z",
+    "110469:preparer": "2026-12-17T23:17:53Z",
+    "110473:preparer": "2026-12-17T23:17:53Z"
   },
   "suivis": {
     "107597": {
@@ -350,6 +352,24 @@
     "110390": {
       "assignes": [
         "FitseTLT"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
+    "110469": {
+      "assignes": [
+        "eh2077"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 2,
+      "recommande": false
+    },
+    "110473": {
+      "assignes": [
+        "suneox"
       ],
       "ferme": false,
       "help_wanted": false,
