@@ -1,0 +1,40 @@
+{
+  "numero": 110524,
+  "repo": "Expensify/App",
+  "titre": "[$175] NetSuite - Upgrading the connection to OAuth 2.0 fails with \"Record 'locationsubsidiarymap' was not found\" when the Locations feature isn't enabled",
+  "lien": "https://github.com/Expensify/App/issues/110524",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "ikevin127"
+  ],
+  "plateformes": [
+    "Windows: Chrome",
+    "MacOS: Chrome / Safari"
+  ],
+  "corps": "If you haven’t already, check out our [contributing guidelines](https://github.com/Expensify/ReactNativeChat/blob/main/contributingGuides/CONTRIBUTING.md) for onboarding. To join our Slack channel, fill out [this form](https://forms.gle/Q7hnhUJPnQCK7Fe56).\n___\n\n**Version Number:**\n**Reproducible in staging?:** Needs Reproduction (Reproduction blocked)\n**Reproducible in production?:** Needs Reproduction\n**If this was caught during regression testing, add the test name, ID and link from BrowserStack:**\n**Email or phone of affected tester (no customers):**\n**Logs:** https://stackoverflow.com/c/expensify/questions/4856\n**Expensify/Expensify Issue URL:**\n**Issue reported by:** @cristianobrocheir\n**Slack conversation** (hyperlinked to channel name): [#Expensify Bugs](https://expensify.slack.com/archives/C049HHMV9SM/p1797535586775069)\n\n## Preconditions\n- A NetSuite account where the **Locations** feature is **not enabled** (the customer doesn't use the location field).\n- A workspace with an existing NetSuite connection being upgraded to OAuth 2.0.\n\n## Action Performed\n1. Update the **Expensify Connect** bundle in NetSuite.\n2. Enable **REST services** in NetSuite.\n3. Confirm the Expensify integration role has access to **all subsidiaries**.\n4. In the workspace, go to **Accounting > NetSuite** and upgrade the connection to **OAuth 2.0**.\n5. Observe the sync result.\n\n## Expected Result\nThe connection upgrades and syncs successfully. Records for features that are disabled in NetSuite (such as Locations) are skipped.\n\n## Actual Result\nThe upgrade/sync fails with the error above. The customer already completed the bundle update, enabled REST services, and confirmed role access to all subsidiaries, so the setup steps are not the cause.\n\n## Workaround:\nUnknown\n## Platforms:\nSelect the officially supported platforms where the issue was reproduced:\n- [ ] Android: App\n- [ ] Android: mWeb Chrome\n- [ ] iOS: App\n- [ ] iOS: mWeb Safari\n- [ ] iOS: mWeb Chrome\n- [x] Windows: Chrome\n- [x] MacOS: Chrome / Safari\n\n## Screenshots/Videos\n\n<img width=\"348\" height=\"652\" alt=\"Snip - ts_external_expensify_bugs (Channel) - Applause App Quality, Inc  - 50 new items - Slack \" src=\"https://github.com/user-attachments/assets/045120e0-323d-41b2-a0fa-303525c098be\" />\n\n[View all open jobs on GitHub](https://github.com/Expensify/App/issues?q=is%3Aopen+is%3Aissue+label%3A%22Help+Wanted%22)\n\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022133916502158883853\">https://www.upwork.com/jobs/~022133916502158883853</a></li>\n        <li>Upwork Job ID: 2133916502158883853</li>\n        <li>Last Price Increase: 2026-12-18</li>\n    </ul>\n</details>",
+  "melvin_confiance": "low",
+  "commentaires": [
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-18T13:25:11Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @ikevin127 (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-18T13:25:17Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022133916502158883853"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-18T13:25:18Z",
+      "texte": "## Issue Analysis\n\n> ⚠️ **Preliminary analysis — low confidence in the root cause.** The App code establishes the integration boundary, but the failing server-side query remains unverified.\n\n**Reported behavior:** Upgrading an existing NetSuite connection to OAuth 2.0 fails with `Record 'locationsubsidiarymap' was not found` when Locations is disabled.\n\n**Hypothesis:** The integration attempts to retrieve location–subsidiary mappings without accounting for the disabled Locations feature. This fits the report, but is not yet confirmed.\n\n<details>\n<summary>Code evidence and alternative explanation</summary>\n\n- App builds an OAuth handoff URL containing the workspace, NetSuite account and migration flag—not a NetSuite record query: [NetSuiteCommands.ts:54–61](https://github.com/Expensify/App/blob/e77895c42a1f343fd5ee6660ca0c2445638e7b97/src/libs/actions/connections/NetSuiteCommands.ts#L54-L61).\n- On web, App opens that URL separately. The OAuth callback and subsequent initial sync are outside this frontend path: [connectToNetSuiteOAuthSetup.ts:10–19](https://github.com/Expensify/App/blob/e77895c42a1f343fd5ee6660ca0c2445638e7b97/src/pages/workspace/accounting/netsuite/NetSuiteTokenInput/subPages/connectToNetSuiteOAuthSetup.ts#L10-L19).\n- App’s non-authentication sync-error path displays the stored `lastSync.errorMessage`: [utils.tsx:938–974](https://github.com/Expensify/App/blob/e77895c42a1f343fd5ee6660ca0c2445638e7b97/src/pages/workspace/accounting/utils.tsx#L938-L974).\n- **Permissions remain an alternative.** All-subsidiary access does not establish every required permission for the role that authorized OAuth. The bundle-update guide also warns that copied roles do not automatically receive bundled-role updates: [bundle-update guide:47–56](https://github.com/Expensify/App/blob/e77895c42a1f343fd5ee6660ca0c2445638e7b97/docs/articles/new-expensify/connections/accounting/netsuite/Update-Expensify-Connect-Bundle-in-NetSuite.md#L47-L56).\n\n</details>\n\n**Recommended next investigation:** Escalate to an internal engineer with access to the server-side NetSuite integration. Correlate the failed upgrade with the exact query, Locations feature-detection result, and effective OAuth role permissions. This distinguishes a disabled-feature handling bug from a permissions or query-compatibility problem. There is insufficient evidence to recommend an App code change.\n\n**Verification limits:** Production logs and the linked internal diagnostic were unavailable. Browser verification was also unavailable because App tooling initialization failed. Consequently, neither the failure nor a workaround was independently verified.\n\n---\n**Next Steps:** Reply with `@MelvinBot <your feedback>` to refine this analysis.\n\n<!-- melvin-opencode:5896245a-6f45-4328-a904-0a570c800227 -->"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin low",
+  "enregistre_le": "2026-12-18T15:20:34Z"
+}

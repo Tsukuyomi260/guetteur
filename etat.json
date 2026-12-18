@@ -89,17 +89,21 @@
     "109858:preparer": "2026-12-14T10:47:21Z",
     "110008:preparer": "2026-12-15T08:01:49Z",
     "110009:preparer": "2026-12-15T08:01:49Z",
+    "110047:preparer": "2026-12-18T15:20:34Z",
     "110133:preparer": "2026-12-16T14:51:52Z",
     "110174:preparer": "2026-12-16T14:51:52Z",
     "110253:preparer": "2026-12-16T22:25:26Z",
     "110329:preparer": "2026-12-17T08:53:07Z",
     "110336:preparer": "2026-12-17T08:53:07Z",
     "110362:preparer": "2026-12-17T15:29:50Z",
+    "110384:jouable": "2026-12-18T15:20:34Z",
     "110384:preparer": "2026-12-17T15:29:50Z",
     "110386:preparer": "2026-12-17T15:29:50Z",
     "110390:preparer": "2026-12-17T15:29:50Z",
+    "110452:preparer": "2026-12-18T15:20:34Z",
     "110469:preparer": "2026-12-17T23:17:53Z",
-    "110473:preparer": "2026-12-17T23:17:53Z"
+    "110473:preparer": "2026-12-17T23:17:53Z",
+    "110524:preparer": "2026-12-18T15:20:34Z"
   },
   "suivis": {
     "107597": {
@@ -301,7 +305,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 3,
+      "propositions": 2,
       "recommande": false
     },
     "110253": {
@@ -310,7 +314,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 3,
+      "propositions": 2,
       "recommande": false
     },
     "110329": {
@@ -328,15 +332,6 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 3,
-      "recommande": false
-    },
-    "110384": {
-      "assignes": [
-        "getusha"
-      ],
-      "ferme": false,
-      "help_wanted": false,
       "propositions": 2,
       "recommande": false
     },
@@ -346,7 +341,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 2,
+      "propositions": 1,
       "recommande": false
     },
     "110390": {
@@ -355,7 +350,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 0,
+      "propositions": 1,
       "recommande": false
     },
     "110469": {
@@ -364,7 +359,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 2,
+      "propositions": 1,
       "recommande": false
     },
     "110473": {
@@ -374,6 +369,15 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 1,
+      "recommande": false
+    },
+    "110524": {
+      "assignes": [
+        "ikevin127"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
       "recommande": false
     }
   }
