@@ -103,7 +103,8 @@
     "110452:preparer": "2026-12-18T15:20:34Z",
     "110469:preparer": "2026-12-17T23:17:53Z",
     "110473:preparer": "2026-12-17T23:17:53Z",
-    "110524:preparer": "2026-12-18T15:20:34Z"
+    "110524:preparer": "2026-12-18T15:20:34Z",
+    "110561:preparer": "2026-12-18T19:52:04Z"
   },
   "suivis": {
     "107597": {
@@ -135,18 +136,6 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 1,
-      "recommande": false
-    },
-    "108160": {
-      "assignes": [
-        "daledah",
-        "lakchote",
-        "mallenexpensify",
-        "truph01"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 0,
       "recommande": false
     },
     "108219": {
