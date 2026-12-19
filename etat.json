@@ -109,7 +109,8 @@
     "110615:preparer": "2026-12-19T02:14:10Z",
     "110654:preparer": "2026-12-19T07:58:00Z",
     "110655:preparer": "2026-12-19T07:58:00Z",
-    "110656:preparer": "2026-12-19T07:58:00Z"
+    "110656:preparer": "2026-12-19T07:58:00Z",
+    "110692:preparer": "2026-12-19T23:52:44Z"
   },
   "suivis": {
     "107597": {
@@ -301,7 +302,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 2,
+      "propositions": 3,
       "recommande": false
     },
     "110253": {
