@@ -105,7 +105,8 @@
     "110469:preparer": "2026-12-17T23:17:53Z",
     "110473:preparer": "2026-12-17T23:17:53Z",
     "110524:preparer": "2026-12-18T15:20:34Z",
-    "110561:preparer": "2026-12-18T19:52:04Z"
+    "110561:preparer": "2026-12-18T19:52:04Z",
+    "110615:preparer": "2026-12-19T02:14:10Z"
   },
   "suivis": {
     "107597": {
@@ -366,6 +367,15 @@
     "110524": {
       "assignes": [
         "ikevin127"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
+    "110615": {
+      "assignes": [
+        "TaduJR"
       ],
       "ferme": false,
       "help_wanted": false,

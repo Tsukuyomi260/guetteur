@@ -1,0 +1,44 @@
+{
+  "numero": 110615,
+  "repo": "Expensify/App",
+  "titre": "[$175] NetSuite - Integration not connected",
+  "lien": "https://github.com/Expensify/App/issues/110615",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "TaduJR"
+  ],
+  "plateformes": [
+    "Windows: Chrome"
+  ],
+  "corps": "If you haven’t already, check out our [contributing guidelines](https://github.com/Expensify/ReactNativeChat/blob/main/contributingGuides/CONTRIBUTING.md) for onboarding. To join our Slack channel, fill out [this form](https://forms.gle/Q7hnhUJPnQCK7Fe56).\n___\n\n**Version Number:** 9.5.65-6\n**Reproducible in staging?:** Yes\n**Reproducible in production?:** Yes\n**If this was caught during regression testing, add the test name, ID and link from BrowserStack:** https://test-management.browserstack.com/tc/TC-4019\n**Email or phone of affected tester (no customers):** -\n**Issue reported by:** Applause Internal Team\n**Bug source:** Regression TC Execution\n**Device used:** Win 11\n**App Component:** Other\n\n## Action Performed:\nPrecondition: workspace needed.\n\n1. Go to workspace > Connections\n2. Choose NetSuite\n3. Enter intefration credentials\n\n## Expected Result:\nIntegration connected\n\n## Actual Result:\nIntegration not connected. No errors, warning or messagies about reason\n\n## Workaround:\nUnknown\n\n## Platforms:\n- [ ] Android: App\n- [ ] Android: mWeb Chrome\n- [ ] iOS: App\n- [ ] iOS: mWeb Safari\n- [ ] iOS: mWeb Chrome\n- [x] Windows: Chrome\n- [ ] MacOS: Chrome Safari\n\n## Screenshots/Videos\n\nhttps://github.com/user-attachments/assets/9921f35d-3105-46da-853b-5730edd5489d\n\n[View all open jobs on GitHub](https://github.com/Expensify/App/issues?q=is%3Aopen+is%3Aissue+label%3A%22Help+Wanted%22)\n\n\n> **Applause Internal Information**\n> Exported by: Chandana Kiran\n> Bug ID: 7342818\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022134094687674545632\">https://www.upwork.com/jobs/~022134094687674545632</a></li>\n        <li>Upwork Job ID: 2134094687674545632</li>\n        <li>Last Price Increase: 2026-12-19</li>\n    </ul>\n</details>",
+  "melvin_confiance": "low",
+  "commentaires": [
+    {
+      "auteur": "applause-bot[bot]",
+      "date": "2026-12-19T01:06:59Z",
+      "texte": "While Applause doesn't embed attachments for this bug, here are the links for quick view:\nhttps://platform.applause.com/services/links/v1/external/e689c704c8624d842f7c7ed03cc18120a50778800a0a9a31346cdcf739c8c291"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-19T01:13:14Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @TaduJR (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-19T01:13:19Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022134094687674545632"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-19T01:13:23Z",
+      "texte": "## Issue Analysis\n\n> ⚠️ **Preliminary analysis — low confidence in the root cause.** Code reveals possible feedback gaps, but the reported failure cannot yet be attributed to one.\n\n**Reported behavior:** On Windows Chrome, entering NetSuite integration credentials leaves the workspace disconnected without an explanation, in both staging and production.\n\n**Findings:** App already displays NetSuite authentication and sync errors when it receives the expected error state. Two connection paths could nevertheless leave a failure unexplained:\n\n- **OAuth:** App opens authorization in another tab and immediately dismisses setup, without a completion callback to the original tab.\n- **Token-based authentication:** App submits credentials and dismisses setup. The action supplies optimistic progress but no local fallback error or failure cleanup; feedback depends on server-provided state.\n\nNeither establishes what happened in this attempt.\n\n<details>\n<summary>Code evidence and alternative explanations</summary>\n\n- **OAuth handoff:** [connectToNetSuiteOAuthSetup.ts:10–19](https://github.com/Expensify/App/blob/f609ac7788fbfe6fabdc4533b6f8d7232afd3834/src/pages/workspace/accounting/netsuite/NetSuiteTokenInput/subPages/connectToNetSuiteOAuthSetup.ts#L10-L19).\n- **Token submission without fallback failure data:** [NetSuiteCommands.ts:27–51](https://github.com/Expensify/App/blob/f609ac7788fbfe6fabdc4533b6f8d7232afd3834/src/libs/actions/connections/NetSuiteCommands.ts#L27-L51).\n- **Existing error handling:** Authentication errors are displayed; other sync failures require `isSuccessful: false`, an `errorDate`, and no active sync: [utils.tsx:938–973](https://github.com/Expensify/App/blob/f609ac7788fbfe6fabdc4533b6f8d7232afd3834/src/pages/workspace/accounting/utils.tsx#L938-L973).\n- **Disconnected-card feedback:** App also supports `policy.connectErrors.netsuite`: [useAccountingConnectionListings.ts:128–147](https://github.com/Expensify/App/blob/f609ac7788fbfe6fabdc4533b6f8d7232afd3834/src/pages/workspace/connections/useAccountingConnectionListings.ts#L128-L147).\n\nThese findings challenge a blanket “missing error UI” explanation. Failed or incomplete external authorization, rejected credentials without supported error updates, and suppressed sync errors remain distinct possibilities.\n\n</details>\n\n**Next investigation:** Capture the authentication method, whether the authorization tab opened and completed, workspace/account identifiers, and the actual attempt time with timezone. Then correlate the connection response with the client’s connection-error and sync-progress state. **Do not share credentials or tokens.**\n\n**Verification limits:** No production logs were available, and the report contains no identifiers or precise attempt time for correlation. Findings reflect current source; equivalence to version 9.5.65-6 was not established. There is insufficient evidence to recommend a specific code fix.\n\n### Possibly related\n[NetSuite OAuth upgrade fails when Locations is disabled](https://github.com/Expensify/App/issues/110524) concerns an explicit sync error during migration—not yet evidence of the same cause here.\n\n---\n**Next Steps:** Reply with `@MelvinBot <your feedback>` to refine this analysis.\n\n<!-- melvin-opencode:8de0dc9e-dc98-483f-b104-627df6708aa6 -->\n<!-- melvin-debug: conversation=github-Expensify-App-110615 debug=https://melvinbot.exops.io/debug?conversationId=github-Expensify-App-110615 -->"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin low",
+  "enregistre_le": "2026-12-19T02:14:10Z"
+}
