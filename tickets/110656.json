@@ -1,0 +1,47 @@
+{
+  "numero": 110656,
+  "repo": "Expensify/App",
+  "titre": "[$175] Concierge - Concierge does not create the room after confirming",
+  "lien": "https://github.com/Expensify/App/issues/110656",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "nyomanjyotisa"
+  ],
+  "plateformes": [
+    "Android: App",
+    "iOS: App",
+    "Windows: Chrome",
+    "MacOS: Chrome Safari"
+  ],
+  "corps": "If you haven’t already, check out our [contributing guidelines](https://github.com/Expensify/ReactNativeChat/blob/main/contributingGuides/CONTRIBUTING.md) for onboarding. To join our Slack channel, fill out [this form](https://forms.gle/Q7hnhUJPnQCK7Fe56).\n___\n\n**Version Number:** 9.5.66-0\n**Reproducible in staging?:** Yes\n**Reproducible in production?:** Yes\n**If this was caught during regression testing, add the test name, ID and link from BrowserStack:** https://github.com/Expensify/App/pull/109579\n**Email or phone of affected tester (no customers):** qatesterdevice+333@gmail.com\n**Issue reported by:** Applause Internal Team\n**Bug source:** Pull Request QA execution\n**Device used:** Samsung Galaxy S21/Android 15\n**App Component:** Other\n\n## Action Performed:\n1. Launch Expensify app\n2. Log in with valid credentials on Android.\n3. Go to Inbox and open a workspace's #admins room.\n4. Send \"Please check #new-room\", using a room name that does not exist.\n5. Tap Yes on Concierge's prompt to create the room.\n\n## Expected Result:\nThe mention should become a pill, stay inside the message, and not overlap the next message. Concierge should create the room successfully.\n\n## Actual Result:\nThe mention becomes a pill, stays inside the message, and does not overlap the next message. However, Concierge replies: \"Hi, #new-room doesn't exist yet.\"\n\n## Workaround:\nUnknown\n\n## Platforms:\n- [x] Android: App\n- [ ] Android: mWeb Chrome\n- [x] iOS: App\n- [ ] iOS: mWeb Safari\n- [ ] iOS: mWeb Chrome\n- [x] Windows: Chrome\n- [x] MacOS: Chrome Safari\n\n## Screenshots/Videos\n\nhttps://github.com/user-attachments/assets/a891fdf6-4dab-4287-b098-8fb72da4c000\n\n[View all open jobs on GitHub](https://github.com/Expensify/App/issues?q=is%3Aopen+is%3Aissue+label%3A%22Help+Wanted%22)\n\n\n> **Applause Internal Information**\n> Exported by: Julia Ponikarchuk\n> Bug ID: 7342968\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022134163423689422304\">https://www.upwork.com/jobs/~022134163423689422304</a></li>\n        <li>Upwork Job ID: 2134163423689422304</li>\n        <li>Last Price Increase: 2026-12-19</li>\n    </ul>\n</details>",
+  "melvin_confiance": "low",
+  "commentaires": [
+    {
+      "auteur": "applause-bot[bot]",
+      "date": "2026-12-19T05:41:59Z",
+      "texte": "While Applause doesn't embed attachments for this bug, here are the links for quick view:\nhttps://platform.applause.com/services/links/v1/external/0376a7bb24d49ebccf8a02f0461e2e6438b42c9352d981220b1ec1cd62c280ce"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-19T05:46:22Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @nyomanjyotisa (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-19T05:46:27Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022134163423689422304"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-19T05:46:30Z",
+      "texte": "## Issue Analysis\n\n> ⚠️ **Preliminary analysis (low confidence):** The reported reply does not establish that room creation failed. Creation may have succeeded while Concierge returned an inaccurate or stale response.\n\n### Findings\n\nThe expected flow is to create the room after **Yes**. The issue confirms the mention becomes a pill, but does not report whether that pill opens the newly created room.\n\n<details>\n<summary>Code evidence</summary>\n\n- **Confirmation uses a dedicated API action.** The Yes button invokes room-mention resolution, not a conversational “Yes”: [ReportMentionWhisperContent.tsx:52–67](https://github.com/Expensify/App/blob/38df2da78260a9f5380f96f6336528f132a0d6c9/src/pages/inbox/report/actionContents/ReportMentionWhisperContent.tsx#L52-L67).\n- **The client delegates creation to the server.** It submits the whisper’s `reportActionID` and resolution, while optimistically resolving the prompt—not creating a local room: [Report/index.ts:7565–7636](https://github.com/Expensify/App/blob/38df2da78260a9f5380f96f6336528f132a0d6c9/src/libs/actions/Report/index.ts#L7565-L7636).\n- **Pill styling is not proof of persisted creation.** Mentions resolve using a supplied report ID or locally stored room data: [MentionUtils.ts:19–40](https://github.com/Expensify/App/blob/38df2da78260a9f5380f96f6336528f132a0d6c9/src/libs/MentionUtils.ts#L19-L40).\n\n</details>\n\n### Hypothesis and alternatives\n\nA stale Concierge response could explain the contradiction between the updated mention and “doesn't exist yet.” However, an actual server-side creation failure remains possible.\n\nThe [QA-linked room-mention rendering PR](https://github.com/Expensify/App/pull/109579/files) changes native text measurement and long-press handling, not creation requests. Its diff does not establish it as the cause, particularly given the reported desktop impact.\n\n### Required verification\n\n1. After confirmation, open the pill and reload online. Does the intended room still exist in the correct workspace?\n2. Correlate the confirmation request/result with the persisted room and Concierge response timestamps.\n\nRuntime logs were unavailable, and no App reproduction was performed. **No code fix is justified yet:** first distinguish failed creation from incorrect Concierge output.\n\n---\n**Next Steps:** Provide the room-opening/reload result or authorized request evidence to refine the analysis.\n\n<!-- melvin-opencode:60362fb6-f43c-4a51-a460-3603e58a1d11 -->\n<!-- melvin-debug: conversation=github-Expensify-App-110656 debug=https://melvinbot.exops.io/debug?conversationId=github-Expensify-App-110656 -->"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin low",
+  "enregistre_le": "2026-12-19T07:58:00Z"
+}

@@ -106,7 +106,10 @@
     "110473:preparer": "2026-12-17T23:17:53Z",
     "110524:preparer": "2026-12-18T15:20:34Z",
     "110561:preparer": "2026-12-18T19:52:04Z",
-    "110615:preparer": "2026-12-19T02:14:10Z"
+    "110615:preparer": "2026-12-19T02:14:10Z",
+    "110654:preparer": "2026-12-19T07:58:00Z",
+    "110655:preparer": "2026-12-19T07:58:00Z",
+    "110656:preparer": "2026-12-19T07:58:00Z"
   },
   "suivis": {
     "107597": {
@@ -376,6 +379,24 @@
     "110615": {
       "assignes": [
         "TaduJR"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
+    "110654": {
+      "assignes": [
+        "nyomanjyotisa"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 1,
+      "recommande": false
+    },
+    "110656": {
+      "assignes": [
+        "nyomanjyotisa"
       ],
       "ferme": false,
       "help_wanted": false,
