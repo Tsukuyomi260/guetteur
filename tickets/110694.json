@@ -1,0 +1,49 @@
+{
+  "numero": 110694,
+  "repo": "Expensify/App",
+  "titre": "[$175] Accounting- travel payable account disappears after go back online",
+  "lien": "https://github.com/Expensify/App/issues/110694",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "TaduJR"
+  ],
+  "plateformes": [
+    "Windows: Chrome"
+  ],
+  "corps": "If you haven’t already, check out our [contributing guidelines](https://github.com/Expensify/ReactNativeChat/blob/main/contributingGuides/CONTRIBUTING.md) for onboarding. To join our Slack channel, fill out [this form](https://forms.gle/Q7hnhUJPnQCK7Fe56).\n___\n\n**Version Number:** 9.5.66-0\n**Reproducible in staging?:** Yes\n**Reproducible in production?:** Yes\n**If this was caught during regression testing, add the test name, ID and link from BrowserStack:** https://github.com/Expensify/App/pull/109709\n**Email or phone of affected tester (no customers):** applausetester+mn03employee@applause.expensifail.com\n**Issue reported by:** Applause Internal Team\n**Bug source:** Pull Request QA execution\n**Device used:** Windows 11 Chrome\n**App Component:** Workspace Settings\n\n## Action Performed:\nPreconditions:\n- Use applausetester+mn03employee@applause.expensifail.com with default workspace: Connect QBO to the workpace\n- This account has \"Consolidated Travel Billing\"\n1. Open https://staging.new.expensify.com/\n2. Opent Workspace settings > Connections\n3. Click on QBO\n4. Click on Export\n5. Click on \"Export Consolidated Travel Billing expenses as\"\n6. Click on \"Credit card account\"\n7. Go offline\n8. Select any account\n9. Click Save\n10. Go online\n\n## Expected Result:\nGo back online and check that the account saves and the grey goes away.\n\n## Actual Result:\nAccount disappears when go back online\n\n## Workaround:\nUnknown\n\n## Platforms:\n- [ ] Android: App\n- [ ] Android: mWeb Chrome\n- [ ] iOS: App\n- [ ] iOS: mWeb Safari\n- [ ] iOS: mWeb Chrome\n- [x] Windows: Chrome\n- [ ] MacOS: Chrome Safari\n\n## Screenshots/Videos\n\nhttps://github.com/user-attachments/assets/713dc23a-f311-4281-9909-1e06312a73f1\n\n[View all open jobs on GitHub](https://github.com/Expensify/App/issues?q=is%3Aopen+is%3Aissue+label%3A%22Help+Wanted%22)\n\n\n> **Applause Internal Information**\n> Exported by: Chandana Kiran\n> Bug ID: 7343244\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022134450483893390348\">https://www.upwork.com/jobs/~022134450483893390348</a></li>\n        <li>Upwork Job ID: 2134450483893390348</li>\n        <li>Last Price Increase: 2026-12-20</li>\n    </ul>\n</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "applause-bot[bot]",
+      "date": "2026-12-20T00:41:00Z",
+      "texte": "While Applause doesn't embed attachments for this bug, here are the links for quick view:\nhttps://platform.applause.com/services/links/v1/external/c79bb62c578a1da193182e17dcd4298879e9356e21b11d81dfb58665d788a599"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-20T00:47:02Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @TaduJR (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-20T00:47:07Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022134450483893390348"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-20T00:47:13Z",
+      "texte": "## Issue Analysis\n\n> ⚠️ **Preliminary analysis — root cause remains unconfirmed.** The code supports a failed-save rollback, but the reported behavior alone cannot distinguish that from refreshed account data.\n\n### Findings\n\nThe offline selection is optimistic; it does not establish that the server accepted the account.\n\n<details>\n<summary>Code evidence</summary>\n\n- The QBO picker passes the selected account’s ID to the existing save action: [QuickbooksExportTravelPayableAccountSelectPage.tsx:26–43](https://github.com/Expensify/App/blob/f2111e1fbc88e90253767f95c5e525cc3e0dd2d1/src/pages/workspace/accounting/qbo/export/QuickbooksExportTravelPayableAccountSelectPage.tsx#L26-L43).\n- The action uses that same ID for the optimistic update and request’s `settingValue`: [QuickbooksOnline.ts:610–617](https://github.com/Expensify/App/blob/f2111e1fbc88e90253767f95c5e525cc3e0dd2d1/src/libs/actions/connections/QuickbooksOnline.ts#L610-L617).\n- On failure, it restores the previous account ID—or clears the field if none existed. On success, it retains the selected ID: [QuickbooksOnline.ts:177–225](https://github.com/Expensify/App/blob/f2111e1fbc88e90253767f95c5e525cc3e0dd2d1/src/libs/actions/connections/QuickbooksOnline.ts#L177-L225).\n- The displayed name comes from matching the configured ID against `creditCards`. A missing match also produces a blank label, without necessarily deleting the configured ID: [QuickbooksTravelBillingConfigurationPage.tsx:30–69](https://github.com/Expensify/App/blob/f2111e1fbc88e90253767f95c5e525cc3e0dd2d1/src/pages/workspace/accounting/qbo/export/QuickbooksTravelBillingConfigurationPage.tsx#L30-L69).\n\n</details>\n\n### Hypothesis and alternatives\n\n**Leading hypothesis:** Reconnecting submits the queued request, it fails, and rollback clears an initially unset account.\n\n**Alternative:** The save succeeds, but a subsequent update changes the configured ID or removes its matching account from `creditCards`.\n\nI found no selected-ID mismatch in the new Save logic. It resolves the current original option before invoking the existing callback: [useTravelBillingSelection.ts:14–35](https://github.com/Expensify/App/blob/f2111e1fbc88e90253767f95c5e525cc3e0dd2d1/src/pages/workspace/accounting/common/useTravelBillingSelection.ts#L14-L35). Consequently, QA attribution does **not** establish that [Stage shared travel-billing selections behind Save](https://github.com/Expensify/App/pull/109709) introduced this failure.\n\n### Evidence needed before recommending a fix\n\nCapture a timestamped, sanitized network/Onyx trace containing:\n\n1. The queued `UpdateQuickbooksOnlineTravelBillingPayableAccount` request and response `jsonCode`.\n2. The previous, optimistic, and post-reconnect `travelInvoicingPayableAccountID`.\n3. Corresponding `creditCards`, `pendingFields`, `errorFields`, and subsequent policy updates.\n\nProduction logs were unavailable, and this investigation did not include interactive reproduction. **No code fix is verified yet**; the next step is to distinguish rejected-save rollback from a successful save followed by a display/data mismatch.\n\n<!-- melvin-opencode:bb875c9e-9b5f-4a08-8949-57fee276704c -->\n<!-- melvin-debug: conversation=github-Expensify-App-110694 debug=https://melvinbot.exops.io/debug?conversationId=github-Expensify-App-110694 -->"
+    },
+    {
+      "auteur": "mragab2000",
+      "date": "2026-12-20T01:09:09Z",
+      "texte": "I can't confirm it: Reproducing it needs a workspace connected to QuickBooks Online with Consolidated Travel Billing turned on. The tester used an internal Applause test account. Travel billing is an Expensify Travel feature that outside contributors usually can't enable, and I can't sign in to staging as a tester anyway. Without the network response showing what the server returned, any proposal would be a guess. ;)"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-20T02:44:24Z"
+}

@@ -110,7 +110,10 @@
     "110654:preparer": "2026-12-19T07:58:00Z",
     "110655:preparer": "2026-12-19T07:58:00Z",
     "110656:preparer": "2026-12-19T07:58:00Z",
-    "110692:preparer": "2026-12-19T23:52:44Z"
+    "110692:preparer": "2026-12-19T23:52:44Z",
+    "110693:preparer": "2026-12-20T02:44:24Z",
+    "110694:preparer": "2026-12-20T02:44:24Z",
+    "110695:preparer": "2026-12-20T02:44:24Z"
   },
   "suivis": {
     "107597": {
@@ -398,6 +401,24 @@
     "110656": {
       "assignes": [
         "nyomanjyotisa"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
+    "110693": {
+      "assignes": [
+        "Eskalifer1"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 1,
+      "recommande": false
+    },
+    "110694": {
+      "assignes": [
+        "TaduJR"
       ],
       "ferme": false,
       "help_wanted": false,
