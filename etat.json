@@ -7,9 +7,7 @@
     "106782:jouable": "2026-11-28T12:01:57Z",
     "107169:preparer": "2026-11-25T01:34:21Z",
     "107503:jouable": "2026-11-30T15:25:28Z",
-    "107511:preparer": "2026-11-20T18:41:56Z",
     "107578:preparer": "2026-11-26T20:29:35Z",
-    "107597:preparer": "2026-11-20T18:41:56Z",
     "107620:preparer": "2026-11-21T00:17:35Z",
     "107642:preparer": "2026-11-21T07:25:10Z",
     "107643:preparer": "2026-11-21T07:25:10Z",
@@ -171,6 +169,7 @@
     "108281": {
       "assignes": [
         "Eskalifer1",
+        "mallenexpensify",
         "mountiny",
         "mukhrr"
       ],
@@ -238,19 +237,6 @@
       "propositions": 0,
       "recommande": false
     },
-    "108846": {
-      "assignes": [
-        "Julesssss",
-        "ZhenjaHorbach",
-        "adamgrzybowski",
-        "flaviadefaria",
-        "mallenexpensify"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 2,
-      "recommande": false
-    },
     "108849": {
       "assignes": [
         "CortneyOfstad"
@@ -258,18 +244,6 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 3,
-      "recommande": false
-    },
-    "109040": {
-      "assignes": [
-        "Beamanator",
-        "abbasifaizan70",
-        "jayeshmangwani",
-        "mallenexpensify"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 0,
       "recommande": false
     },
     "109160": {
@@ -374,15 +348,6 @@
     "110524": {
       "assignes": [
         "ikevin127"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 0,
-      "recommande": false
-    },
-    "110615": {
-      "assignes": [
-        "TaduJR"
       ],
       "ferme": false,
       "help_wanted": false,
