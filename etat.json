@@ -8,7 +8,6 @@
     "107169:preparer": "2026-11-25T01:34:21Z",
     "107503:jouable": "2026-11-30T15:25:28Z",
     "107578:preparer": "2026-11-26T20:29:35Z",
-    "107620:preparer": "2026-11-21T00:17:35Z",
     "107642:preparer": "2026-11-21T07:25:10Z",
     "107643:preparer": "2026-11-21T07:25:10Z",
     "107644:preparer": "2026-11-21T07:25:10Z",
@@ -352,15 +351,6 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 0,
-      "recommande": false
-    },
-    "110654": {
-      "assignes": [
-        "nyomanjyotisa"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 1,
       "recommande": false
     },
     "110656": {
