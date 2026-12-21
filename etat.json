@@ -8,7 +8,6 @@
     "107169:preparer": "2026-11-25T01:34:21Z",
     "107503:jouable": "2026-11-30T15:25:28Z",
     "107578:preparer": "2026-11-26T20:29:35Z",
-    "107674:preparer": "2026-11-21T21:03:09Z",
     "107675:preparer": "2026-11-22T01:10:00Z",
     "107676:preparer": "2026-11-22T01:10:00Z",
     "107678:preparer": "2026-11-22T07:58:41Z",
@@ -109,7 +108,11 @@
     "110694:preparer": "2026-12-20T02:44:24Z",
     "110695:preparer": "2026-12-20T02:44:24Z",
     "110797:preparer": "2026-12-21T16:59:51Z",
-    "110798:preparer": "2026-12-21T16:59:51Z"
+    "110798:preparer": "2026-12-21T16:59:51Z",
+    "110817:preparer": "2026-12-21T23:30:16Z",
+    "110835:preparer": "2026-12-21T23:30:16Z",
+    "110837:preparer": "2026-12-21T23:30:16Z",
+    "110839:preparer": "2026-12-21T23:30:16Z"
   },
   "suivis": {
     "107597": {
@@ -126,17 +129,6 @@
     "107644": {
       "assignes": [
         "Julesssss"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 1,
-      "recommande": false
-    },
-    "107765": {
-      "assignes": [
-        "mallenexpensify",
-        "mountiny",
-        "truph01"
       ],
       "ferme": false,
       "help_wanted": false,
@@ -345,7 +337,8 @@
     },
     "110693": {
       "assignes": [
-        "Eskalifer1"
+        "Eskalifer1",
+        "blimpich"
       ],
       "ferme": false,
       "help_wanted": false,
@@ -354,11 +347,39 @@
     },
     "110694": {
       "assignes": [
-        "TaduJR"
+        "TaduJR",
+        "blimpich"
       ],
       "ferme": false,
       "help_wanted": false,
       "propositions": 1,
+      "recommande": false
+    },
+    "110817": {
+      "assignes": [
+        "jayeshmangwani"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 2,
+      "recommande": false
+    },
+    "110835": {
+      "assignes": [
+        "bernhardoj"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 2,
+      "recommande": false
+    },
+    "110837": {
+      "assignes": [
+        "thelullabyy"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
       "recommande": false
     }
   }

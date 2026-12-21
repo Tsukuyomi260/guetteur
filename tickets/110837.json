@@ -1,0 +1,40 @@
+{
+  "numero": 110837,
+  "repo": "Expensify/App",
+  "titre": "[$175] Custom export tax code is missing in New Expensify but exports correctly from Classic using {expense:tax:code}.",
+  "lien": "https://github.com/Expensify/App/issues/110837",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "thelullabyy"
+  ],
+  "plateformes": [
+    "Windows: Chrome",
+    "MacOS: Chrome / Safari"
+  ],
+  "corps": "If you haven’t already, check out our [contributing guidelines](https://github.com/Expensify/ReactNativeChat/blob/main/contributingGuides/CONTRIBUTING.md) for onboarding. To join our Slack channel, fill out [this form](https://forms.gle/Q7hnhUJPnQCK7Fe56).\n___\n\n**Version Number:** \n**Reproducible in staging?:** Needs Reproduction\n**Reproducible in production?:** Needs Reproduction\n**If this was caught during regression testing, add the test name, ID and link from BrowserStack:**\n**Email or phone of affected tester (no customers):**\n**Logs:** https://stackoverflow.com/c/expensify/questions/4856\n**Expensify/Expensify Issue URL:**\n**Issue reported by:** @tpalmerton \n**Slack conversation** (hyperlinked to channel name): [#Expensify Bugs](https://expensify.slack.com/archives/C049HHMV9SM/p1797618700167159)\n\n## Action Performed:\n1. Export report using Custom Export in New Expensify.\n2. Check column I, configured with {expense:tax:code}.\n3. Export the same report using the same template from Classic and compare the tax-code values.\n## Expected Result:\nThe tax code should populate correctly and consistently in both New Expensify and Classic.\n## Actual Result:\nColumn I is missing the tax code when exported from New Expensify.\n## Workaround:\nExport from Classic.\n## Platforms:\nSelect the officially supported platforms where the issue was reproduced:\n- [ ] Android: App\n- [ ] Android: mWeb Chrome\n- [ ] iOS: App\n- [ ] iOS: mWeb Safari\n- [ ] iOS: mWeb Chrome\n- [x] Windows: Chrome\n- [x] MacOS: Chrome / Safari\n\n## Screenshots/Videos\n\n\n[View all open jobs on GitHub](https://github.com/Expensify/App/issues?q=is%3Aopen+is%3Aissue+label%3A%22Help+Wanted%22)\n\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022135118446431381636\">https://www.upwork.com/jobs/~022135118446431381636</a></li>\n        <li>Upwork Job ID: 2135118446431381636</li>\n        <li>Last Price Increase: 2026-12-21</li>\n    </ul>\n</details>",
+  "melvin_confiance": "low",
+  "commentaires": [
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-21T21:01:17Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @thelullabyy (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-21T21:01:22Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022135118446431381636"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-21T21:01:27Z",
+      "texte": "## Issue Analysis\n\n> ⚠️ **Preliminary analysis — low confidence in the root cause.**\n\n**Reported behavior:** `{expense:tax:code}` is blank in New Expensify’s custom export, while exporting the same report with the same template from Classic populates it.\n\n### Findings\n\nNew Expensify does **not** build these CSV cells locally. It sends template identity and report/expense identifiers to `QueueExportSearchWithTemplate`, then downloads the generated file without rewriting its contents.\n\nThe leading hypothesis is a difference in **template selection, policy context, or server-side tax-code resolution** between the two export paths—not local tax-code display formatting. The available evidence does not establish which difference causes this issue.\n\n<details>\n<summary>Code evidence and alternatives checked</summary>\n\n- The [export request](https://github.com/Expensify/App/blob/b5d1aa40c28b42cf89b5c9a2076679433108c8b5/src/libs/actions/Search.ts#L2802-L2818) sends template metadata and expense/report selectors, not tax values.\n- The [browser downloader](https://github.com/Expensify/App/blob/b5d1aa40c28b42cf89b5c9a2076679433108c8b5/src/libs/fileDownload/DownloadUtils.web.ts#L58-L71) saves the response blob; it does not selectively blank columns.\n- A concrete alternative to a server defect exists: [report export-menu handlers are keyed by display name](https://github.com/Expensify/App/blob/b5d1aa40c28b42cf89b5c9a2076679433108c8b5/src/hooks/useExportActions.ts#L245-L257). Duplicate template names can overwrite a handler. There is no evidence that the affected account has duplicate names, so this is **not a confirmed cause**.\n\n</details>\n\n### Evidence needed before choosing a fix\n\n1. Capture both CSVs, confirming the same expense rows and unchanged report data.\n2. Compare the actual template identifier, template type, policy context, and report/expense identifiers—not just the template’s displayed name.\n3. If those match, have an internal engineer compare tax-code resolution in Classic’s exporter and `QueueExportSearchWithTemplate`. A confirmed server-side defect would require changes outside App.\n\n**Verification limits:** The issue supplies no affected identifiers, export files, or request captures, and staging/production reproduction remains unconfirmed. No App behavior or production logs were verified.\n\n**Workaround:** Continue exporting from Classic until the differing export behavior is isolated.\n\n<!-- melvin-opencode:ae92fc5c-05ac-4b7f-bb2c-cef5ad71132d -->\n<!-- melvin-debug: conversation=github-Expensify-App-110837 debug=https://melvinbot.exops.io/debug?conversationId=github-Expensify-App-110837 -->"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin low",
+  "enregistre_le": "2026-12-21T23:30:16Z"
+}
