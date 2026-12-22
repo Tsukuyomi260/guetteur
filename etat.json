@@ -111,7 +111,9 @@
     "110839:preparer": "2026-12-21T23:30:16Z",
     "110918:preparer": "2026-12-22T18:07:40Z",
     "110949:preparer": "2026-12-22T18:07:40Z",
-    "110974:preparer": "2026-12-22T18:07:40Z"
+    "110974:preparer": "2026-12-22T18:07:40Z",
+    "110980:preparer": "2026-12-22T22:58:47Z",
+    "110987:preparer": "2026-12-22T22:58:47Z"
   },
   "suivis": {
     "107597": {
@@ -138,6 +140,7 @@
       "assignes": [
         "Krishna2323",
         "dukenv0307",
+        "mallenexpensify",
         "pecanoro"
       ],
       "ferme": false,
@@ -153,18 +156,6 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 3,
-      "recommande": false
-    },
-    "108281": {
-      "assignes": [
-        "Eskalifer1",
-        "mallenexpensify",
-        "mountiny",
-        "mukhrr"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 33,
       "recommande": false
     },
     "108386": {
@@ -247,6 +238,7 @@
     },
     "109696": {
       "assignes": [
+        "mallenexpensify",
         "mukhrr"
       ],
       "ferme": false,
@@ -333,7 +325,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 1,
+      "propositions": 2,
       "recommande": false
     },
     "110694": {
@@ -370,7 +362,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 2,
+      "propositions": 3,
       "recommande": false
     }
   }
