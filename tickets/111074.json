@@ -1,0 +1,65 @@
+{
+  "numero": 111074,
+  "repo": "Expensify/App",
+  "titre": "[$300] Fix lost offline edits and add safeguards against direct Onyx mutations",
+  "lien": "https://github.com/Expensify/App/issues/111074",
+  "montant": 300,
+  "labels": [
+    "External",
+    "Daily"
+  ],
+  "assignes": [
+    "iwiznia",
+    "cretadn22",
+    "samithreddychinni"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "### Problem\nEditing an unsent message offline updates the chat locally, but closing and reopening the app can send the original text without warning. Another open tab can also send its stale copy.\n\nThe reporter reproduced the restart case 4/4 times and the multi-tab case 3/3 times on web. Android and iOS have not been tested.\n\n### Steps to reproduce\n1. Go offline and send a message.\n2. Edit the queued message.\n3. Close the app before reconnecting.\n4. Reopen online.\n\n**Expected:** The edited text is sent.\n**Actual:** The original text is sent; the edit disappears.\n\n### Proposed fix\nThe reporter traced this to in-place mutation of the queued request, preventing Onyx from persisting the change. Updating a copy reportedly fixes persistence and cross-tab synchronization, with regression tests.\n\n[Proposed fix branch](https://github.com/samithreddychinni/App/tree/fix/offline-edit-lost)\n\n### Expanded scope\nIn addition to the offline message-edit fix:\n1. Fix tag/category rename rollback when an approver rule exists: if the server rejects the rename, restore the rule’s original name. Also fix tag rule changes not persisting to disk.\n2. Add a shared Jest setup check that fails when Onyx skips a save because a stored value was mutated directly. This only covers tested paths and skipped saves; account for intentional mutations.\n3. Add a development-build warning for direct mutation of Onyx-stored values. Assess performance overhead and whether this belongs in `react-native-onyx` rather than App.\n\nThe tag/category problems have been observed in tests, not yet reproduced in the app.\n\n[Expanded-scope discussion](https://expensify.slack.com/archives/C01GTK53T8Q/p1798039973588779)\n\n[Original report and videos](https://expensify.slack.com/archives/C01GTK53T8Q/p1798035563381999)\n\nReported by @iwiznia via DM with MelvinBot\n\n<details><summary>Issue Owner</summary>Current Issue Owner: @samithreddychinni</details>\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022135747767650765983\">https://www.upwork.com/jobs/~022135747767650765983</a></li>\n        <li>Upwork Job ID: 2135747767650765983</li>\n        <li>Last Price Increase: 2026-12-23</li>\n    </ul>\n</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "samithreddychinni",
+      "date": "2026-12-23T14:35:28Z",
+      "texte": "@iwiznia commenting for assignment as told in [slack](https://expensify.slack.com/archives/C01GTK53T8Q/p1798036335953329?thread_ts=1798035563.381999&cid=C01GTK53T8Q)"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-23T14:41:38Z",
+      "texte": "@iwiznia — to hire @samithreddychinni on Upwork, add the External label so a job is created and the offer is sent automatically."
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-23T14:41:58Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @cretadn22 (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-23T14:42:04Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022135747767650765983"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-23T14:42:09Z",
+      "texte": "📣 @samithreddychinni You have been assigned to this job!\nPlease apply to the [Upwork job](https://www.upwork.com/jobs/~022135747767650765983) and leave a comment on the Github issue letting us know when we can expect a PR to be ready for review 🧑‍💻\nOnce you apply to this job, your Upwork ID will be stored and you will be automatically hired for future jobs!\nKeep in mind: [Code of Conduct](https://github.com/Expensify/App/blob/main/CODE_OF_CONDUCT.md) | [Contributing](https://github.com/Expensify/App/blob/main/contributingGuides/CONTRIBUTING.md) 📖"
+    },
+    {
+      "auteur": "samithreddychinni",
+      "date": "2026-12-23T14:52:53Z",
+      "texte": "Hey, I can't open the Upwork job. It says it's private and only invited freelancers can view it. I'm still new here, so I guess my Upwork ID isn't saved yet. Can you send me an invite, or should we just sort it out when payment is due?\n\nMy profile: https://www.upwork.com/freelancers/~01cfe51584d8033bdc\n\nI'll open a draft PR today. I still need to test it on Android, so it should be ready for review tomorrow.\ncc @iwiznia @cretadn22 "
+    },
+    {
+      "auteur": "iwiznia",
+      "date": "2026-12-23T14:58:01Z",
+      "texte": "I thought that was automatic... @mallenexpensify  can you advice?\n"
+    },
+    {
+      "auteur": "cretadn22",
+      "date": "2026-12-23T17:07:21Z",
+      "texte": "@samithreddychinni Please let me know once the PR is ready for review"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-23T17:11:39Z"
+}
