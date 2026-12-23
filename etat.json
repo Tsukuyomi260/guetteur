@@ -113,7 +113,8 @@
     "110949:preparer": "2026-12-22T18:07:40Z",
     "110974:preparer": "2026-12-22T18:07:40Z",
     "110980:preparer": "2026-12-22T22:58:47Z",
-    "110987:preparer": "2026-12-22T22:58:47Z"
+    "110987:preparer": "2026-12-22T22:58:47Z",
+    "111044:preparer": "2026-12-23T10:03:39Z"
   },
   "suivis": {
     "107597": {
@@ -326,16 +327,6 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 2,
-      "recommande": false
-    },
-    "110694": {
-      "assignes": [
-        "TaduJR",
-        "blimpich"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 1,
       "recommande": false
     },
     "110817": {
