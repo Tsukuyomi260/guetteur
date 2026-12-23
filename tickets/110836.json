@@ -1,0 +1,43 @@
+{
+  "numero": 110836,
+  "repo": "Expensify/App",
+  "titre": "[$175] Show previously loaded receipts and attachments immediately on web",
+  "lien": "https://github.com/Expensify/App/issues/110836",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily"
+  ],
+  "assignes": [
+    "lorretheboy"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "### Problem\nPreviously displayed authenticated receipts and attachments briefly show blank placeholders when revisited on web. Each image instance rereads the Cache API and creates a new blob URL. Simultaneous instances can also download the same image twice.\n\n### Proposed solution\nShare one blob URL and in-flight read per authenticated image URI. Render retained images immediately and keep a bounded cache of released URLs (150 URLs or 50 MB), with delayed revocation and sign-out cleanup.\n\nValidate mobile-web memory usage and the suggested preload/release approach. Preserve existing download, error-fallback, and quota handling, and verify offline/online transitions do not replace an already loaded receipt with a spinner.\n\n### Related links\n- [Draft implementation](https://github.com/Expensify/App/pull/110500)\n- [Proposal discussion](https://expensify.slack.com/archives/C05LX9D6E07/p1797584118970539)\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022135806294002600828\">https://www.upwork.com/jobs/~022135806294002600828</a></li>\n        <li>Upwork Job ID: 2135806294002600828</li>\n        <li>Last Price Increase: 2026-12-23</li>\n    </ul>\n</details>\n\n<details><summary>Issue Owner</summary>Current Issue Owner: @lorretheboy</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-22T19:11:55Z",
+      "texte": "@lorretheboy — to hire @lorretheboy on Upwork, add the External label so a job is created and the offer is sent automatically."
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-23T18:34:33Z",
+      "texte": "Current assignee @lorretheboy is eligible for the External assigner, not assigning anyone new."
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-23T18:34:38Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022135806294002600828"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-23T18:39:20Z",
+      "texte": "📣 @lorretheboy 🎉 An offer has been automatically sent to your Upwork account for the Contributor role 🎉 Thanks for contributing to the Expensify app!\n\n[Offer link](https://www.upwork.com/nx/wm/offer/113357435)\n[Upwork job](https://www.upwork.com/jobs/~022135806294002600828)\nPlease accept the offer and leave a comment on the Github issue letting us know when we can expect a PR to be ready for review 🧑‍💻\nKeep in mind: [Code of Conduct](https://github.com/Expensify/App/blob/main/CODE_OF_CONDUCT.md) | [Contributing](https://github.com/Expensify/App/blob/main/contributingGuides/CONTRIBUTING.md) 📖"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-23T21:55:57Z"
+}

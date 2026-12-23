@@ -1,0 +1,228 @@
+{
+  "numero": 101910,
+  "repo": "Expensify/App",
+  "titre": "[$1500] Expose Onyx.get",
+  "lien": "https://github.com/Expensify/App/issues/101910",
+  "montant": 1500,
+  "labels": [
+    "External",
+    "Daily",
+    "Improvement",
+    "Skip Payment"
+  ],
+  "assignes": [
+    "chuckdries",
+    "luacmartins",
+    "LukasMod",
+    "TaduJR"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "Coming from [#expert-contributors](https://expensify.enterprise.slack.com/archives/C08CZDJFJ77/p1789374068468349)\n\n### Problem\n\nSome components subscribe to Onyx values purely so they can pass them to event handlers and side effect functions. When a component subscribes to an Onyx value it never uses for rendering UI, a change to that value re-renders the component without changing anything on screen, which is unnecessary work.\n\n### Solution\n\nExpose an `Onyx.get()` function that can lazily read values from the store\n\n\n1. **Ship Onyx.get() in react-native-onyx**. Onyx.get<TKey>(key: TKey): Promise<ReadonlyDeep<OnyxValue<TKey>>> on the public object, implemented on tryGetCachedValue wrapped in afterInit. That is the read useOnyx already performs, and it handles whole collections..\n2. **Define where it may be called**. Handlers, network callbacks, actions and library helpers whose return value no caller consumes synchronously, useCallback and useEffect bodies among them, since both run on an event. Never a render body, a useOnyx selector, a useMemo body, a useState or useReducer lazy initializer, a useSyncExternalStore snapshot or module scope..\n3. **Ban the Search snapshot keys**. Our useOnyx wrapper redirects those keys and Onyx.get does not, so it always returns live data and a converted subscription silently changes what a Search-scoped component sees. Scope membership is a runtime property of the mounted tree, so rather than try to decide it, a new lint rule refuses all seven search-overridden keys outright. The ban follows from the redirect, not from anything about the keys themselves. If a future initiative removes snapshot_<hash> and  useOnyx wrapper, the rule can be lifted and these high-traffic keys converted..\n4. **Enforce it**. New lint rule no-unsafe-onyx-read takes every misuse that one file's syntax decides, tsc takes the forgotten await and any attempt to mutate what comes back, and ONYX-1 review takes the rest. Broken down in the thread details..\n5. **Prove it on one pilot**. useSwitchToDelegator is a great candidate because it has 8 useOnyx subscriptions, none of which are used for rendering. PoC commit.\n6. **Convert the easy cases in small PRs**. 248 bindings whose value is only used at event time and needs no other change, across 123 files, batched into 19 independent PRs. Details in the thread..\n\n\n<details><summary>Issue Owner</summary>Current Issue Owner: @TaduJR</details>\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022135806156431698757\">https://www.upwork.com/jobs/~022135806156431698757</a></li>\n        <li>Upwork Job ID: 2135806156431698757</li>\n        <li>Last Price Increase: 2026-12-23</li>\n<li>Automatic offers: </li>\n<ul>\n<li>TaduJR | Contributor | 113357387</li>\n</ul></li>\n    </ul>\n</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "chuckdries",
+      "date": "2026-09-22T17:24:06Z",
+      "texte": "We may also want to do something like https://github.com/Expensify/App/blob/e9cc9d0c696597bf151fa877f7ac74f68c60a18b/.github/workflows/onyxConnectWithoutViewReviewers.yml where we ping a set of reviewers each time a new usage gets added"
+    },
+    {
+      "auteur": "fabioh8010",
+      "date": "2026-09-23T10:08:42Z",
+      "texte": "Hey @chuckdries @tgolen @roryabraham @mountiny  based on the lengthy discussion we had in the thread, @LukasMod and I came back with a revised rollout plan so we are all aligned before the next steps.\n\n**Phase 0 — API only**\n- Ship [Onyx.get](https://github.com/Expensify/react-native-onyx/pull/831) without the `ReadonlyDeep` type for now. Why?\n  - In the [E/App PR](https://github.com/Expensify/App/pull/99667), which has zero migrations, using `Onyx.get` only in some test files already required ~50 signature changes in `ReportUtils` plus six other lib files. Any `ReadonlyDeep` value passed into a lib function typed with our current Onyx types requires changing that function's signature. Every handler in Phase 1 that passes a read value into a lib helper would hit the same thing, so we can't keep readonly and also promise \"no lib changes\" in the first Phases. I vote for removing it for now and revisiting it per key once we have real usages of `Onyx.get` in the codebase.\n- In the E/App PR we ship the Onyx bump, `no-unsafe-onyx-read`, ONYX-1, the docs and the `addUtilsToWindow` cleanup, with three small additions to the lint rule:\n  - `Onyx.get` is allowed only under `src/components`, `src/pages`, `src/hooks` and `tests`. Everywhere else is an error.\n  - A read inside an effect body is an error for now (see Phase 2).\n  - `scripts/checkOnyxConnectBypass.ts` also covers `no-unsafe-onyx-read`, so an inline `eslint-disable` fails CI.\n- In the same PR we also ban `OnyxUtils.get` too since we have a proper API now.\n\n**Phase 1 — drop-in group, components and hooks**\n- [The initial 19 PRs described in the proposal](https://expensify.slack.com/archives/C08CZDJFJ77/p1789374209836529?thread_ts=1789374068.468349&cid=C08CZDJFJ77), minus reads that would land inside an effect and minus conversions that force a sync consumer to become async (those go to Phase 2 or 3, see below).\n- Every PR is the same edit: delete the `useOnyx` line and `await Onyx.get(key)` in the handler that used it. We can start with [useSwitchToDelegator](https://github.com/Expensify/App/pull/100722/changes/4900c019e1844584f900eee8f2f3eebd2e673ce9), which already has tests written before the conversion. We need to regenerate this list first though, since it was made before the proposal.\n- When these PRs are done we stop and review before going further. We will look at three things: how many `useOnyx` bindings were removed, whether any of the converted flows regressed, and how many of the ONYX-1 review comments caught real problems vs false alarms (this tells us how much maintenance the new API actually adds). Only then we decide if we continue to Phase 2.\n\n**Phase 2 — the \"needs a fix\" group and lib replacements**\nOn the component side, this is the `useOnyx` usages that are not a straightforward change:\n- Reads inside `useEffect`. A `useOnyx` usage can be replaced by `Onyx.get` inside an effect only if the Onyx value was not in that effect's dependency array. If it was, the subscription is what re-runs the effect and it stays. This is visible in the diff, so it can be a CI check instead of a review judgment.\n- `useOnyx` calls that use a `selector`. `Onyx.get` has no selector option and returns the raw value, so the conversion has to call the selector on the result.\n- Chained keys, where the value of one `useOnyx` is used to build the key of the next one.\n- Handlers that are consumed synchronously by something that cannot await. These convert in Phase 2 only when the caller can await without changing its own signature. If a chain of callers would have to become async, it goes to Phase 3.\n\nOn the lib side, this is where `connectWithoutView` gets reduced. Today ~91 of the ~195 `connectWithoutView` calls only exist to keep a module variable up to date so a function can read it later, nothing reacts to the change. Those can become an `await Onyx.get(key)` inside that function, but only when the function is already async, or when it returns nothing that a caller uses, so callers can keep calling it without changes. Same rule as above: if callers would have to become async, it goes to Phase 3. To keep this controlled, a lib file only gets added to the allowlist in a PR that also removes a `connectWithoutView` from that same file, reviewed by the same group that reviews `connectWithoutView` today. Every approval removes a subscription instead of adding one.\n\n**Phase 3 — reads moving into actions (follow-up work/proposal)**\n- The original maintainability idea, e.g. `navigateToConciergeChat` from 26 call sites to 1, plus every conversion Phases 1 and 2 skipped because it would make a chain of callers async, whether it started as a `useOnyx` in a component or a `connectWithoutView` in a lib.\n- Reads only in action creators under `src/libs/actions`, never in utils, with the render-reachability check running in CI for every converted function.\n- Separate follow-up proposal, with data on how far async actually spreads."
+    },
+    {
+      "auteur": "tgolen",
+      "date": "2026-09-23T15:00:12Z",
+      "texte": "I'd like to make a small request on the rollout plan. Could we please put the enforcement into place first, before introducing `.get()` into the code?"
+    },
+    {
+      "auteur": "LukasMod",
+      "date": "2026-09-24T10:02:14Z",
+      "texte": "I prepared 2 PRs based on @tgolen suggestion and the Phase 0 plan. I dropped the readonly changes to avoid having multiple signatures at this stage.\n\nI also added one extra thing: `Onyx.multiGet` for reading multiple keys, which should prevent repetitive `Promise.all` blocks. Looking back at some previous PoCs, I often migrated multiple keys in a single [handler](https://github.com/Expensify/App/pull/100722/changes#diff-a9279685eee431b9f3fc05f68b7b5c72e298ddede1659905f8a9a6292dba616bR65-R73), so it would be nice to have a ready-made method for those cases. WDYT about the idea and the name?\n\nrn-onyx: https://github.com/Expensify/react-native-onyx/pull/850\n- removed the readonly changes\n- introduced public `get` / `multiGet`\n\nE/App: https://github.com/Expensify/App/pull/102135\n- linked the rn-onyx PR\n- removed the readonly signature changes\n- removed the `OnyxUtils.get` swap from tests\n- kept only the `addUtilsToWindow` change, to resolve the `get()` override conflict\n- added the lint rule, AI reviewer rule, and docs"
+    },
+    {
+      "auteur": "mountiny",
+      "date": "2026-09-24T15:32:05Z",
+      "texte": "Thanks for the update! Lets try to get on C+ for this"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-09-24T15:37:32Z",
+      "texte": "⚠️ Could not update price automatically because there is no linked Upwork Job ID. The BZ team member will need to update the price manually in Upwork."
+    },
+    {
+      "auteur": "mountiny",
+      "date": "2026-09-24T15:39:51Z",
+      "texte": "@LukasMod @fabioh8010  - @aimane-chnaif will be C+ and reviewer on all the prs for this project. Please make sure they are tagged and added on all the prs as I think onyx prs will still autoassign randomly. Also feel free to start threads in Slack for PRs for easier communication so we can deliver this smoothly and sooner than later. \n\nThanks!"
+    },
+    {
+      "auteur": "tgolen",
+      "date": "2026-09-24T17:34:33Z",
+      "texte": "I like the addition of `multiGet()` 👍 "
+    },
+    {
+      "auteur": "LukasMod",
+      "date": "2026-09-25T09:30:57Z",
+      "texte": "On the EApp PR, I addressed the feedback and added a [script to auto-assign reviewers](https://github.com/Expensify/App/pull/102135/changes#diff-5ee54dbe95af041934ed36319152392689738cd0d31a73cefc901a3a7b48a58eR30) for all `Onyx.get/multiGet `usage, the same way we do for `connectWithoutView`, as [requested](https://github.com/Expensify/App/issues/101910#issuecomment-5780923263). For now, I assigned @tgolen, @mountiny, @chuckdries.\n\nThe way I see it now:\n- [Onyx PR](https://github.com/Expensify/react-native-onyx/pull/850) first - ready for review. @mountiny MelvinBot ignored my comment there, so I can't assign @aimane-chnaif myself\n- Bump the Onyx version in the [EApp PR](https://github.com/Expensify/App/pull/102135) - I’ll keep it as a draft until we bump the Onyx version, but it can be reviewed in the meantime.\n- Replace OnyxUtils and the remaining window.Onyx.get usage in a separate clean up PR\n\nEnd of Phase 0\n\n* I’ll be OOO from 28.09 to 01.10. Someone from the team will pick this up while I’m away"
+    },
+    {
+      "auteur": "fabioh8010",
+      "date": "2026-09-28T16:32:13Z",
+      "texte": "I'm taking over from @LukasMod here. Applied some review suggestions on https://github.com/Expensify/react-native-onyx/pull/850, will continue working there."
+    },
+    {
+      "auteur": "fabioh8010",
+      "date": "2026-09-29T14:06:47Z",
+      "texte": "**Updates:**\n\n- Addressed comments in both PRs, updated them with `main`."
+    },
+    {
+      "auteur": "LukasMod",
+      "date": "2026-10-02T13:06:44Z",
+      "texte": "Updates: \n- addressed latest comments"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-10-21T20:35:37Z",
+      "texte": "@TaduJR — to hire @TaduJR on Upwork, add the External label so a job is created and the offer is sent automatically."
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-10-27T22:09:56Z",
+      "texte": "@TaduJR / @aimane-chnaif\n\nThe solution for this issue has been :rocket: deployed to production :rocket: in version 9.5.23-3 and is now subject to a 7-day regression period :calendar:. Here is the list of pull requests that resolve this issue:\n\n- https://github.com/Expensify/App/pull/102135\r\n\n\nIf no regressions arise, payment will be issued on 2026-11-03. :confetti_ball:\n\nThe following checklist ([instructions](https://stackoverflow.com/c/expensify/questions/14574)) will need to be completed before the issue can be closed. Please copy/paste the Contributor+ Checklist from [here](https://raw.githubusercontent.com/Expensify/App/main/contributingGuides/CONTRIBUTOR_PLUS_CHECKLIST.md) into a new comment on this GH and complete it. If you have the K2 extension, you can simply click: [this button]. If no checklist is needed for this issue, you can click: [no checklist button]"
+    },
+    {
+      "auteur": "TaduJR",
+      "date": "2026-10-28T09:22:51Z",
+      "texte": "@MelvinBot Please remove the Payment Label from the issue title.\n\nWe have another PR left"
+    },
+    {
+      "auteur": "MelvinBot",
+      "date": "2026-10-28T09:25:00Z",
+      "texte": "Done. I removed the `[Due for payment 2026-11-03]` label from the title. The title is now `[$1500] Expose Onyx.get`.\n\n\n---\n_[view run](https://github.com/Expensify/melvin/actions/runs/40663785383)_\n"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-11-02T23:29:46Z",
+      "texte": "@TaduJR Eep! 4 days overdue now. Issues have feelings too..."
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-11-03T01:41:03Z",
+      "texte": "@TaduJR Huh... This is 4 days overdue. Who can take care of this?"
+    },
+    {
+      "auteur": "chuckdries",
+      "date": "2026-11-03T01:48:03Z",
+      "texte": "I've reassigned K2 ownership to @LukasMod as he continues to implement the solution"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-11-03T03:20:33Z",
+      "texte": "@LukasMod Eep! 4 days overdue now. Issues have feelings too..."
+    },
+    {
+      "auteur": "LukasMod",
+      "date": "2026-11-03T09:09:01Z",
+      "texte": "2 PRs that already use Onyx.get to improve metrics:\n- review:  https://github.com/Expensify/App/pull/105016\n- review: https://github.com/Expensify/App/pull/104242\n\nWorking on onyx side followups:\n- https://github.com/Expensify/react-native-onyx/pull/863 (review)\n- https://github.com/Expensify/react-native-onyx/pull/884 (draft)\n\nNext steps after those:\n- following the primary plan with drop-in places, migrate useSwitchToDelegator"
+    },
+    {
+      "auteur": "aimane-chnaif",
+      "date": "2026-11-03T09:16:19Z",
+      "texte": "@LukasMod from next PRs, can you please link to this issue (or create sub-issues and assign me) so I can be automatically assigned as reviewer?\n\n[would be great to have one person to review and test the Onyx changes in App + the onyx Bumps](https://expensify.slack.com/archives/C02NK2DQWUX/p1790264043713439) and I was elected."
+    },
+    {
+      "auteur": "TaduJR",
+      "date": "2026-11-03T09:22:03Z",
+      "texte": "@aimane-chnaif \n\nI thought you got re-assigned from slack https://expensify.slack.com/archives/C02NK2DQWUX/p1792577119686689?thread_ts=1792576979.553359&cid=C02NK2DQWUX. Could you please double check?\n\nThanks \n\nmaybe cc @mountiny "
+    },
+    {
+      "auteur": "aimane-chnaif",
+      "date": "2026-11-03T09:24:19Z",
+      "texte": "@TaduJR you were assigned only for [this PR](https://github.com/Expensify/App/pull/102135) which had unrelated [Onyx changes](https://github.com/Expensify/react-native-onyx/pull/853), not full project"
+    },
+    {
+      "auteur": "TaduJR",
+      "date": "2026-11-03T09:26:52Z",
+      "texte": "Hmm. I'm not sure how we can get forward. We already have https://github.com/Expensify/react-native-onyx/pull/863, and https://github.com/Expensify/react-native-onyx/pull/884. So we must be in sync with the other coming PRs I though @mountiny assigned for the whole project that's why got dive in to onyx. @mountiny could you decide how should we get forward.\n\nThanks!"
+    },
+    {
+      "auteur": "mountiny",
+      "date": "2026-11-03T20:22:34Z",
+      "texte": "@TaduJR no the project has been assigned to @aimane-chnaif \n\nyou had been assigned to help with that one pr linked in Slack that was left behind. I hope that is clear now"
+    },
+    {
+      "auteur": "LukasMod",
+      "date": "2026-11-05T13:46:17Z",
+      "texte": "Here’s a more detailed plan for the next PRs. I trimmed keys that don’t change after onboarding, plus a few other rarely changing ones, to keep this phase lean. 22 PRs, at most 10 files each. The first few will tell us how complex they get and whether the split is right. I expect most changes to be mechanical\n\n### Phase 1: PR list\n\n22 PRs, 380 subscriptions in 172 files. Each PR replaces `useOnyx` subscriptions that only event handlers use with a one-time `Onyx.get` / `Onyx.multiGet` read inside that handler. \n\n<details><summary><b>PR 1: src/hooks/useSwitchToDelegator.ts (pilot, open as #105771)</b> (1 file, 8 subscriptions)</summary>\n\n| File | Handler | Onyx keys | Note |\n|---|---|---|---|\n| `hooks/useSwitchToDelegator.ts` | `switchToDelegator` | `ACCOUNT`, `CREDENTIALS`, `GPS_DRAFT_DETAILS`, `NVP_ACTIVE_POLICY_ID`, `SESSION`, `STASHED_CREDENTIALS`, `STASHED_SESSION` | Already open as #105771: one `multiGet` in the press handler, the `delegatedAccess` and GPS-tracking selectors are reapplied after the read. |\n\n</details>\n\n<details><summary><b>PR 2: src/pages/iou (1/3)</b> (10 files, 30 subscriptions)</summary>\n\n| File | Handler | Onyx keys | Note |\n|---|---|---|---|\n| `pages/iou/DynamicSplitBillDetailsPage.tsx` | `onConfirm` | `NVP_QUICK_ACTION_GLOBAL_CREATE` |  |\n| `pages/iou/DynamicSplitExpensePage.tsx` | `onSaveSplitExpense` | `COLLECTION.POLICY_TAGS`, `COLLECTION.REPORT_DRAFT`, `COLLECTION.SNAPSHOT`, `NVP_QUICK_ACTION_GLOBAL_CREATE`, `RECENTLY_USED_CURRENCIES` | The existing default is kept with `??`. |\n| `pages/iou/RejectReasonPage.tsx` | `onSubmit` | `COLLECTION.RULE` | The prop expects a synchronous function, so it gets a small wrapper. |\n| `pages/iou/request/ParticipantSearchResults.tsx` | `onSelectRow` | `COLLECTION.SHARED_NVP_PRIVATE_USER_BILLING_GRACE_PERIOD_END`, `NVP_PRIVATE_AMOUNT_OWED`, `NVP_PRIVATE_OWNER_BILLING_GRACE_PERIOD_END` | The prop expects a synchronous function, so it gets a small wrapper. |\n| `pages/iou/request/step/BaseRequestStepWorkspace.tsx` | `selectWorkspace` | `COLLECTION.SHARED_NVP_PRIVATE_USER_BILLING_GRACE_PERIOD_END`, `NVP_PRIVATE_AMOUNT_OWED`, `NVP_PRIVATE_OWNER_BILLING_GRACE_PERIOD_END` | The prop expects a synchronous function, so it gets a small wrapper. |\n| `pages/iou/request/step/DynamicIOURequestEditReport.tsx` | `removeFromReport` | `CARD_LIST`, `COLLECTION.POLICY_TAGS`, `COLLECTION.RULE`, `PERSONAL_POLICY_ID` | The prop expects a synchronous function, so it gets a small wrapper. |\n| `pages/iou/request/step/DynamicIOURequestEditReport.tsx` | `createReport` | `COLLECTION.SHARED_NVP_PRIVATE_USER_BILLING_GRACE_PERIOD_END`, `NVP_PRIVATE_AMOUNT_OWED`, `NVP_PRIVATE_OWNER_BILLING_GRACE_PERIOD_END` | Read before the handler writes the same key. |\n| `pages/iou/request/step/DynamicIOURequestEditReport.tsx` | `selectReport` | `CARD_LIST`, `COLLECTION.POLICY_CATEGORIES`, `COLLECTION.POLICY_TAGS`, `COLLECTION.RULE` | The prop expects a synchronous function, so it gets a small wrapper. |\n| `pages/iou/request/step/DynamicIOURequestEditReport.tsx` | `createReportForPolicy` | `COLLECTION.RULE` | The prop expects a synchronous function, so it gets a small wrapper. |\n| `pages/iou/request/step/DynamicIOURequestStepAttendees.tsx` | `saveAttendees` | `COLLECTION.RULE` | Read after the existing guard, where the value is used. |\n| `pages/iou/request/step/DynamicIOURequestStepCompanyInfo.tsx` | `submit` | `COLLECTION.POLICY_CATEGORIES`, `COLLECTION.POLICY_RECENTLY_USED_CATEGORIES`, `COLLECTION.POLICY_RECENTLY_USED_TAGS`, `COLLECTION.POLICY_TAGS`, `RECENTLY_USED_CURRENCIES` | The prop expects a synchronous function, so it gets a small wrapper. |\n| `pages/iou/request/step/DynamicIOURequestStepDate.tsx` | `updateDate` | `COLLECTION.RULE`, `NVP_LAST_SELECTED_DISTANCE_RATES` | Read before the handler writes the same key. |\n| `pages/iou/request/step/DynamicIOURequestStepDescription.tsx` | `updateComment` | `COLLECTION.RULE` | The prop expects a synchronous function, so it gets a small wrapper. |\n\n</details>\n\n<details><summary><b>PR 3: src/pages/iou (2/3)</b> (9 files, 23 subscriptions)</summary>\n\n| File | Handler | Onyx keys | Note |\n|---|---|---|---|\n| `pages/iou/request/step/DynamicIOURequestStepDestination.tsx` | `updateDestination` | `COLLECTION.SHARED_NVP_PRIVATE_USER_BILLING_GRACE_PERIOD_END`, `NVP_PRIVATE_AMOUNT_OWED`, `NVP_PRIVATE_OWNER_BILLING_GRACE_PERIOD_END` |  |\n| `pages/iou/request/step/DynamicIOURequestStepDistanceManual.tsx` | `navigateToNextPage` | `COLLECTION.RULE`, `COLLECTION.SPLIT_TRANSACTION_DRAFT`, `NVP_LAST_SELECTED_DISTANCE_RATES`, `NVP_QUICK_ACTION_GLOBAL_CREATE`, `NVP_RECENT_WAYPOINTS`, `RECENTLY_USED_CURRENCIES` | Read before the handler writes the same key. |\n| `pages/iou/request/step/DynamicIOURequestStepDistanceRate.tsx` | `selectDistanceRate` | `COLLECTION.RULE` |  |\n| `pages/iou/request/step/DynamicIOURequestStepMerchant.tsx` | `updateMerchant` | `COLLECTION.RULE` |  |\n| `pages/iou/request/step/DynamicIOURequestStepTaxAmountPage.tsx` | `updateTaxAmount` | `COLLECTION.RULE` |  |\n| `pages/iou/request/step/DynamicIOURequestStepUpgrade.tsx` | `afterUpgradeAcknowledged` | `CARD_LIST`, `COLLECTION.POLICY_CATEGORIES`, `COLLECTION.POLICY_TAGS`, `COLLECTION.RULE` | Read before the handler writes the same key. |\n| `pages/iou/request/step/DynamicIOURequestStepWaypoint.tsx` | `save` | `NVP_RECENT_WAYPOINTS` | The prop expects a synchronous function, so it gets a small wrapper. |\n| `pages/iou/request/step/DynamicIOURequestStepWaypoint.tsx` | `selectWaypoint` | `NVP_RECENT_WAYPOINTS` | The prop expects a synchronous function, so it gets a small wrapper. |\n| `pages/iou/request/step/IOURequestEditReportCommon.tsx` | `handleSelectReport` | `COLLECTION.SHARED_NVP_PRIVATE_USER_BILLING_GRACE_PERIOD_END`, `NVP_PRIVATE_AMOUNT_OWED`, `NVP_PRIVATE_OWNER_BILLING_GRACE_PERIOD_END` | Read before the handler writes the same key. |\n| `pages/iou/request/step/IOURequestEditReportCommon.tsx` | `loadMoreOutstandingReports` | `HAS_MORE_OUTSTANDING_REPORTS_RESULTS`, `IS_LOADING_OUTSTANDING_REPORTS` | Read before the handler writes the same key. |\n| `pages/iou/request/step/IOURequestStepConfirmation/useParticipantPickerState.ts` | `handleParticipantsAdded` | `NVP_LAST_SELECTED_DISTANCE_RATES` | The prop expects a synchronous function, so it gets a small wrapper. |\n\n</details>\n\n<details><summary><b>PR 4: src/pages/iou (3/3)</b> (7 files, 26 subscriptions)</summary>\n\n| File | Handler | Onyx keys | Note |\n|---|---|---|---|\n| `pages/iou/request/step/IOURequestStepDistance/hooks/useOdometerNavigation.ts` | `returned` | `COLLECTION.RULE`, `COLLECTION.SHARED_NVP_PRIVATE_USER_BILLING_GRACE_PERIOD_END`, `NVP_LAST_SELECTED_DISTANCE_RATES`, `NVP_PRIVATE_AMOUNT_OWED`, `NVP_PRIVATE_OWNER_BILLING_GRACE_PERIOD_END`, `NVP_QUICK_ACTION_GLOBAL_CREATE`, `RECENTLY_USED_CURRENCIES` | The hook returns this handler; it stays synchronous for callers through a wrapper inside the hook. |\n| `pages/iou/request/step/IOURequestStepDistanceGPS/index.native.tsx` | `navigateToNextStep` | `COLLECTION.RULE`, `NVP_LAST_SELECTED_DISTANCE_RATES`, `NVP_QUICK_ACTION_GLOBAL_CREATE`, `NVP_RECENT_WAYPOINTS`, `RECENTLY_USED_CURRENCIES` | Read before the handler writes the same key. |\n| `pages/iou/request/step/IOURequestStepDistanceOdometer.tsx` | `navigateToNextPage` | `COLLECTION.RULE` | Read after the existing guard, where the value is used. |\n| `pages/iou/request/step/IOURequestStepHours.tsx` | `onPress` | `COLLECTION.SHARED_NVP_PRIVATE_USER_BILLING_GRACE_PERIOD_END`, `NVP_PRIVATE_AMOUNT_OWED`, `NVP_PRIVATE_OWNER_BILLING_GRACE_PERIOD_END` |  |\n| `pages/iou/request/step/IOURequestStepReport/hooks/useReportSelectionActions.ts` | `handleRegularReportSelection` | `CARD_LIST`, `COLLECTION.POLICY_CATEGORIES`, `COLLECTION.POLICY_TAGS`, `COLLECTION.RULE` | Read inside the existing deferred callback, not above it. |\n| `pages/iou/request/step/IOURequestStepReport/hooks/useReportSelectionActions.ts` | `removeFromReport` | `CARD_LIST`, `COLLECTION.POLICY_TAGS`, `COLLECTION.RULE` | Read i"
+    },
+    {
+      "auteur": "LukasMod",
+      "date": "2026-11-10T15:05:31Z",
+      "texte": "I plan to start working on the next planned PRs over the coming days. I'll be OOO on November 11 due to a national public holiday.\n\nUpdate: \n- PR 1 [merged](https://github.com/Expensify/App/pull/105771)"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-11-11T00:58:23Z",
+      "texte": "@TaduJR / @aimane-chnaif\n\nThe solution for this issue has been :rocket: deployed to production :rocket: in version 9.5.35-3 and is now subject to a 7-day regression period :calendar:. Here is the list of pull requests that resolve this issue:\n\n- https://github.com/Expensify/App/pull/105771\r\n"
+    },
+    {
+      "auteur": "LukasMod",
+      "date": "2026-11-13T15:39:03Z",
+      "texte": "Updates:\n\nReady for review:\n- PR 4: https://github.com/Expensify/App/pull/106706\n\nIn progress:\n- PR 2: https://github.com/Expensify/App/pull/106704\n- PR 3: https://github.com/Expensify/App/pull/106705"
+    },
+    {
+      "auteur": "LukasMod",
+      "date": "2026-11-18T14:07:15Z",
+      "texte": "Update:\n\nIn review:\n- PR 2: https://github.com/Expensify/App/pull/106704 - after first review round already\n- PR 3: https://github.com/Expensify/App/pull/106705 - just opened\n- PR 4: https://github.com/Expensify/App/pull/106706 - looks like waiting for merge\n\nNext todos:\n- PRs related to workspaces (5-7 from plan)"
+    },
+    {
+      "auteur": "roryabraham",
+      "date": "2026-11-18T19:55:59Z",
+      "texte": "I think a good use-case which maybe should be included in this is [Session.callIfAuthenticated](https://github.com/Expensify/App/blob/50539243a92fc467458cc4b4c2e481a4b227019d/src/libs/actions/Session/index.ts#L545). It looks like it's almost always used in a callback or effect, and often is the only reason the component in question subscribes to session. Session changes are pretty infrequent, but it at least kicks in whenever the auth token invalidates and the 407/reauthentication flow does it's thing.\n\nI had an agent start to spin up a PR but it was huge and seemed to conflict with the existing lint rule for appropriate uses of `Onyx.get`"
+    },
+    {
+      "auteur": "LukasMod",
+      "date": "2026-11-19T07:59:18Z",
+      "texte": "Agreed it’s a good candidate but a big one. The Onyx.get rules are quite defensive, to avoid misuse. If we see a real value in relaxing one with a concrete example, I think we could. Maybe some `useCallIfAuthenticated()` hook that reads `Onyx.get(SESSION)` in the callback and replaces the helper in the callers would work with current lint rules?"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-11-21T01:12:47Z",
+      "texte": "@TaduJR / @aimane-chnaif\n\nThe solution for this issue has been :rocket: deployed to production :rocket: in version 9.5.51-1 and is now subject to a 7-day regression period :calendar:. Here is the list of pull requests that resolve this issue:\n\n- https://github.com/Expensify/App/pull/106706\r\n"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-11-25T15:53:38Z",
+      "texte": "@TaduJR\n\nThe solution for this issue has been :rocket: deployed to production :rocket: in version 9.5.53-3 and is now subject to a 7-day regression period :calendar:. Here is the list of pull requests that resolve this issue:\n\n- https://github.com/Expensify/App/pull/106705\r\n- https://github.com/Expensify/App/pull/106704\r\n"
+    },
+    {
+      "auteur": "LukasMod",
+      "date": "2026-11-26T13:16:44Z",
+      "texte": "Update\n\nIn review:\n- PR 5: https://github.com/Expensify/App/pull/107571\n- PR 6: https://github.com/Expensify/App/pull/107572\n- PR 7: https://github.com/Expensify/App/pull/107573\n\nIn progress:\n- PR 8 and 9\n"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-11-27T04:24:54Z",
+      "texte": "@TaduJR\n\nThe solution for this issue has been :rocket: deployed to production :rocket: in version 9.5.54-6 and is now subject to a 7-day regression period :calendar:. Here is the list of pull requests that resolve this issue:\n\n- https://github.com/Expensify/App/pull/104992\r\n"
+    },
+    {
+      "auteur": "LukasMod",
+      "date": "2026-12-01T08:55:07Z",
+      "texte": "Update:\n- PR 1-7 merged\n- PR 8 - I split this into 3 smaller PRs as it touched too many files\n   - a) ready for review https://github.com/Expensify/App/pull/108192 \n   - b) in progress https://github.com/Expensify/App/pull/108200\n   - c) in progress https://github.com/Expensify/App/pull/108201\n"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-01T22:59:52Z",
+      "texte": "@TaduJR\n\nThe solution for this issue has been :rocket: deployed to production :rocket: in version 9.5.56-2 and is now subject to a 7-day regression period :calendar:. Here is the list of pull requests that resolve this issue:\n\n- https://github.com/Expensify/App/pull/107572\r\n- https://github.com/Expensify/App/pull/107571\r\n- https://github.com/Expensify/App/pull/107573\r\n"
+    },
+    {
+      "auteur": "LukasMod",
+      "date": "2026-12-04T15:24:31Z",
+      "texte": "Update: \n\nPR 8:\n- https://github.com/Expensify/App/pull/108192\n- https://github.com/Expensify/App/pull/108201\n\nPR 9 (split into 3 smaller too)\n- https://github.com/Expensify/App/pull/108191\n- https://github.com/Expensify/App/pull/108196\n- https://github.com/Expensify/App/pull/108197"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-23T21:55:57Z"
+}

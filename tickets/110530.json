@@ -1,0 +1,39 @@
+{
+  "numero": 110530,
+  "repo": "Expensify/App",
+  "titre": "[$175] Unify selection mode across workspace list pages",
+  "lien": "https://github.com/Expensify/App/issues/110530",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily"
+  ],
+  "assignes": [
+    "roryabraham",
+    "lorretheboy"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "## Problem\nAbout 17 workspace list pages independently implement selection mode and bulk-action wiring. These copies have drifted, creating inconsistent behavior and requiring repeated changes across many files.\n\n## Solution\nIntroduce shared pieces while keeping page-specific actions configurable:\n- `useListSelectionMode({setSelectedKeys, backTo})`: handle back navigation, clear selection on blur or exit, and expose `endSelection()` and `isSelectingOnNarrowLayout`.\n- `ListPageHeader`: share the selection-mode title and button layout.\n- `BulkActionsDropdownButton`: share the “X selected” button.\n- `useBulkDeleteOption({text, title, prompt, onConfirm})`: share the destructive-action confirmation.\n\nApply these across Categories, Tags, Taxes, Distance rates, Per diem, Vendors, Report field values, Members, Rules, Expensify Card, and other applicable workspace lists.\n\n## Existing work\n[Testing PR](https://github.com/Expensify/App/pull/110523) adds shared components and refactors several pages. The remaining pages will follow after proposal approval.\n\n[Slack discussion](https://expensify.slack.com/archives/C05LX9D6E07/p1797599795579499)\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022135806313390943045\">https://www.upwork.com/jobs/~022135806313390943045</a></li>\n        <li>Upwork Job ID: 2135806313390943045</li>\n        <li>Last Price Increase: 2026-12-23</li>\n    </ul>\n</details>\n\n<details><summary>Issue Owner</summary>Current Issue Owner: @lorretheboy</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-18T14:47:05Z",
+      "texte": "@roryabraham — to hire @lorretheboy on Upwork, add the External label so a job is created and the offer is sent automatically."
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-23T18:34:37Z",
+      "texte": "Current assignee @lorretheboy is eligible for the External assigner, not assigning anyone new."
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-23T18:39:36Z",
+      "texte": "📣 @lorretheboy 🎉 An offer has been automatically sent to your Upwork account for the Contributor role 🎉 Thanks for contributing to the Expensify app!\n\n[Offer link](https://www.upwork.com/nx/wm/offer/113357440)\n[Upwork job](https://www.upwork.com/jobs/~022135806313390943045)\nPlease accept the offer and leave a comment on the Github issue letting us know when we can expect a PR to be ready for review 🧑‍💻\nKeep in mind: [Code of Conduct](https://github.com/Expensify/App/blob/main/CODE_OF_CONDUCT.md) | [Contributing](https://github.com/Expensify/App/blob/main/contributingGuides/CONTRIBUTING.md) 📖"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-23T21:55:57Z"
+}

@@ -1,5 +1,6 @@
 {
   "deja_signale": {
+    "101910:preparer": "2026-12-23T21:55:57Z",
     "105153:jouable": "2026-12-17T15:29:50Z",
     "106265:preparer": "2026-12-02T01:54:42Z",
     "106266:preparer": "2026-12-01T05:59:00Z",
@@ -92,12 +93,15 @@
     "110384:preparer": "2026-12-17T15:29:50Z",
     "110386:preparer": "2026-12-17T15:29:50Z",
     "110390:preparer": "2026-12-17T15:29:50Z",
+    "110420:preparer": "2026-12-23T21:55:57Z",
     "110430:preparer": "2026-12-23T17:11:39Z",
     "110452:preparer": "2026-12-18T15:20:34Z",
     "110469:preparer": "2026-12-17T23:17:53Z",
     "110473:preparer": "2026-12-17T23:17:53Z",
     "110524:preparer": "2026-12-18T15:20:34Z",
+    "110530:preparer": "2026-12-23T21:55:57Z",
     "110541:preparer": "2026-12-23T17:11:39Z",
+    "110550:preparer": "2026-12-23T21:55:57Z",
     "110561:preparer": "2026-12-18T19:52:04Z",
     "110615:preparer": "2026-12-19T02:14:10Z",
     "110654:preparer": "2026-12-19T07:58:00Z",
@@ -119,9 +123,22 @@
     "110980:preparer": "2026-12-22T22:58:47Z",
     "110987:preparer": "2026-12-22T22:58:47Z",
     "111044:preparer": "2026-12-23T10:03:39Z",
-    "111074:preparer": "2026-12-23T17:11:39Z"
+    "111074:preparer": "2026-12-23T17:11:39Z",
+    "98994:preparer": "2026-12-23T21:55:57Z"
   },
   "suivis": {
+    "101910": {
+      "assignes": [
+        "LukasMod",
+        "TaduJR",
+        "chuckdries",
+        "luacmartins"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
     "107597": {
       "assignes": [
         "DylanDylann",
@@ -278,7 +295,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 0,
+      "propositions": 1,
       "recommande": false
     },
     "110062": {
@@ -317,7 +334,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 1,
+      "propositions": 2,
       "recommande": false
     },
     "110329": {
@@ -350,6 +367,16 @@
     "110390": {
       "assignes": [
         "FitseTLT"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 1,
+      "recommande": false
+    },
+    "110420": {
+      "assignes": [
+        "dmkt9",
+        "luacmartins"
       ],
       "ferme": false,
       "help_wanted": false,
@@ -394,6 +421,16 @@
       "propositions": 1,
       "recommande": false
     },
+    "110530": {
+      "assignes": [
+        "lorretheboy",
+        "roryabraham"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
     "110541": {
       "assignes": [
         "cretadn22",
@@ -401,13 +438,23 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 2,
+      "propositions": 3,
       "recommande": false
     },
     "110543": {
       "assignes": [
         "ZhenjaHorbach",
         "mountiny"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
+    "110550": {
+      "assignes": [
+        "lorretheboy",
+        "roryabraham"
       ],
       "ferme": false,
       "help_wanted": false,
@@ -433,6 +480,15 @@
       "propositions": 2,
       "recommande": false
     },
+    "110836": {
+      "assignes": [
+        "lorretheboy"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
     "110837": {
       "assignes": [
         "thelullabyy"
@@ -456,6 +512,17 @@
         "cretadn22",
         "iwiznia",
         "samithreddychinni"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
+    "98994": {
+      "assignes": [
+        "chrispader",
+        "dmkt9",
+        "roryabraham"
       ],
       "ferme": false,
       "help_wanted": false,

@@ -1,0 +1,39 @@
+{
+  "numero": 110550,
+  "repo": "Expensify/App",
+  "titre": "[$175] Consolidate single-text-field settings pages into shared components",
+  "lien": "https://github.com/Expensify/App/issues/110550",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily"
+  ],
+  "assignes": [
+    "roryabraham",
+    "lorretheboy"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "### Background\nThe proposal identifies 64 single-text-input settings pages, including 35 in workspace settings, that duplicate screen layout, focus handling, validation, and save behavior. The Rules pages already share this through `Rule/TextBase`.\n\n### Problem\nWhen a setting is edited on its own one-input page, if we change how these pages work, then we must edit up to 64 hand-copied pages, which have already drifted into different behavior.\n\n### Proposed solution\nIntroduce:\n- `EditFieldScreen`: shared screen container and header, with page-specific access checks kept outside.\n- `TextFieldForm`: shared input, Save button, focus handling, trimming, length validation, change detection, and navigation after saving.\n\nEach page retains its label, saved value, additional validation, and API call.\n\nThe [proof-of-concept PR](https://github.com/Expensify/App/pull/110539) covers the shared components and one page. Migrate the remaining applicable pages after proposal approval.\n\n### Source\n[Slack discussion](https://expensify.slack.com/archives/C05LX9D6E07/p1797608801380559)\n\nReported by @roryabraham via DM with MelvinBot\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022135806319945583900\">https://www.upwork.com/jobs/~022135806319945583900</a></li>\n        <li>Upwork Job ID: 2135806319945583900</li>\n        <li>Last Price Increase: 2026-12-23</li>\n    </ul>\n</details>\n\n<details><summary>Issue Owner</summary>Current Issue Owner: @lorretheboy</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-18T16:36:12Z",
+      "texte": "@roryabraham — to hire @lorretheboy on Upwork, add the External label so a job is created and the offer is sent automatically."
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-23T18:34:38Z",
+      "texte": "Current assignee @lorretheboy is eligible for the External assigner, not assigning anyone new."
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-23T18:39:42Z",
+      "texte": "📣 @lorretheboy 🎉 An offer has been automatically sent to your Upwork account for the Contributor role 🎉 Thanks for contributing to the Expensify app!\n\n[Offer link](https://www.upwork.com/nx/wm/offer/113357443)\n[Upwork job](https://www.upwork.com/jobs/~022135806319945583900)\nPlease accept the offer and leave a comment on the Github issue letting us know when we can expect a PR to be ready for review 🧑‍💻\nKeep in mind: [Code of Conduct](https://github.com/Expensify/App/blob/main/CODE_OF_CONDUCT.md) | [Contributing](https://github.com/Expensify/App/blob/main/contributingGuides/CONTRIBUTING.md) 📖"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-23T21:55:57Z"
+}

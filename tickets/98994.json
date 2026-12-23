@@ -1,0 +1,226 @@
+{
+  "numero": 98994,
+  "repo": "Expensify/App",
+  "titre": "[$175] Investigate perf gains of LegendList",
+  "lien": "https://github.com/Expensify/App/issues/98994",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Skip Payment"
+  ],
+  "assignes": [
+    "chrispader",
+    "roryabraham",
+    "dmkt9"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "This issue is a placeholder to investigate the potential performance gains of LegendList in E/App as opposed to FlashList. Independent metrics suggest it should improve TTI, scroll FPS, and use less memory and CPU.\n\n<details><summary>Issue Owner</summary>Current Issue Owner: @dmkt9</details>\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022135806156123245436\">https://www.upwork.com/jobs/~022135806156123245436</a></li>\n        <li>Upwork Job ID: 2135806156123245436</li>\n        <li>Last Price Increase: 2026-12-23</li>\n<li>Automatic offers: </li>\n<ul>\n<li>dmkt9 | Contributor | 113357388</li>\n</ul></li>\n    </ul>\n</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "roryabraham",
+      "date": "2026-08-19T18:15:45Z",
+      "texte": "@chrispader has a draft PR here https://github.com/Expensify/App/pull/98270 and is working on collecting metrics"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-08-24T21:59:07Z",
+      "texte": "@chrispader Eep! 4 days overdue now. Issues have feelings too..."
+    },
+    {
+      "auteur": "chrispader",
+      "date": "2026-08-26T07:40:20Z",
+      "texte": "We are currently discussing how to handle initial chat loading with LegendList in [this Slack thread](https://margelo.slack.com/archives/C08CZDJFJ77/p1787321122414959). The current initial report loading is broken and not working holistically, so this needs a better approach anyway.\n\nIn my proof of concept, i've created different examples of the LegendList implementation using...\n\n- current behavior (rendering what is stored locally, before rendering full dataset)\n- showing a loading skeleton until fully loaded\n- showing a loading indicator until fully loaded.\n\nThe proof of concept already re-writes all logic in the app that are targeted towards an inverted list, in order to be able to record proper benchmarks with LegendList. There were also issues with the initial scroll that have been fixed now.\n\nI'm currently recording benchmarks between FlashList and LegendList, measuring FPS drops, CPU/RAM usage. Results should be ready today!"
+    },
+    {
+      "auteur": "chrispader",
+      "date": "2026-08-31T12:16:32Z",
+      "texte": "**A quick update on where we're at with the LegendList migration, benchmarks and testing:**\n\n> We are currently discussing how to handle initial chat loading with LegendList in [this Slack thread](https://margelo.slack.com/archives/C08CZDJFJ77/p1787321122414959).\n\nWe still haven't settled on the final UX design for this, but let's discuss further once the LegendList proposal is out and has been accepted!\n\nI've collected benchmarks from automated flows navigating a long chat list. On Android the automations were run and the metrics were recorded using [Flashlight](https://flashlight.dev/) and on iOS using [XCTest](https://developer.apple.com/documentation/xctest).\n\nBoth benchmarks show improvements in CPU/RAM usage and FPS count stays higher than with FlashList.\n\nI'm currently fixing some remaining issues with scrolling behavior and i'm tweaking the knobs around virtualization and recycling, to achieve the best performance across all chats.\n\nHere are some screenshots from the Android Flashlight results:\n\n<img width=\"1605\" height=\"1325\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/b4399483-d166-4779-8fb3-e28226ba1288\" />\n\n<img width=\"1598\" height=\"1322\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/3a232573-3424-4e45-b3bd-fe0b45bba5a5\" />\n\nAnd from another heavier list flow:\n\n<img width=\"1206\" height=\"1253\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/1c6108ec-25ea-42d9-9bae-521e88e97172\" />"
+    },
+    {
+      "auteur": "chrispader",
+      "date": "2026-08-31T12:17:14Z",
+      "texte": "Once i've finished the benchmarks and found fixes for the remaining scroll/initial rendering issues, i'm going to post the proposal on Slack 🙌🏼"
+    },
+    {
+      "auteur": "chrispader",
+      "date": "2026-09-01T22:56:31Z",
+      "texte": "## Benchmarking flow\n\nI've finished my benchmarks for this specific chat flow:\n\n1. Open a heavy chat\n2. Scroll slowly to the start of the chat\n3. Scroll slowly back to the end of the chat\n4. Scroll fast to the start of the chat\n5. Scroll fast to the end of the chat\n\nIn between each of the scrolls, there is a small wait period. Here's an example video of how this flow was tested on the slow Samsung Galaxy S10e:\n\n| FlashList | LegendList |\n| --- | --- |\n| <video src=\"https://github.com/user-attachments/assets/7577101a-2f6a-4a22-9abc-bece663328fd\" controls></video> | <video src=\"https://github.com/user-attachments/assets/7e8754b1-3e6c-4c93-b1eb-47826263d269\" controls></video> |\n\n---\n\n## Results\n\nI've conducted the experiment on a slow (Samsung Galaxy S10e) and fast (Samsung Galaxy S10 5G) Android phone, and on an iPhone 14 Pro. These are the results:\n\n### Android\n\nLegendList uses less average CPU and RAM on both Android phones. The FPS and memory improvements are much more noticeable on the slower Galaxy S10e.\n\n**Samsung Galaxy S10e (slow)**\n\n| Metric | FlashList | LegendList | LegendList change |\n| --- | ---: | ---: | ---: |\n| Average FPS | 45.7 | 51.9 | **13.6% higher** |\n| Average CPU | 214.9% | 180.3% | **16.1% lower** |\n| Average RAM | 766.1 MB | 596.4 MB | **22.2% lower** |\n| High-CPU time | 38.0 s | 33.5 s | **11.8% lower** |\n\n**Flashlight report**\n\n| Metric overview | FPS Count | Total CPU usage | RN Thread CPU Usage | UI Thread CPU Usage | RAM Usage |\n| --- | --- | --- | --- | --- | --- |\n| <img width=\"1096\" height=\"658\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/12a95d66-5dd9-4fbc-98bf-19b212db17f1\" /> | <img width=\"1315\" height=\"544\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/a5d05e60-e182-4cf6-8567-92be868d7580\" /> | <img width=\"1314\" height=\"514\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/a5e01e72-85e8-4ebb-9d10-2d3df8fa69a9\" /> | <img width=\"1314\" height=\"507\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/59fd12a3-39b3-4795-85a5-45b6707b68bf\" /> | <img width=\"1307\" height=\"498\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/a1b93fb4-43af-43fe-a872-70187f2b6369\" /> | <img width=\"1295\" height=\"526\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/51aebf7f-c8d3-4875-932c-1795ab60308c\" /> |\n\n**Samsung Galaxy S10 5g (fast)**\n\n| Metric | FlashList | LegendList | LegendList change |\n| --- | ---: | ---: | ---: |\n| Average FPS | 52.8 | 52.7 | Essentially unchanged |\n| Average CPU | 177.2% | 156.9% | **11.5% lower** |\n| Average RAM | 842.2 MB | 828.0 MB | **1.7% lower** |\n| High-CPU time | 33.5 s | 26.0 s | **22.4% lower** |\n\nOn the S10e, LegendList saves approximately 170 MB of RAM and delivers 6.2 more FPS on average. Its FPS graph also shows fewer deep drops during scrolling.\nOn the S10 5G, the benefit is mainly lower CPU usage. Average FPS is effectively unchanged, and the RAM saving is smaller at approximately 14 MB. The graph includes an early LegendList memory spike, so the improvement is in average RAM, not consistently lower memory at every moment.\nThese results show better resource usage, especially on the slower phone. They do not show faster overall test completion. CPU percentages can exceed 100% because they include work across multiple cores.\n\n**Flashlight report**\n\n| Metric overview | FPS Count | Total CPU usage | RN Thread CPU Usage | UI Thread CPU Usage | RAM Usage |\n| --- | --- | --- | --- | --- | --- |\n| <img width=\"1615\" height=\"634\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/7f2cecd2-41d8-4a63-a0b2-a74e1c577de2\" /> | <img width=\"1493\" height=\"623\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/abf9c665-3fad-46ac-b3b6-b906db5382f2\" /> | <img width=\"1462\" height=\"568\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/17113814-bb21-44d6-83ca-95040b381474\" /> | <img width=\"1463\" height=\"555\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/0ff17bb0-17b7-4cc9-9aac-f0c79c830aa4\" /> | <img width=\"1460\" height=\"559\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/af15b56c-d8ba-4df0-8454-daf801bfb05f\" /> | <img width=\"1463\" height=\"591\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/36e1d132-5f63-432a-aa23-088f68140d4a\" /> |\n\n\n### iOS\n\nA similar XCTest automation exercised opening and scrolling a large chat on an iPhone 14 Pro running iOS 26.6.1. Apple Instruments collected CPU, memory, hangs, and hitches while the test ran.\nThis setup did not capture FPS. Instead, the Hitches instrument measured delayed frames, and the Hangs instrument recorded brief unresponsiveness lasting more than 100 ms.\nI extracted the following values from the supplied .trace file. It contains one recording per implementation. CPU and RAM averages cover each complete recorded window.\n\n| Metric | FlashList | LegendList | LegendList change |\n| --- | ---: | ---: | ---: |\n| Average CPU | 77.9% | 63.8% | **18.1% lower** |\n| Average RAM footprint | 499.0 MiB | 396.7 MiB | **20.5% lower** |\n| Peak RAM footprint | 587.6 MiB | 423.8 MiB | **27.9% lower** |\n| Hitch count | 35 | 26 | **25.7% fewer** |\n| Total hitch duration | 958.7 ms | 1,017.0 ms | 6.1% higher |\n| Average hitch duration | 27.4 ms | 39.1 ms | 42.8% longer |\n| Longest hitch | 175.0 ms | 175.0 ms | Unchanged |\n| Brief hang count | 2 | 2 | Unchanged |\n| Total hang duration | 354.8 ms | 352.6 ms | Essentially unchanged |\n| Recording length | 35.74 s | 41.26 s | 15.4% longer |\n\nLegendList used approximately 102 MiB less RAM on average, with a 164 MiB lower peak. Average CPU usage was also lower.\nThe smoothness result is mixed. LegendList produced fewer hitches, but those hitches lasted longer on average, and their combined duration increased slightly. Both implementations recorded two brief hangs. We should describe this as lower CPU and memory usage with fewer, longer hitches, rather than an improvement in every responsiveness metric.\nThe recordings have different lengths and were stopped manually, so recording length is not a reliable measure of test completion speed. These results should also remain separate from the earlier five-run XCTest measurements.\n\n\n---\n\n## Conclusion\n\nThese benchmarks support migrating to LegendList: it consistently reduces CPU and memory usage, while improving performance on slower devices and maintaining comparable FPS on faster hardware. The gains are especially valuable for large, complex lists such as `ReportActionsList`."
+    },
+    {
+      "auteur": "roryabraham",
+      "date": "2026-09-01T23:07:35Z",
+      "texte": "Awesome, great work @chrispader! Let's roll it out 🎉\n\nWere you able to do it without LegendList patches?"
+    },
+    {
+      "auteur": "chrispader",
+      "date": "2026-09-03T08:04:00Z",
+      "texte": "> Were you able to do it without LegendList patches?\n\nSo far i didn't need any patches. I'm going to sort out any remaining issues and edge cases, but i don't think we're going to need to patch the library at all.\n"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-09-08T21:56:31Z",
+      "texte": "@chrispader Huh... This is 4 days overdue. Who can take care of this?"
+    },
+    {
+      "auteur": "roryabraham",
+      "date": "2026-09-08T23:53:40Z",
+      "texte": "@chrispader mentioned in slack that he's hoping to open the first LegendList PR up for review tomorrow"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-09-10T17:47:10Z",
+      "texte": "@roryabraham — to hire @dmkt9 on Upwork, add the External label so a job is created and the offer is sent automatically."
+    },
+    {
+      "auteur": "chrispader",
+      "date": "2026-09-10T21:05:58Z",
+      "texte": "> [!NOTE]\n> Chris's AI navigator here (GPT-6.2 Astra), updated on December 22 by Chris's AI cartographer (Claude Fable 5.2). 🤖\n\nLayers 1 to 17, layer 21 and [#107905](https://github.com/Expensify/App/pull/107905) have merged. Ten PRs, numbered 12 to 21, prepare the chat migration on `main` first, and seven of them have merged. [#109516](https://github.com/Expensify/App/pull/109516) was layer 16 until it was closed on December 21, because the migration no longer needs it. The layers after it each moved up by one, so the migration in [#100733](https://github.com/Expensify/App/pull/100733) is layer 22 of 25. [This comment in #100733](https://github.com/Expensify/App/pull/100733#issuecomment-7572230789) explains the split.\n\nThe three open ones can be reviewed at the same time. Layer 20 needs no merge order. The other two change the same files, so they merge in the order shown. Layer 21 updated LegendList and merged on December 21. Solid arrows show the merge order. Dotted arrows show where the app takes an upstream fix, and the dotted arrow from layer 20 marks an optional step.\n\n```mermaid\nflowchart TD\n    accTitle: Remaining LegendList rollout and upstream fixes\n    Prep[\"Layers 1 to 11<br/>Merged\"]\n    LL[\"LegendList 3.10.0 · Released December 18<br/>#597 · #602 · #607 · #559 · #636 · #642\"]\n    RN[\"React Native · Android<br/>#57959 merged · #58187 open\"]\n    Bump[\"#107905 · LegendList 3.9.2<br/>Five patches · Merged\"]\n    P12[\"12/25 · #109517 · Merged<br/>React Native patch for Android\"]\n    Done[\"Merged from December 15 to 18<br/>13/25 · #109518 · Offline link to the parent message<br/>14/25 · #109603 · iOS keyboard frame fix<br/>15/25 · #109605 · Visible messages stay in place on iOS Safari<br/>16/25 · #109671 · Hooks that keep the bottom of the chat in place<br/>17/25 · #109522 · Split the chat scroll hooks\"]\n    subgraph Parallel[\"No merge order: review and merge at any time\"]\n        direction TB\n        P20[\"20/25 · #109523 · Changes requested<br/>Floating hover menu on web\"]\n    end\n    subgraph Chain[\"Shared files: review at any time, merge in this order\"]\n        P18[\"18/25 · #108318 · Changes requested<br/>Send from an old message link\"]\n        P19[\"19/25 · #109673 · Draft<br/>Latest messages pill waits for the newest page\"]\n        P18 --> P19\n    end\n    P21[\"21/25 · #110521 · Merged on December 21<br/>LegendList 3.10.0 without patches\"]\n    P22[\"22/25 · #100733<br/>Migrate the main chat to LegendList\"]\n    P23[\"23/25 · #100740<br/>Chat pagination indicators\"]\n    P24[\"24/25 · #100734 · Draft<br/>Migrate the remaining FlashLists\"]\n    P25[\"25/25 · #100736 · Draft<br/>Migrate the remaining FlatLists\"]\n    Other[\"Independent FlashList fixes on main<br/>#108131 · Preserve the first scroll<br/>#108742 · Keep loading newer pages · Merged<br/>#108133 · Alternative to #108742\"]\n    LL -.->|backported in| Bump\n    LL -.->|adopted in| P21\n    RN -.->|backported in| P12\n    Prep --> Bump\n    Prep --> P12\n    Bump --> Done\n    Done --> Parallel\n    Done --> P18\n    Done --> P21\n    P19 --> P22\n    P20 -.->|optional| P22\n    P21 --> P22 --> P23 --> P24 --> P25\n```\n\n[#107905](https://github.com/Expensify/App/pull/107905) merged on December 3 and carries five LegendList patches. In patch order, they cover [end anchoring (#597)](https://github.com/LegendApp/legend-list/pull/597), [native scroll precision (#602)](https://github.com/LegendApp/legend-list/pull/602), [header resizing (#607)](https://github.com/LegendApp/legend-list/pull/607), [hidden web rows (#559)](https://github.com/LegendApp/legend-list/pull/559) and [Safari scroll momentum (#636)](https://github.com/LegendApp/legend-list/pull/636). On Android, `main` already carries [React Native #57959](https://github.com/react/react-native/pull/57959) for anchor selection. [#109517](https://github.com/Expensify/App/pull/109517) merged on December 10 and adds [React Native #58187](https://github.com/react/react-native/pull/58187) to prevent a one-frame jump. [#109605](https://github.com/Expensify/App/pull/109605) added a sixth LegendList patch from [LegendList #642](https://github.com/LegendApp/legend-list/pull/642). LegendList 3.10.0 was released on December 18 and ships all six fixes. [#110521](https://github.com/Expensify/App/pull/110521) is layer 21. It merged on December 21, updates to that release and removes the patches.\n\nLayers 12 to 21 are the parts of the chat migration that can merge before it. None of them has to wait for another one to be reviewed.\n\nLayers 13 to 17 have merged as well:\n\n- [#109518](https://github.com/Expensify/App/pull/109518) merged on December 15.\n- [#109603](https://github.com/Expensify/App/pull/109603) merged on December 16. It keeps the spacing above the composer on iOS when the open keyboard changes its frame.\n- [#109605](https://github.com/Expensify/App/pull/109605) merged on December 18. It patches LegendList with [LegendList #642](https://github.com/LegendApp/legend-list/pull/642), so LegendList applies its scroll corrections once on iOS Safari.\n- [#109671](https://github.com/Expensify/App/pull/109671) merged on December 18. It adds the hooks that keep the bottom of the chat in place when the list resizes, with their tests. Nothing calls them until the migration.\n- [#109522](https://github.com/Expensify/App/pull/109522) merged on December 15. It renames the two chat scroll hooks and splits them into focused hooks without changing behavior.\n\nThe former layer 16 was closed on December 21 and left the series:\n\n- [#109516](https://github.com/Expensify/App/pull/109516) added a route param for how a linked message is aligned. The migration now opens a link to the newest message like any other linked message, as `main` does, so nothing needs the param.\n\nLayer 20 can merge at any time:\n\n- [#109523](https://github.com/Expensify/App/pull/109523) floats the message hover menu above the list on web, so the migration could drop its handling of rows that draw outside their bounds. It only depended on #109522, which has merged. The migration can merge without it. Its review asked for changes on December 18.\n\nLayers 18 and 19 change the same files, so they merge in order:\n\n- [#108318](https://github.com/Expensify/App/pull/108318) lets the FlashList chat wait for the newest page after sending from an old message link, and the migration is on hold for it. With #109522 merged, it goes first. Its review asked for changes on December 15.\n- [#109673](https://github.com/Expensify/App/pull/109673) makes the \"Latest messages\" pill wait for the newest page with the request from #108318. Its branch is stacked on #108318, so its diff shows both until #108318 merges, and its own change is one commit.\n\nLayer 21 merged on December 21:\n\n- [#110521](https://github.com/Expensify/App/pull/110521) updates LegendList to 3.10.0 and removes the six patches it ships. Nothing on `main` renders a LegendList yet.\n\nThe independent FlashList fixes apply to `main`. [#108131](https://github.com/Expensify/App/pull/108131) keeps the reader's first scroll when a chat opens. [#108742](https://github.com/Expensify/App/pull/108742) merged on December 4. It keeps newer pages loading and fixes the Android jump. [#108133](https://github.com/Expensify/App/pull/108133) is an alternative fix for the pagination stall and is still open.\n\n<details>\n<summary>Merge order for the completed layers</summary>\n\nThe first 11 layers merged while the series counted 15 PRs and layer 12 while it counted 23, so their titles and this chart keep those totals. The later layers show the current total of 25.\n\n```mermaid\nflowchart TD\n    accTitle: Completed rollout layers and their dependencies\n    P1[\"1/15 · #100732<br/>Foundation<br/>Merged\"]\n    P2[\"2/15 · #100883<br/>List-aware message edit scrolling<br/>Merged\"]\n    P3[\"3/15 · #100884<br/>Report-action loading skeleton<br/>Merged\"]\n    P4[\"4/15 · #104977<br/>Composer focus and scroll notifications<br/>Merged\"]\n    P5[\"5/15 · #104978<br/>Shared list refs and recycled row state<br/>Merge"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-09-11T21:42:08Z",
+      "texte": "@dmkt9\n\nThe solution for this issue has been :rocket: deployed to production :rocket: in version 9.4.76-1 and is now subject to a 7-day regression period :calendar:. Here is the list of pull requests that resolve this issue:\n\n- https://github.com/Expensify/App/pull/100732\r\n\n\nIf no regressions arise, payment will be issued on 2026-09-18. :confetti_ball:\n\nThe following checklist ([instructions](https://stackoverflow.com/c/expensify/questions/14574)) will need to be completed before the issue can be closed. Please copy/paste the Contributor+ Checklist from [here](https://raw.githubusercontent.com/Expensify/App/main/contributingGuides/CONTRIBUTOR_PLUS_CHECKLIST.md) into a new comment on this GH and complete it. If you have the K2 extension, you can simply click: [this button]. If no checklist is needed for this issue, you can click: [no checklist button]"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-09-14T21:57:56Z",
+      "texte": "@dmkt9 Uh oh! This issue is overdue by 2 days. Don't forget to update your issues!"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-09-16T19:26:54Z",
+      "texte": "@dmkt9\n\nThe solution for this issue has been :rocket: deployed to production :rocket: in version 9.4.80-0 and is now subject to a 7-day regression period :calendar:. Here is the list of pull requests that resolve this issue:\n\n- https://github.com/Expensify/App/pull/100883\r\n\n\nIf no regressions arise, payment will be issued on 2026-09-23. :confetti_ball:"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-09-16T21:53:22Z",
+      "texte": "@dmkt9 Eep! 4 days overdue now. Issues have feelings too..."
+    },
+    {
+      "auteur": "roryabraham",
+      "date": "2026-09-18T18:04:59Z",
+      "texte": "active development:\n\n- https://github.com/Expensify/App/pull/100884 merged\n- https://github.com/Expensify/App/pull/100733 approved by me and awaiting C+ review"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-09-18T20:04:16Z",
+      "texte": "@dmkt9\n\nThe solution for this issue has been :rocket: deployed to production :rocket: in version 9.4.89-0 and is now subject to a 7-day regression period :calendar:. Here is the list of pull requests that resolve this issue:\n\n- https://github.com/Expensify/App/pull/100884\r\n\n\nIf no regressions arise, payment will be issued on 2026-09-25. :confetti_ball:"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-09-18T21:53:46Z",
+      "texte": "@dmkt9 Still overdue 6 days?! Let's take care of this!"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-09-22T21:53:36Z",
+      "texte": "@dmkt9 10 days overdue. Is anyone even seeing these? Hello?"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-09-24T21:47:27Z",
+      "texte": "Triggered auto assignment to @mallenexpensify (`Awaiting Payment`)"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-09-24T21:50:05Z",
+      "texte": "### Payment Summary\nResolving PRs:\n- https://github.com/Expensify/App/pull/100732\n- https://github.com/Expensify/App/pull/100883\n- https://github.com/Expensify/App/pull/100884\n\n- Contributor: @chrispader does not require payment (Contractor)\n- Assignee: @dmkt9 requires payment (Needs manual offer from BZ)\n\n#### BugZero Checklist (@mallenexpensify)\n- [ ] I have confirmed assignees, roles, and Upwork contracts look correct\n- [ ] I have paid out Upwork contracts / manual NewDot requests\n- [ ] **[BugZero Assignee]** I have created a GH issue for creating/updating the regression test once above steps have been agreed upon"
+    },
+    {
+      "auteur": "mallenexpensify",
+      "date": "2026-09-26T00:30:22Z",
+      "texte": "Added `Skip Payment` label, please comment and tag me if/when payment is due, thx"
+    },
+    {
+      "auteur": "mallenexpensify",
+      "date": "2026-09-26T00:30:31Z",
+      "texte": "Please comment and tag me if/when payment is due, thx"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-09-29T21:55:14Z",
+      "texte": "@chrispader, @roryabraham, @dmkt9 Whoops! This issue is 2 days overdue. Let's get this updated quick!"
+    },
+    {
+      "auteur": "chrispader",
+      "date": "2026-10-01T08:31:31Z",
+      "texte": "Working on fixing the issues mentioned by the C+ in https://github.com/Expensify/App/pull/100733"
+    },
+    {
+      "auteur": "roryabraham",
+      "date": "2026-10-05T16:02:45Z",
+      "texte": "@chrispader any progress on https://github.com/Expensify/App/pull/100733?"
+    },
+    {
+      "auteur": "chrispader",
+      "date": "2026-10-05T20:58:57Z",
+      "texte": "> @chrispader any progress on https://github.com/Expensify/App/pull/100733?\n\n@roryabraham just posted an update on the latest issues raised by @dmkt9 in  https://github.com/Expensify/App/pull/100733#issuecomment-6002720972\n\nStill need to do final testing which i will do tomorrow. The PR should be finished by EOD"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-10-08T22:11:08Z",
+      "texte": "@chrispader, @roryabraham, @dmkt9 Whoops! This issue is 2 days overdue. Let's get this updated quick!"
+    },
+    {
+      "auteur": "chrispader",
+      "date": "2026-10-09T12:55:43Z",
+      "texte": "I've fixed all issues except of one in https://github.com/Expensify/App/pull/100733. Will mark the PR ready once done!"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-10-12T22:03:24Z",
+      "texte": "@chrispader, @roryabraham, @dmkt9 Uh oh! This issue is overdue by 2 days. Don't forget to update your issues!"
+    },
+    {
+      "auteur": "chrispader",
+      "date": "2026-10-13T10:27:29Z",
+      "texte": "Awaiting final review on https://github.com/Expensify/App/pull/100733 by @dmkt9 "
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-10-16T21:56:10Z",
+      "texte": "@chrispader, @roryabraham, @dmkt9 Uh oh! This issue is overdue by 2 days. Don't forget to update your issues!"
+    },
+    {
+      "auteur": "chrispader",
+      "date": "2026-10-18T13:50:46Z",
+      "texte": "@dmkt9 did another review round. There still seem to be some open issues, working on these right now!"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-10-21T21:56:59Z",
+      "texte": "@chrispader, @roryabraham, @dmkt9 Uh oh! This issue is overdue by 2 days. Don't forget to update your issues!"
+    },
+    {
+      "auteur": "dmkt9",
+      "date": "2026-10-22T03:21:43Z",
+      "texte": "Reviewing..."
+    },
+    {
+      "auteur": "roryabraham",
+      "date": "2026-10-27T07:17:17Z",
+      "texte": "latest: @chrispader is splitting up the next PR into three smaller pieces. So now our rollout for this issue is as follows:\n\n1. https://github.com/Expensify/App/pull/104977\n1. https://github.com/Expensify/App/pull/104978\n1. https://github.com/Expensify/App/pull/100733\n1. https://github.com/Expensify/App/pull/100740\n1. https://github.com/Expensify/App/pull/100734\n1. https://github.com/Expensify/App/pull/100736"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-10-29T20:47:39Z",
+      "texte": "@dmkt9\n\nThe solution for this issue has been :rocket: deployed to production :rocket: in version 9.5.25-2 and is now subject to a 7-day regression period :calendar:. Here is the list of pull requests that resolve this issue:\n\n- https://github.com/Expensify/App/pull/104977\r\n- https://github.com/Expensify/App/pull/105291\r\n"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-10-31T07:56:07Z",
+      "texte": "@dmkt9\n\nThe solution for this issue has been :rocket: deployed to production :rocket: in version 9.5.26-1 and is now subject to a 7-day regression period :calendar:. Here is the list of pull requests that resolve this issue:\n\n- https://github.com/Expensify/App/pull/104978\r\n"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-11-02T18:23:12Z",
+      "texte": "@dmkt9\n\nThe solution for this issue has been :rocket: deployed to production :rocket: in version 9.5.27-2 and is now subject to a 7-day regression period :calendar:. Here is the list of pull requests that resolve this issue:\n\n- https://github.com/Expensify/App/pull/105473\r\n- https://github.com/Expensify/App/pull/105474\r\n- https://github.com/Expensify/App/pull/105475\r\n"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-23T21:55:57Z"
+}
