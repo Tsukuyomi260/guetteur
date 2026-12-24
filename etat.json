@@ -116,6 +116,7 @@
     "110987:preparer": "2026-12-22T22:58:47Z",
     "111044:preparer": "2026-12-23T10:03:39Z",
     "111074:preparer": "2026-12-23T17:11:39Z",
+    "111157:preparer": "2026-12-24T16:12:17Z",
     "111158:preparer": "2026-12-24T08:57:23Z",
     "111162:preparer": "2026-12-24T08:57:23Z",
     "111164:preparer": "2026-12-24T08:57:23Z",
@@ -255,16 +256,6 @@
       "propositions": 3,
       "recommande": false
     },
-    "109696": {
-      "assignes": [
-        "mallenexpensify",
-        "mukhrr"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 0,
-      "recommande": false
-    },
     "110008": {
       "assignes": [
         "thelullabyy"
@@ -301,7 +292,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 1,
+      "propositions": 2,
       "recommande": false
     },
     "110174": {
@@ -386,7 +377,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 1,
+      "propositions": 2,
       "recommande": false
     },
     "110431": {
