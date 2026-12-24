@@ -10,10 +10,6 @@
     "107503:jouable": "2026-11-30T15:25:28Z",
     "107578:preparer": "2026-11-26T20:29:35Z",
     "107711:preparer": "2026-11-25T10:25:14Z",
-    "107757:preparer": "2026-11-23T22:13:50Z",
-    "107765:preparer": "2026-11-23T22:13:50Z",
-    "107766:preparer": "2026-11-23T22:13:50Z",
-    "107770:preparer": "2026-11-23T22:13:50Z",
     "107791:preparer": "2026-11-24T06:06:01Z",
     "107795:preparer": "2026-11-24T06:06:01Z",
     "107806:preparer": "2026-11-24T06:06:01Z",
@@ -295,7 +291,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 1,
+      "propositions": 2,
       "recommande": false
     },
     "110062": {
@@ -410,15 +406,6 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 2,
-      "recommande": false
-    },
-    "110524": {
-      "assignes": [
-        "ikevin127"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 1,
       "recommande": false
     },
     "110530": {
