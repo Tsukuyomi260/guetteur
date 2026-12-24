@@ -1,0 +1,45 @@
+{
+  "numero": 111164,
+  "repo": "Expensify/App",
+  "titre": "[$175] Count - Default state of Auto-sync is not off",
+  "lien": "https://github.com/Expensify/App/issues/111164",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "FitseTLT"
+  ],
+  "plateformes": [
+    "Windows: Chrome",
+    "MacOS: Chrome Safari"
+  ],
+  "corps": "If you haven’t already, check out our [contributing guidelines](https://github.com/Expensify/ReactNativeChat/blob/main/contributingGuides/CONTRIBUTING.md) for onboarding. To join our Slack channel, fill out [this form](https://forms.gle/Q7hnhUJPnQCK7Fe56).\n___\n\n**Version Number:** 9.5.68-1\n**Reproducible in staging?:** Yes\n**Reproducible in production?:** Yes\n**If this was caught during regression testing, add the test name, ID and link from BrowserStack:** https://github.com/Expensify/App/pull/110363\n**Email or phone of affected tester (no customers):** applausetester+ds@applause.expensifail.com\n**Issue reported by:** Applause Internal Team\n**Bug source:** Pull Request QA execution\n**Device used:** Mac 14.5/ Chrome\n**App Component:** Other\n\n## Action Performed:\n1. Create a workspace  > Connections > Connect to COUNT\n2. Accounting and press Advanced under COUNT.\nVerify Auto-sync is off.\n\n## Expected Result:\nAuto-sync is off.\n\n## Actual Result:\nVerify Auto-sync is on\n\n## Workaround:\nUnknown\n\n## Platforms:\n- [ ] Android: App\n- [ ] Android: mWeb Chrome\n- [ ] iOS: App\n- [ ] iOS: mWeb Safari\n- [ ] iOS: mWeb Chrome\n- [x] Windows: Chrome\n- [x] MacOS: Chrome Safari\n\n## Screenshots/Videos\n\nhttps://github.com/user-attachments/assets/b6c7c9b7-e5a2-4c1b-b259-4eb3d01c9614\n\n[View all open jobs on GitHub](https://github.com/Expensify/App/issues?q=is%3Aopen+is%3Aissue+label%3A%22Help+Wanted%22)\n\n\n> **Applause Internal Information**\n> Exported by: Chandana Kiran\n> Bug ID: 7345516\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022135962626236049571\">https://www.upwork.com/jobs/~022135962626236049571</a></li>\n        <li>Upwork Job ID: 2135962626236049571</li>\n        <li>Last Price Increase: 2026-12-24</li>\n    </ul>\n</details>",
+  "melvin_confiance": "low",
+  "commentaires": [
+    {
+      "auteur": "applause-bot[bot]",
+      "date": "2026-12-24T04:48:58Z",
+      "texte": "While Applause doesn't embed attachments for this bug, here are the links for quick view:\nhttps://platform.applause.com/services/links/v1/external/e4355dd5ccad9e25f0fe705335aed925fe6e93eb55f9b30114df7dda7a36c28a"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-24T04:55:45Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @FitseTLT (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-24T04:55:51Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022135962626236049571"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-24T04:55:56Z",
+      "texte": "## Issue Analysis\n\n> ⚠️ **Preliminary analysis — low confidence in the root cause.** The client code does not support an incorrect “on” fallback.\n\n### Verified findings\n\nCOUNT’s Advanced page reads `config.autoSync.enabled` and defaults to **off** when that value is missing. Opening the page does not enable Auto-sync; saving occurs through the toggle handler.\n\n<details>\n<summary>Code evidence</summary>\n\n- [CountAdvancedPage.tsx:55–59](https://github.com/Expensify/App/blob/9c40d1878c2b638dd180bad222e70201cdc86b19/src/pages/workspace/accounting/count/advanced/CountAdvancedPage.tsx#L55-L59): `autoSync.enabled ?? false`.\n- [CountAdvancedPage.tsx:93–104](https://github.com/Expensify/App/blob/9c40d1878c2b638dd180bad222e70201cdc86b19/src/pages/workspace/accounting/count/advanced/CountAdvancedPage.tsx#L93-L104): the switch displays that value and updates it on interaction.\n- [Count.ts:39–44](https://github.com/Expensify/App/blob/9c40d1878c2b638dd180bad222e70201cdc86b19/src/libs/actions/connections/Count.ts#L39-L44): fresh connection setup sends only `policyID`, without initializing Auto-sync.\n- [ConnectToCountFlow:45–52](https://github.com/Expensify/App/blob/9c40d1878c2b638dd180bad222e70201cdc86b19/src/components/ConnectToCountFlow/index.tsx#L45-L52): setup can offer an existing connection instead of fresh OAuth.\n\n</details>\n\n### Likely explanation and remaining uncertainty\n\nThe switch is likely reflecting an already-enabled configuration. **Fresh server initialization, reused connection settings, and an earlier toggle change remain possible explanations—not confirmed causes.** Creating a workspace alone does not distinguish these paths.\n\n### Evidence needed before choosing a fix\n\nCapture, before the first Advanced-page visit:\n\n1. A sanitized COUNT config showing `autoSync.enabled`, preserving its JSON type.\n2. Whether setup used fresh OAuth or copied an existing connection.\n3. Whether `UpdateCountAutoSync` ran beforehand.\n\nNo runtime or production-log confirmation was obtained. **Changing the UI fallback or forcibly disabling Auto-sync is not justified:** the fallback is already correct, and forcing it off would overwrite legitimate saved settings.\n\n### Related work\n\n[Add the COUNT Advanced settings pages](https://github.com/Expensify/App/pull/110363) specifies the expected off state, but that alone does not establish that the PR caused this failure.\n\n---\n**Next Steps:** Provide the sanitized initial config and setup path to narrow the cause before implementation.\n\n<!-- melvin-opencode:e45a12f1-799d-45e3-9247-c347fad56111 -->\n<!-- melvin-debug: conversation=github-Expensify-App-111164 debug=https://melvinbot.exops.io/debug?conversationId=github-Expensify-App-111164 -->"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin low",
+  "enregistre_le": "2026-12-24T08:57:23Z"
+}

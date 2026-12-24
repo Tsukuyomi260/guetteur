@@ -10,11 +10,7 @@
     "107503:jouable": "2026-11-30T15:25:28Z",
     "107578:preparer": "2026-11-26T20:29:35Z",
     "107711:preparer": "2026-11-25T10:25:14Z",
-    "107791:preparer": "2026-11-24T06:06:01Z",
-    "107795:preparer": "2026-11-24T06:06:01Z",
-    "107806:preparer": "2026-11-24T06:06:01Z",
     "107808:jouable": "2026-11-27T21:17:19Z",
-    "107808:preparer": "2026-11-24T06:06:01Z",
     "107835:preparer": "2026-11-24T17:34:13Z",
     "107841:preparer": "2026-11-24T17:34:13Z",
     "107853:preparer": "2026-11-24T17:34:13Z",
@@ -120,6 +116,10 @@
     "110987:preparer": "2026-12-22T22:58:47Z",
     "111044:preparer": "2026-12-23T10:03:39Z",
     "111074:preparer": "2026-12-23T17:11:39Z",
+    "111158:preparer": "2026-12-24T08:57:23Z",
+    "111162:preparer": "2026-12-24T08:57:23Z",
+    "111164:preparer": "2026-12-24T08:57:23Z",
+    "111165:preparer": "2026-12-24T08:57:23Z",
     "98994:preparer": "2026-12-23T21:55:57Z"
   },
   "suivis": {
@@ -464,7 +464,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 2,
+      "propositions": 3,
       "recommande": false
     },
     "110836": {
@@ -499,6 +499,15 @@
         "cretadn22",
         "iwiznia",
         "samithreddychinni"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
+    "111164": {
+      "assignes": [
+        "FitseTLT"
       ],
       "ferme": false,
       "help_wanted": false,
