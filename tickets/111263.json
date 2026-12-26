@@ -1,0 +1,45 @@
+{
+  "numero": 111263,
+  "repo": "Expensify/App",
+  "titre": "[$175] 111107 - Marketing window not appears after sign up and page refresh",
+  "lien": "https://github.com/Expensify/App/issues/111263",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "thelullabyy"
+  ],
+  "plateformes": [
+    "Windows: Chrome",
+    "MacOS: Chrome Safari"
+  ],
+  "corps": "If you haven’t already, check out our [contributing guidelines](https://github.com/Expensify/ReactNativeChat/blob/main/contributingGuides/CONTRIBUTING.md) for onboarding. To join our Slack channel, fill out [this form](https://forms.gle/Q7hnhUJPnQCK7Fe56).\n___\n\n**Version Number:** 9.5.68-1\n**Reproducible in staging?:** Yes\n**Reproducible in production?:** Yes\n**If this was caught during regression testing, add the test name, ID and link from BrowserStack:** https://test-management.browserstack.com/tc/TC-933205\n**Email or phone of affected tester (no customers):** new public account\n**Issue reported by:** Applause Internal Team\n**Bug source:** Regression TC Execution\n**Device used:** Win 11\n**App Component:** Other\n\n## Action Performed:\nPreconditions:\nSigned in as an established workspace admin whose marketing window is currently visible (Signup as new admin and refresh the page for the marketing window to appear)\nAn agent is available to Copilot into (Account > Agents > New agent)\n\nSTR:\n1. Navigate to Account > Agents\n2. Click the Copilot button next to Agent\n3. Switch back to the original account\n\n## Expected Result:\nMarketing window reappears once loading completes.\n\n## Actual Result:\nNo marketing window after sign up completed, swiched back to account from Copilot and even after re-login.\n\n## Workaround:\nUnknown\n\n## Platforms:\n- [ ] Android: App\n- [ ] Android: mWeb Chrome\n- [ ] iOS: App\n- [ ] iOS: mWeb Safari\n- [ ] iOS: mWeb Chrome\n- [x] Windows: Chrome\n- [x] MacOS: Chrome Safari\n\n## Screenshots/Videos\n\nhttps://github.com/user-attachments/assets/5e3e77d2-1697-44b7-8cab-0a1d114078cc\n\n[View all open jobs on GitHub](https://github.com/Expensify/App/issues?q=is%3Aopen+is%3Aissue+label%3A%22Help+Wanted%22)\n\n\n> **Applause Internal Information**\n> Exported by: Julia Ponikarchuk\n> Bug ID: 7346017\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022136578556367834616\">https://www.upwork.com/jobs/~022136578556367834616</a></li>\n        <li>Upwork Job ID: 2136578556367834616</li>\n        <li>Last Price Increase: 2026-12-25</li>\n    </ul>\n</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "applause-bot[bot]",
+      "date": "2026-12-25T21:37:59Z",
+      "texte": "While Applause doesn't embed attachments for this bug, here are the links for quick view:\nhttps://platform.applause.com/services/links/v1/external/432369976e74e8625a811fe1cb255d8741eac534ebd9fc7a6b4b8c7c1031814f"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-25T21:43:14Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @thelullabyy (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-25T21:43:20Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022136578556367834616"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-25T21:43:27Z",
+      "texte": "## Issue Analysis\n\n> ⚠️ **Preliminary analysis:** The signup behavior matches intentional eligibility rules. A separate Copilot-return defect is not yet confirmed.\n\n### Findings\n\nThe reproduction instructions conflict: they require an **established admin with an already-visible marketing window**, but suggest creating a new account to achieve that state.\n\nFor the current announcement, a new account is **not eligible**. Refreshing, signing in again, or returning from Copilot does not change that.\n\n<details>\n<summary>Code evidence</summary>\n\n- The announcement is restricted to workspace admins and has a release date of **December 1, 2026**: [ProductMarketingWindowUtils.ts:75–88](https://github.com/Expensify/App/blob/7e45e75453ccad19dcd71002402fafb63f903580/src/libs/ProductMarketingWindowUtils.ts#L75-L88).\n- Eligibility requires an account at least seven days old **and first signed in no later than the announcement’s release**. A December 25 signup therefore cannot qualify for this announcement, even after waiting seven days: [ProductMarketingWindowUtils.ts:99–128](https://github.com/Expensify/App/blob/7e45e75453ccad19dcd71002402fafb63f903580/src/libs/ProductMarketingWindowUtils.ts#L99-L128).\n- Copilot, loading, onboarding, and covering overlays independently hide the window: [ProductMarketingWindowManager.tsx:61–110](https://github.com/Expensify/App/blob/7e45e75453ccad19dcd71002402fafb63f903580/src/components/ProductMarketingWindow/ProductMarketingWindowManager.tsx#L61-L110).\n\nThese references use the reported **9.5.68-1 staging** commit.\n\n</details>\n\n### What remains unverified\n\nThe established-account scenario is still unresolved. Missing eligibility data after account restoration or a persisted dismissal could also hide the window; neither is demonstrated by the issue’s available evidence.\n\n### Recommended next steps\n\n1. Use an eligible, established admin account and record the window **visible immediately before Copilot entry**, without dismissing it or pressing its CTA.\n2. If it disappears after returning, capture sanitized before/after eligibility state: first-sign-in date, dismissal value, onboarding completion, admin-policy eligibility, delegate/loading state, and modal-covering state.\n3. Clarify the signup prerequisite in the test case. **No App code fix is justified yet.**\n\n### Related issue\n\n[Product announcements shown to newly invited employees](https://github.com/Expensify/App/issues/103244) concerns onboarding suppression, but reports the opposite behavior—not a confirmed duplicate.\n\n---\n**Next Steps:** Reply with `@MelvinBot <your feedback>` to refine this analysis.\n\n<!-- melvin-opencode:44f68d6a-369e-4378-9a98-bb116d03a4e0 -->\n<!-- melvin-debug: conversation=github-Expensify-App-111263 debug=https://melvinbot.exops.io/debug?conversationId=github-Expensify-App-111263 -->"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-26T00:40:45Z"
+}
