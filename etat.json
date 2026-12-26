@@ -6,11 +6,7 @@
     "106266:preparer": "2026-12-01T05:59:00Z",
     "106782:jouable": "2026-11-28T12:01:57Z",
     "107503:jouable": "2026-11-30T15:25:28Z",
-    "107578:preparer": "2026-11-26T20:29:35Z",
     "107808:jouable": "2026-11-27T21:17:19Z",
-    "108093:preparer": "2026-11-26T20:29:35Z",
-    "108117:preparer": "2026-11-26T20:29:35Z",
-    "108123:preparer": "2026-11-26T20:29:35Z",
     "108160:preparer": "2026-11-27T12:11:27Z",
     "108177:preparer": "2026-11-27T12:11:27Z",
     "108219:preparer": "2026-11-27T21:17:19Z",
@@ -159,6 +155,7 @@
     },
     "108280": {
       "assignes": [
+        "FitseTLT",
         "brunovjk",
         "mountiny"
       ],
@@ -229,7 +226,8 @@
     "108849": {
       "assignes": [
         "CortneyOfstad",
-        "marcochavezf"
+        "marcochavezf",
+        "youssef-lr"
       ],
       "ferme": false,
       "help_wanted": false,
