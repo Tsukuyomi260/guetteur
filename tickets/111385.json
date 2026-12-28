@@ -1,0 +1,54 @@
+{
+  "numero": 111385,
+  "repo": "Expensify/App",
+  "titre": "[$175] Dynamics 365 Business Central - 'NoEnvironment: Environment does not exist' error",
+  "lien": "https://github.com/Expensify/App/issues/111385",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "bernhardoj"
+  ],
+  "plateformes": [
+    "Windows: Chrome"
+  ],
+  "corps": "If you haven’t already, check out our [contributing guidelines](https://github.com/Expensify/ReactNativeChat/blob/main/contributingGuides/CONTRIBUTING.md) for onboarding. To join our Slack channel, fill out [this form](https://forms.gle/Q7hnhUJPnQCK7Fe56).\n___\n\n**Version Number:** v9.5.69-0\n**Reproducible in staging?:** Yes\n**Reproducible in production?:** Yes\n**If this was caught during regression testing, add the test name, ID and link from BrowserStack:** https://test-management.browserstack.com/tc/TC-929851\n**Email or phone of affected tester (no customers):** -\n**Issue reported by:** Applause Internal Team\n**Bug source:** Regression TC Execution\n**Device used:** -\n**App Component:** Other\n\n## Action Performed:\nPreconditions\nUser is an admin of a Control workspace\nEnable the businessCentral beta for your account under Account > Troubleshoot > Beta overrides\n\n1. Navigate to a Control workspace > Connections\n2. Click on  Dynamics 365 Business Central\n3. Fill in all four fields and click Confirm (Credentials in 1Password)\n\n## Expected Result:\nConnection established.\n\n## Actual Result:\nAn error appears.\n\n## Workaround:\nUnknown\n\n## Platforms:\n- [ ] Android: App\n- [ ] Android: mWeb Chrome\n- [ ] iOS: App\n- [ ] iOS: mWeb Safari\n- [ ] iOS: mWeb Chrome\n- [x] Windows: Chrome\n- [ ] MacOS: Chrome Safari\n\n## Screenshots/Videos\n\nhttps://github.com/user-attachments/assets/d46bf1f5-d7f3-4453-ae5c-f49c8e326ab2\n\n[View all open jobs on GitHub](https://github.com/Expensify/App/issues?q=is%3Aopen+is%3Aissue+label%3A%22Help+Wanted%22)\n\n\n> **Applause Internal Information**\n> Exported by: Svetlana Lazutkina\n> Bug ID: 7347034\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022137639878641823519\">https://www.upwork.com/jobs/~022137639878641823519</a></li>\n        <li>Upwork Job ID: 2137639878641823519</li>\n        <li>Last Price Increase: 2026-12-28</li>\n    </ul>\n</details>",
+  "melvin_confiance": "low",
+  "commentaires": [
+    {
+      "auteur": "applause-bot[bot]",
+      "date": "2026-12-28T19:54:02Z",
+      "texte": "While Applause doesn't embed attachments for this bug, here are the links for quick view:\nhttps://platform.applause.com/services/links/v1/external/9363f85b9283a4776894db8f5ddbd459867c36c37725d31f29290eead9613703"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-28T20:00:33Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @bernhardoj (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-28T20:00:39Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022137639878641823519"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-28T20:00:42Z",
+      "texte": "## Issue Analysis\n\n> ⚠️ **Preliminary analysis (low confidence)** — the App submission path is understood, but the underlying connection failure is not confirmed.\n\n### Likely cause\n\n`NoEnvironment: Environment does not exist` is consistent with a failed lookup of the supplied Business Central environment within the supplied Microsoft tenant. This could reflect stale test-environment details, an incorrect tenant/environment pairing, or downstream request construction—not necessarily an App regression.\n\n### Verified findings\n\n<details>\n<summary>Code evidence</summary>\n\n- The [credential form](https://github.com/Expensify/App/blob/c39940815d68f6bdedfe0996a4c612c8a548d075/src/pages/workspace/accounting/businessCentral/BusinessCentralSetupPage.tsx#L40-L56) checks that fields are populated, not that the environment exists. Completing all four fields therefore does not establish valid connection details.\n- The [connection action](https://github.com/Expensify/App/blob/c39940815d68f6bdedfe0996a4c612c8a548d075/src/libs/actions/connections/BusinessCentral.ts#L79-L86) forwards `tenantID`, `environmentName`, `clientID`, and `clientSecret` under their expected names. No environment-field swap or hardcoded environment was found.\n- The [accounting error renderer](https://github.com/Expensify/App/blob/c39940815d68f6bdedfe0996a4c612c8a548d075/src/pages/workspace/accounting/utils.tsx#L965-L1000) can display the stored connection error verbatim. The reported error text was not found in App source.\n- The [setup documentation](https://github.com/Expensify/App/blob/c39940815d68f6bdedfe0996a4c612c8a548d075/docs/articles/new-expensify/connections/accounting/business-central/Connect-to-Business-Central.md#L55-L67) requires the exact **Business Central environment name**. This is distinct from Expensify staging versus production.\n\n</details>\n\n### What remains to confirm\n\n1. Compare the submitted tenant/environment pairing with the Business Central admin center’s environment list.\n2. Obtain the reproduction time and request ID, then have an internal engineer correlate the submitted values with the downstream endpoint and response.\n3. If the values are correct, investigate downstream routing before proposing an App change.\n\nThe issue supplies no account/workspace identifiers or failing request/response, so production confirmation remains blocked. Reproduction on both staging and production does not distinguish shared test-configuration trouble from a shared integration defect.\n\n**No App code fix is justified by the current evidence.**\n\n### Related issue\n\n[Business Central — Validate Tenant ID and Client ID before submitting credentials](https://github.com/Expensify/App/issues/108495) addresses malformed IDs. It does not verify environment existence and is **not a confirmed duplicate**.\n\n---\n**Next Steps:** Provide the reproduction timestamp and request ID, with connection details shared securely. Do not post client secrets, tokens, or an unredacted HAR.\n\n<!-- melvin-opencode:cadd58e5-bdbc-491a-be78-45f0297a2a30 -->\n<!-- melvin-debug: conversation=github-Expensify-App-111385 debug=https://melvinbot.exops.io/debug?conversationId=github-Expensify-App-111385 -->"
+    },
+    {
+      "auteur": "richie912",
+      "date": "2026-12-28T20:20:36Z",
+      "texte": "Can I take that one? "
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-28T20:20:43Z",
+      "texte": "📣 @richie912! 📣\nHey, it seems we don’t have your contributor details yet! You'll only have to do this once, and this is how we'll hire you on Upwork.\nPlease follow these steps:\n1. Make sure you've read and understood the [contributing guidelines](https://github.com/Expensify/App/blob/main/contributingGuides/CONTRIBUTING.md).\n2. Get the email address used to login to your Expensify account. If you don't already have an Expensify account, create one [here](https://new.expensify.com/). If you have multiple accounts (e.g. one for testing), please use your main account email.\n3. Get the link to your Upwork profile. It's necessary because we only pay via Upwork. You can access it by logging in, and then clicking on your name. It'll look like [this](https://www.upwork.com/freelancers/~01ca8ad8ce36b9eceb). If you don't already have an account, sign up for one [here](https://www.upwork.com/nx/signup/?dest=home).\n4. Copy the format below and paste it in a comment on this issue. Replace the placeholder text with your actual details.\n![Screen Shot 2022-11-16 at 4 42 54 PM](https://user-images.githubusercontent.com/30609178/231263719-a8a3b7d3-36a0-4d7f-8ad4-cebe1f560fa4.png)\nFormat:\n```\nContributor details\nYour Expensify account email: <REPLACE EMAIL HERE>\nUpwork Profile Link: <REPLACE LINK HERE>\n```"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin low",
+  "enregistre_le": "2026-12-28T20:56:22Z"
+}

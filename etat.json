@@ -4,9 +4,7 @@
     "105153:jouable": "2026-12-17T15:29:50Z",
     "106265:preparer": "2026-12-02T01:54:42Z",
     "106266:preparer": "2026-12-01T05:59:00Z",
-    "106782:jouable": "2026-11-28T12:01:57Z",
     "107503:jouable": "2026-11-30T15:25:28Z",
-    "108264:preparer": "2026-11-28T19:54:31Z",
     "108280:preparer": "2026-11-30T04:10:34Z",
     "108281:preparer": "2026-11-30T04:10:34Z",
     "108282:preparer": "2026-11-30T04:10:34Z",
@@ -100,6 +98,10 @@
     "111165:preparer": "2026-12-24T08:57:23Z",
     "111222:preparer": "2026-12-24T21:18:23Z",
     "111263:preparer": "2026-12-26T00:40:45Z",
+    "111344:preparer": "2026-12-28T20:56:22Z",
+    "111365:preparer": "2026-12-28T20:56:22Z",
+    "111377:jouable": "2026-12-28T20:56:22Z",
+    "111385:preparer": "2026-12-28T20:56:22Z",
     "98994:preparer": "2026-12-23T21:55:57Z"
   },
   "suivis": {
@@ -119,7 +121,8 @@
       "assignes": [
         "DylanDylann",
         "garrettmknight",
-        "iwiznia"
+        "iwiznia",
+        "mallenexpensify"
       ],
       "ferme": false,
       "help_wanted": false,
@@ -449,7 +452,7 @@
     },
     "110918": {
       "assignes": [
-        "sobitneupane"
+        "eVoloshchak"
       ],
       "ferme": false,
       "help_wanted": false,
@@ -469,7 +472,8 @@
     },
     "111164": {
       "assignes": [
-        "FitseTLT"
+        "daledah",
+        "truph01"
       ],
       "ferme": false,
       "help_wanted": false,
@@ -483,6 +487,15 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 2,
+      "recommande": false
+    },
+    "111385": {
+      "assignes": [
+        "bernhardoj"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
       "recommande": false
     },
     "98994": {
