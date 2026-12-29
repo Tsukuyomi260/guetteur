@@ -100,8 +100,11 @@
     "111263:preparer": "2026-12-26T00:40:45Z",
     "111344:preparer": "2026-12-28T20:56:22Z",
     "111365:preparer": "2026-12-28T20:56:22Z",
+    "111374:preparer": "2026-12-29T03:29:03Z",
     "111377:jouable": "2026-12-28T20:56:22Z",
     "111385:preparer": "2026-12-28T20:56:22Z",
+    "111393:preparer": "2026-12-29T03:29:03Z",
+    "111398:preparer": "2026-12-29T03:29:03Z",
     "98994:preparer": "2026-12-23T21:55:57Z"
   },
   "suivis": {
@@ -489,13 +492,14 @@
       "propositions": 2,
       "recommande": false
     },
-    "111385": {
+    "111374": {
       "assignes": [
-        "bernhardoj"
+        "blimpich",
+        "truph01"
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 0,
+      "propositions": 3,
       "recommande": false
     },
     "98994": {
