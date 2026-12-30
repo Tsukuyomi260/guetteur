@@ -1,0 +1,39 @@
+{
+  "numero": 111588,
+  "repo": "Expensify/App",
+  "titre": "[$175] Expense – Personal recipient missing after closing and reopening an account",
+  "lien": "https://github.com/Expensify/App/issues/111588",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "suneox"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "## Steps to reproduce\n1. Create and validate an account.\n2. Select **Something else** during onboarding to avoid creating a workspace.\n3. Close the account, then reopen it.\n4. Use **Global Create → Create expense → Manual**.\n5. Proceed to recipient selection and search for your own email.\n\n## Expected\nYour own email appears as a selectable **Personal** destination, allowing free personal expense tracking without creating a workspace or starting a paid-plan trial.\n\n## Actual\nYour email does not appear, blocking expense creation. The customer also encountered this with scanned receipts.\n\n## Workaround\nSearch for and open your personal chat, then create an expense using its local **+** button. Garrett confirmed this makes the self-chat available for subsequent expenses. If applicable, retract the previously created expense and delete the unwanted paid workspace first.\n\n## Context\n- Reported on Android; Garrett independently reproduced the steps above on **Chrome Desktop**.\n- Root cause remains unconfirmed.\n- [Private customer escalation](https://github.com/Expensify/Expensify/issues/721518)\n- [Internal reproduction and workaround](https://expensify.slack.com/archives/C03U7DCU4/p1798609177913309)\n- [Documented Track Expenses workflow](https://help.expensify.com/articles/new-expensify/reports-and-expenses/Track-Expenses)\n- [Previously fixed similar symptom](https://github.com/Expensify/App/issues/86097); not confirmed as the same cause.\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022138234518859544510\">https://www.upwork.com/jobs/~022138234518859544510</a></li>\n        <li>Upwork Job ID: 2138234518859544510</li>\n        <li>Last Price Increase: 2026-12-30</li>\n    </ul>\n</details>",
+  "melvin_confiance": "low",
+  "commentaires": [
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-30T11:23:27Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @suneox (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-30T11:23:32Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022138234518859544510"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-30T11:23:47Z",
+      "texte": "## Issue Analysis\n\n> ⚠️ **Preliminary analysis — low confidence in the root cause.** The code explains how Personal can disappear, but not why closing and reopening this account triggers it.\n\n### Likely mechanism\n\nThe expense picker needs an eligible self-chat report in local app state. It cannot reconstruct the **Personal** destination from your email alone. A missing or incomplete report after reopening would therefore explain the blocked recipient selection.\n\n<details>\n<summary>Code evidence and alternatives checked</summary>\n\n- **Self-chat is already enabled** for ordinary expense creation: [ParticipantSearchResults.tsx:201–222](https://github.com/Expensify/App/blob/f9722289c918c4e77efb09322d340cf1fdeec5e4/src/pages/iou/request/ParticipantSearchResults.tsx#L201-L222). This does not reproduce the configuration error described in [Missing self DM when submitting expense from FAB](https://github.com/Expensify/App/issues/86097).\n- **Incomplete report data can exclude the destination.** Candidate creation requires a report ID and participants; further filtering can reject a self-chat without a participant-derived login: [OptionsListUtils/index.ts:1056–1066](https://github.com/Expensify/App/blob/f9722289c918c4e77efb09322d340cf1fdeec5e4/src/libs/OptionsListUtils/index.ts#L1056-L1066), [2160–2187](https://github.com/Expensify/App/blob/f9722289c918c4e77efb09322d340cf1fdeec5e4/src/libs/OptionsListUtils/index.ts#L2160-L2187).\n- **Having no messages is not sufficient to cause this.** Empty self-chats are allowed: [ReportUtils.ts:12065–12084](https://github.com/Expensify/App/blob/f9722289c918c4e77efb09322d340cf1fdeec5e4/src/libs/ReportUtils.ts#L12065-L12084).\n- **The workaround is consistent with restoring report state**, but does not prove it. Opening a report can clear its `notFound` error; tracking an expense can persist a self-chat if none was resolved: [Report/index.ts:2126–2135](https://github.com/Expensify/App/blob/f9722289c918c4e77efb09322d340cf1fdeec5e4/src/libs/actions/Report/index.ts#L2126-L2135), [TrackExpense.ts:987–1033](https://github.com/Expensify/App/blob/f9722289c918c4e77efb09322d340cf1fdeec5e4/src/libs/actions/IOU/TrackExpense.ts#L987-L1033).\n\n</details>\n\n### What needs confirmation\n\nCompare sanitized API responses and local state:\n1. Immediately after reopening, before searching for the chat.\n2. After opening the personal chat, **before creating an expense**.\n3. After creating the local expense.\n\nCheck the self-chat report, participants, own login, and access errors. Then retry **Global Create → Create expense**, rather than a recent-action shortcut.\n\nThe issue lacks an affected-account identifier and narrow occurrence window, so no scoped production-log investigation was possible. Those details should be shared internally.\n\n### Recommendation\n\nDo not select a code fix yet. First establish whether reopening fails to return the report, the client fails to retain it, or the picker rejects otherwise valid state. That distinction determines whether this needs an App fix or escalation to an internal engineer for server-side investigation.\n\n<!-- melvin-opencode:65020aa1-ead2-4b53-a333-6bd2f25d8e76 -->\n<!-- melvin-debug: conversation=github-Expensify-App-111588 debug=https://melvinbot.exops.io/debug?conversationId=github-Expensify-App-111588 -->"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin low",
+  "enregistre_le": "2026-12-30T14:54:31Z"
+}

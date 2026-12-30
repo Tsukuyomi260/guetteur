@@ -108,6 +108,8 @@
     "111539:preparer": "2026-12-30T00:23:56Z",
     "111564:preparer": "2026-12-30T06:57:06Z",
     "111566:preparer": "2026-12-30T06:57:06Z",
+    "111588:preparer": "2026-12-30T14:54:31Z",
+    "111589:preparer": "2026-12-30T14:54:31Z",
     "98994:preparer": "2026-12-23T21:55:57Z"
   },
   "suivis": {
@@ -495,6 +497,24 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 3,
+      "recommande": false
+    },
+    "111588": {
+      "assignes": [
+        "suneox"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
+    "111589": {
+      "assignes": [
+        "mukhrr"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 1,
       "recommande": false
     },
     "98994": {
