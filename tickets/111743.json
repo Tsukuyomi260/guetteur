@@ -1,0 +1,39 @@
+{
+  "numero": 111743,
+  "repo": "Expensify/App",
+  "titre": "[$175] [Sentry: APP-QBP / APP-HZ1] Web hover updates exceed React maximum update depth in SearchReport",
+  "lien": "https://github.com/Expensify/App/issues/111743",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "ZhenjaHorbach"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "## Sentry\n- https://expensify.sentry.io/issues/APP-QBP\n- https://expensify.sentry.io/issues/APP-HZ1\n\n## Impact\n- APP-QBP: 1 event, 1 user; first seen December 16, 2026, 01:28 UTC.\n- APP-HZ1: 11 events, 4 users historically. Its latest event occurred 650 ms before APP-QBP in the same trace.\n- Platform: web, standalone, Chrome on macOS.\n- Release: `new.expensify@9.5.63`.\n- Route: `/search/view/:reportID` (`SearchReport`).\n- Both sampled exceptions were unhandled.\n\n## Top first-party frames\nAPP-QBP:\n```text\nActiveHoverable.tsx:131 → handleMouseEvents('leave')\nActiveHoverable.tsx:96 → updateIsHovered(newHoverState)\nActiveHoverable.tsx:36 → setIsHovered(hovered)\n```\n\nAPP-HZ1:\n```text\nBaseGenericPressable.tsx:274 → setIsHovered(true)\n```\n\nError: `Maximum update depth exceeded.`\n\n## Suspected root cause\nA hover/render feedback loop is suspected: mouse-leave and trusted pointer-enter handlers both hit React’s nested-update limit in the same interaction. The release source matches these frames.\n\nThe exact feedback cycle is not established. These setters identify where React detected excessive updates, not necessarily where the loop began. APP-HZ1 is included as a related same-trace signature; a shared root cause across all its historical events remains unconfirmed.\n\n## Suggested fix\nInstrument hover transitions, component mounts, and resulting layout changes in SearchReport to identify the repeating update cycle. Stabilize whichever DOM, layout, or callback transition repeatedly retriggers hover events. Consider suppressing redundant hover callbacks when the effective state has not changed, but verify that this breaks the actual cycle rather than merely moving the throw site.\n\nAdd a regression test for the confirmed reproduction. No reproduction or validated patch is available yet.\n\n## Related issue\nhttps://github.com/Expensify/App/issues/105707 tracks a tooltip measurement/remounting signature. Its mitigation shipped in `9.5.59-8`, before this event; duplication is not established.\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022138757118175940302\">https://www.upwork.com/jobs/~022138757118175940302</a></li>\n        <li>Upwork Job ID: 2138757118175940302</li>\n        <li>Last Price Increase: 2026-12-31</li>\n    </ul>\n</details>",
+  "melvin_confiance": "low",
+  "commentaires": [
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-31T22:00:04Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @ZhenjaHorbach (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-31T22:00:09Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022138757118175940302"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-31T22:13:23Z",
+      "texte": "## Issue Analysis\n\n> ⚠️ **Preliminary analysis — low confidence in the initiating cause.** The hover handlers are confirmed update sites, but the repeating cycle is not established. No verified fix is available yet.\n\n### Findings\n\nThe supplied stacks are consistent with the `9.5.63-1` source. They do **not** establish that hover initiated the excessive updates, or that APP-QBP and APP-HZ1 share one cause.\n\n<details>\n<summary>Code evidence and hypotheses challenged</summary>\n\n- **Hover callbacks can propagate updates.** [ActiveHoverable.tsx:24–43](https://github.com/Expensify/App/blob/b8cc553bc95113b2f89299b3ae349dcc86d32a57/src/components/Hoverable/ActiveHoverable.tsx#L24-L43) sets its boolean and invokes the caller’s callback, including on redundant transitions. However, this code does not itself generate another hover event. A same-value boolean update alone does not explain an unbounded cycle.\n\n- **Report-action hover changes the rendered subtree.** [ReportActionItem.tsx:608–647](https://github.com/Expensify/App/blob/b8cc553bc95113b2f89299b3ae349dcc86d32a57/src/pages/inbox/report/ReportActionItem.tsx#L608-L647) conditionally mounts the mini context menu. This establishes **hover → update → mount**, but not the essential return edge: **mount → recurring hover/update**.\n\n- **Tooltip measurement is another candidate, not a diagnosis.** [BaseTooltip/index.tsx:97–118](https://github.com/Expensify/App/blob/b8cc553bc95113b2f89299b3ae349dcc86d32a57/src/components/Tooltip/BaseTooltip/index.tsx#L97-L118) connects hover visibility with bounds observation. No evidence identifies this as the failing tooltip or demonstrates alternating measurements/remounts.\n\n- **A list-driven cycle remains an alternative.** The report tree renders an inverted list through [ReportActionsListContent.tsx:260–283](https://github.com/Expensify/App/blob/b8cc553bc95113b2f89299b3ae349dcc86d32a57/src/pages/inbox/report/ReportActionsList/ReportActionsListContent.tsx#L260-L283). The related layout-error investigation below now identifies this same report-thread list family. That supports checking recycler layout—not assuming the hover setter caused the preceding updates. The connection remains unproven.\n\nThe exact Sentry artifact-to-commit mapping was not independently verified.\n\n</details>\n\n### Recommended next step\n\nCapture both exceptions’ **full component stacks and breadcrumbs**, then identify the concrete hover targets. Record a bounded sequence of:\n\n- Hover transitions and callback invocations.\n- Component mounts/unmounts.\n- Tooltip bounds and list-width changes.\n- The callback scheduling each subsequent update.\n\nThe deciding evidence is the **repeating return edge**, not another setter at the throw site. Suppressing redundant callbacks may be useful hardening, but is not yet justified as this issue’s solution.\n\n### Related investigations\n\n- [\\[$175\\] \\[Sentry APP-DQ2\\] Web list layout errors replace the App with an error page](https://github.com/Expensify/App/issues/110060): recent investigation concerns the same report-thread route/list family; shared cause is unconfirmed.\n- [Search tooltip maximum-update-depth tracker](https://github.com/Expensify/App/issues/105707): closed, with mitigation shipped before this event. Neither duplication nor complete independence is established.\n\n**Verification limits:** Live Sentry and log integrations were unavailable. Counts and timing remain issue-provided historical evidence; no reproduction or patch was validated.\n\n---\n**Next Steps:** Obtain the paired event details before selecting a fix. Reply with `@MelvinBot <your feedback>` to refine this analysis.\n\n<!-- melvin-opencode:fada8cb5-faab-42d4-ad60-7793c1a6c089 -->\n<!-- melvin-debug: conversation=github-Expensify-App-111743 debug=https://melvinbot.exops.io/debug?conversationId=github-Expensify-App-111743 -->"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin low",
+  "enregistre_le": "2026-12-31T22:15:55Z"
+}

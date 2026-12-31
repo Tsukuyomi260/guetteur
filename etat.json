@@ -3,6 +3,7 @@
     "101910:preparer": "2026-12-23T21:55:57Z",
     "105153:jouable": "2026-12-17T15:29:50Z",
     "106265:preparer": "2026-12-02T01:54:42Z",
+    "108358:preparer": "2026-12-31T22:15:55Z",
     "108443:preparer": "2026-12-06T17:16:14Z",
     "108552:preparer": "2026-12-02T01:54:42Z",
     "108581:preparer": "2026-12-02T01:54:42Z",
@@ -110,7 +111,14 @@
     "111588:preparer": "2026-12-30T14:54:31Z",
     "111589:preparer": "2026-12-30T14:54:31Z",
     "111692:preparer": "2026-12-31T01:36:32Z",
+    "111702:preparer": "2026-12-31T22:15:55Z",
     "111713:preparer": "2026-12-31T08:34:24Z",
+    "111742:preparer": "2026-12-31T22:15:55Z",
+    "111743:preparer": "2026-12-31T22:15:55Z",
+    "111744:preparer": "2026-12-31T22:15:55Z",
+    "111746:preparer": "2026-12-31T22:15:55Z",
+    "111747:preparer": "2026-12-31T22:15:55Z",
+    "111749:preparer": "2026-12-31T22:15:55Z",
     "98994:preparer": "2026-12-23T21:55:57Z"
   },
   "suivis": {
@@ -217,7 +225,7 @@
       ],
       "ferme": false,
       "help_wanted": true,
-      "propositions": 10,
+      "propositions": 13,
       "recommande": false
     },
     "108833": {
@@ -297,15 +305,6 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 2,
-      "recommande": false
-    },
-    "110390": {
-      "assignes": [
-        "FitseTLT"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 3,
       "recommande": false
     },
     "110420": {
@@ -430,7 +429,7 @@
       ],
       "ferme": false,
       "help_wanted": true,
-      "propositions": 27,
+      "propositions": 29,
       "recommande": false
     },
     "111074": {
@@ -485,6 +484,69 @@
     "111692": {
       "assignes": [
         "ahmedGaber93"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
+    "111729": {
+      "assignes": [
+        "eh2077"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 1,
+      "recommande": false
+    },
+    "111730": {
+      "assignes": [
+        "rojiphil"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
+    "111742": {
+      "assignes": [
+        "parasharrajat"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
+    "111743": {
+      "assignes": [
+        "ZhenjaHorbach"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
+    "111746": {
+      "assignes": [
+        "eVoloshchak"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 1,
+      "recommande": false
+    },
+    "111747": {
+      "assignes": [
+        "TaduJR"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
+      "recommande": false
+    },
+    "111749": {
+      "assignes": [
+        "hoangzinh"
       ],
       "ferme": false,
       "help_wanted": false,

@@ -1,0 +1,39 @@
+{
+  "numero": 111742,
+  "repo": "Expensify/App",
+  "titre": "[$175] [Sentry: APP-QD5 / APP-QD6 / APP-PWP / APP-PWN] useEffectEvent throws during date-field focus changes",
+  "lien": "https://github.com/Expensify/App/issues/111742",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "parasharrajat"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "### Sentry\n- [APP-QD5](https://expensify.sentry.io/issues/APP-QD5)\n- [APP-QD6](https://expensify.sentry.io/issues/APP-QD6)\n- Older ignored same-title groups: [APP-PWP](https://expensify.sentry.io/issues/APP-PWP), [APP-PWN](https://expensify.sentry.io/issues/APP-PWN)\n\n### Impact\n- APP-QD5 and APP-QD6: 1 affected user, 2 events combined.\n- First seen: 2026-12-16 22:37 UTC.\n- Platform: Web, Chrome 159 on Windows.\n- Release: `new.expensify@9.5.64`.\n- Route: `/create/submit/start/:step/:reportID/manual`.\n- Unhandled exception through `addEventListener`:\n  `A function wrapped in useEffectEvent can't be called during rendering.`\n\n### Top first-party frames\n```text\nsrc/components/SelectionList/hooks/useRowFocusSync/index.web.ts\n  onFocusIn — L35\n  onFocusOut — L36\nBaseGenericPressable.tsx\n  pressOnce — L170\nsrc/components/DatePicker/index.tsx\n  showDatePickerModal — L134\n```\n\n### Observed behavior\nProduction session evidence shows a date-field click immediately followed by two React error 440 exceptions. One stack includes the date picker blurring its input. Complete flow blockage has not been established.\n\n### Suspected root cause\n[useRowFocusSync](https://github.com/Expensify/App/blob/f777ef4037d7e43d200b41d166733a147a4d7f1b/src/components/SelectionList/hooks/useRowFocusSync/index.web.ts#L13-L42) invokes `useEffectEvent` callbacks from DOM focus listeners. These callbacks encounter React’s render-phase guard during the date-field interaction.\n\nThe exact lifecycle trigger needs reproduction. Registering DOM listeners inside an effect is not inherently invalid; the evidence does not yet explain why these particular calls occur in a prohibited phase.\n\n### Suggested fix\nReproduce opening and closing the date picker within a selection-list container, then trace synchronous focus changes during rendering. Move any render-time focus/blur side effects into an appropriate event or commit-phase callback. If necessary, replace these handlers with lifecycle-safe callbacks while preserving fresh state and listener cleanup.\n\nAdd regression coverage for date-field focus-in/focus-out, picker opening/closing, and list unmounting. Verify no React 440 exceptions and no keyboard-highlight regression.\n\n### Duplicate search\nNo matching issue found in Expensify/App or Expensify/Expensify using all four Sentry IDs, the error text, and related hook terms.\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022138757101356781262\">https://www.upwork.com/jobs/~022138757101356781262</a></li>\n        <li>Upwork Job ID: 2138757101356781262</li>\n        <li>Last Price Increase: 2026-12-31</li>\n    </ul>\n</details>",
+  "melvin_confiance": "low",
+  "commentaires": [
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-31T22:00:00Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @parasharrajat (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-31T22:00:05Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022138757101356781262"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-31T22:11:38Z",
+      "texte": "## Issue Analysis\n\n> ⚠️ **Preliminary analysis (low confidence)** — the focus-event path is supported by code, but the render-phase trigger remains unconfirmed.\n\n### Findings\n\nThe date-field interaction can produce **blur followed by refocus**, reaching both selection-list listeners. However, this does **not** establish why either listener executes while React considers itself rendering.\n\n<details>\n<summary>Supporting code evidence</summary>\n\n- The expense fields are rendered inside the selection list’s footer: [ConfirmationListLayout.tsx:92–128](https://github.com/Expensify/App/blob/1fddff17f0790cb822e36ad3d7d14e09bed18af5/src/components/MoneyRequestConfirmationList/ConfirmationListLayout.tsx#L92-L128).\n- Opening the date picker explicitly blurs its input: [DatePicker/index.tsx:131–160](https://github.com/Expensify/App/blob/1fddff17f0790cb822e36ad3d7d14e09bed18af5/src/components/DatePicker/index.tsx#L131-L160).\n- The enclosing input press handler can then refocus that input: [BaseTextInput/implementation/index.tsx:242–251](https://github.com/Expensify/App/blob/1fddff17f0790cb822e36ad3d7d14e09bed18af5/src/components/TextInput/BaseTextInput/implementation/index.tsx#L242-L251).\n- Both native focus listeners invoke their `useEffectEvent` wrappers **before** target/related-target filtering executes: [useRowFocusSync/index.web.ts:13–42](https://github.com/Expensify/App/blob/1fddff17f0790cb822e36ad3d7d14e09bed18af5/src/components/SelectionList/hooks/useRowFocusSync/index.web.ts#L13-L42).\n\nThis is consistent with the reported focus-out/focus-in pair, but does not prove both events followed that exact sequence.\n\n</details>\n\n### Hypothesis challenge\n\nRegistering listeners inside an effect is not inherently invalid. Likewise, a normal synchronous rerender caused by blur would finish before event propagation resumes. React’s guard specifically checks the **render phase**, not ordinary commit/layout-effect execution: [ReactFiberWorkLoop.js:1956–1965](https://github.com/facebook/react/blob/1d34f91dfde6bba84d08b683aaba164c7194dacb/packages/react-reconciler/src/ReactFiberWorkLoop.js#L1956-L1965).\n\nConsequently, replacing `useEffectEvent` alone could suppress the exception without identifying its initiating cause.\n\n### Required evidence before choosing a fix\n\nObtain both complete Sentry stacks, including framework frames and generated bundle locations, to identify the synchronous caller connecting React rendering to the focus operation. Sentry access was unavailable for this investigation, and no App reproduction was performed.\n\nOnce that caller is established, target the responsible lifecycle violation and cover picker opening/closing, list unmounting, and keyboard highlighting. **Complete flow blockage and a specific root-cause fix remain unverified.**\n\n---\n**Next Steps:** Reply with `@MelvinBot <your feedback>` to refine this analysis.\n\n<!-- melvin-opencode:b3d4537f-51d3-47ee-aa52-147d5415d895 -->\n<!-- melvin-debug: conversation=github-Expensify-App-111742 debug=https://melvinbot.exops.io/debug?conversationId=github-Expensify-App-111742 -->"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin low",
+  "enregistre_le": "2026-12-31T22:15:55Z"
+}

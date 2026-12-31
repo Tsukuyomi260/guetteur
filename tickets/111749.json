@@ -1,0 +1,39 @@
+{
+  "numero": 111749,
+  "repo": "Expensify/App",
+  "titre": "[$175] [Sentry: APP-QAJ / APP-PVA] OldDot list crashes checking row deletability",
+  "lien": "https://github.com/Expensify/App/issues/111749",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "hoangzinh"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "### Problem\nOldDot’s list-row deletability callback dereferences a missing row, causing an unhandled fatal crash.\n\n### Sentry and impact\n- [APP-QAJ](https://expensify.sentry.io/issues/APP-QAJ): 1 user, 1 event; first seen December 14, 2026, 21:40 UTC.\n- Platform: Android, OldDot / Mobile-Expensify.\n- Release: `new.expensify@9.5.62-2`.\n- Trigger: long-press context menu on an OldDot list.\n- [APP-PVA](https://expensify.sentry.io/issues/APP-PVA): same signature on iOS, 1 user, 1 event, December 1, 2026; release `new.expensify@9.5.54-6`.\n\n### Top first-party frames\n```text\napp/page.list.js:886 — this.sections[sectionIndex].items[rowIndex].deletable\nyapl.android.gui.YaplTable.canDeleteRow — YaplTable.java:355\nyapl.android.YaplActivityBase.onCreateContextMenu — YaplActivityBase.java:560\n```\n\n### Root cause\n[`rowIsDeletableCallback`](https://github.com/Expensify/Mobile-Expensify/blob/e6a0c85a25bd2a55d2afcfcfd05341453320530f/app/page.list.js#L885-L887) assumes the requested section and row exist. The trailing `|| false` does not protect against dereferencing an undefined row. The exact sequence producing the invalid index remains unconfirmed.\n\n### Previous tracking\n[Previous issue](https://github.com/Expensify/Expensify/issues/308215) was automatically closed for inactivity on November 4, 2025, without a linked fixing PR. The unsafe dereference remains in the inspected code, and the crash has recurred in production. Leave the previous issue closed.\n\n### Suggested fix\nAn internal engineer should address this in **Mobile-Expensify**, not the NewDot App code: validate section/row existence before checking deletability and investigate invalid or stale native callback indices. Add regression coverage for missing rows and callbacks during list updates or teardown.\n\n### Sentry tracking\n[Top Sentry crashes monthly check-in](https://github.com/Expensify/App/issues/91302)\n\n**Slack thread:** https://expensify.slack.com/archives/C027V2LD9D1/p1797347188864459\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022138758326593059978\">https://www.upwork.com/jobs/~022138758326593059978</a></li>\n        <li>Upwork Job ID: 2138758326593059978</li>\n        <li>Last Price Increase: 2026-12-31</li>\n    </ul>\n</details>",
+  "melvin_confiance": "aucune",
+  "commentaires": [
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-31T22:04:52Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @hoangzinh (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-31T22:04:57Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022138758326593059978"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-31T22:07:15Z",
+      "texte": "## Issue Analysis\n\n**Confidence:** Medium for the reported crash mechanism; low for what produces the invalid row index.\n\n### Findings\n\nThe expression quoted in the issue accesses `.deletable` **before** evaluating `|| false`. If the row is missing, it throws rather than returning `false`. A missing section or items collection could also throw; an existing row without a `deletable` property would safely return `false`.\n\nThe reported Android stack is consistent with a long-press context menu requesting row deletability. It does **not** establish why the requested row is unavailable. Stale native indices during list updates remain a hypothesis, not a confirmed root cause.\n\n<details>\n<summary>Evidence and limitations</summary>\n\n- The issue identifies the callback at [app/page.list.js:885–887](https://github.com/Expensify/Mobile-Expensify/blob/e6a0c85a25bd2a55d2afcfcfd05341453320530f/app/page.list.js#L885-L887). Access returned HTTP 403, so I could validate the quoted expression’s behavior but not independently inspect its surrounding implementation.\n- App explicitly combines NewDot and OldDot in one mobile application; an App-associated release does not establish NewDot ownership. See [AGENTS.md:14–23](https://github.com/Expensify/App/blob/ee282ef2927141e072244979fb7673be345717b8/AGENTS.md#L14-L23).\n- I could not inspect the original Sentry events or independently verify the previous issue’s resolution history. The reported iOS signature alone does not prove an identical triggering sequence.\n\n</details>\n\n### Recommended disposition\n\n**This requires investigation in Mobile-Expensify, outside the App repository. Escalate to an internal engineer with access; no NewDot code change is justified by the available evidence.**\n\nBefore selecting a fix, confirm the exact exception, affected release source mapping, callback indices, and corresponding list state. Those details should distinguish a missing row from a missing section and test whether list mutation or teardown actually caused the mismatch.\n\nThe existing diagnosis is plausible, but the invalid-index sequence remains unverified.\n\n<!-- melvin-opencode:a7a36156-2ee0-45c2-834d-08f55e41a7b8 -->\n<!-- melvin-debug: conversation=github-Expensify-App-111749 debug=https://melvinbot.exops.io/debug?conversationId=github-Expensify-App-111749 -->"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin aucune",
+  "enregistre_le": "2026-12-31T22:15:55Z"
+}

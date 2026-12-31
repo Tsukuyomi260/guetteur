@@ -1,0 +1,39 @@
+{
+  "numero": 111730,
+  "repo": "Expensify/App",
+  "titre": "[$175] [Sentry: APP-QT4 / APP-NM2] _.some is not a function in OldDot _showReviewPrompt",
+  "lien": "https://github.com/Expensify/App/issues/111730",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "rojiphil"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "## Sentry\n- [APP-QT4](https://expensify.sentry.io/issues/APP-QT4): `TypeError: _.some is not a function`\n- Related: [APP-NM2](https://expensify.sentry.io/issues/APP-NM2): undefined `report.isReimbursed`. Same Sentry supergroup, but a shared root cause is not established.\n\n## Impact\n- APP-QT4: 1 event affecting 1 user since December 30, 2026, 21:14 UTC.\n- Unhandled JavaScript exception propagated into a fatal native exception.\n- Platform: iOS HybridApp, OldDot JavaScript layer.\n- Release: `new.expensify@9.5.68-4`.\n- Context: OldDot API response callback while NewDot’s `SearchReport` screen was visible.\n\n## Top first-party frames\n```text\n-[YAPL logException:]\n+[YAPLJS callFunction:args:]\n-[YAPLNetworkRequestManager successCallback:task:blockParcel:callback:mockCallback:]\n\n_oldResponseHandler@app/libs/api.js\n→ getDataForSlidingMenuPages queue\n→ _showReviewPrompt@app/expensify.js\n→ _.some(reportList, ...)\n```\n\n## Investigation / root cause\nThe immediate failure is that `_.some` is unavailable when `_showReviewPrompt` evaluates report eligibility. This happens before its predicate executes, unlike APP-NM2, which fails inside the predicate on an undefined report.\n\nThe underlying cause remains unknown: bundled Underscore defines `some`, and `getInternalReportList()` uses `_.map` immediately beforehand. No overwrite or dependency-loading defect has been confirmed.\n\nThe review-prompt code also evaluates report eligibility before checking whether the user is using NewDot, unnecessarily exposing NewDot users to this OldDot code path.\n\n## Suggested fix\n- Move the NewDot-experience early return before report eligibility evaluation.\n- Investigate the deployed dependency and runtime `_` binding to establish why `some` is missing.\n- Consider removing this eligibility check’s dependency on the mutable global utility object by using native array iteration.\n- Handle missing report objects separately for APP-NM2.\n- Add regression coverage for NewDot users and incomplete report lists.\n\nNo confirmed reproduction steps or root-cause fix yet.\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022138723314402719625\">https://www.upwork.com/jobs/~022138723314402719625</a></li>\n        <li>Upwork Job ID: 2138723314402719625</li>\n        <li>Last Price Increase: 2026-12-31</li>\n    </ul>\n</details>",
+  "melvin_confiance": "low",
+  "commentaires": [
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-31T19:45:44Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @rojiphil (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-31T19:45:49Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022138723314402719625"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-31T19:48:37Z",
+      "texte": "## Issue Analysis\n\n> ⚠️ **Preliminary analysis (low confidence)** — the immediate failure is identified, but its underlying cause remains unverified.\n\n### Findings\n\n- **APP-QT4 and APP-NM2 have different immediate failures.** The reported APP-QT4 error means `_.some` is not callable, before the eligibility predicate runs. APP-NM2 reportedly fails *inside* that predicate on an undefined report. A missing-report guard would not explain or resolve APP-QT4.\n- **`SearchReport` being visible does not establish that it caused the crash.** App’s HybridApp integration signs into OldDot before deciding whether to remain in NewDot, making concurrent OldDot activity plausible.\n- **The late NewDot guard explains exposure, not the missing method.** Assuming the ordering described in the issue is accurate, checking the experience earlier could avoid this path for NewDot users. It would not establish why `_.some` became non-callable.\n\n<details>\n<summary>Code evidence and limitations</summary>\n\n- [`src/libs/HybridApp.ts:107–124`](https://github.com/Expensify/App/blob/a03cd743fa82af5700d65caaca3c7fd002f8175b/src/libs/HybridApp.ts#L107-L124) invokes OldDot sign-in before choosing the visible experience.\n- [`modules/hybrid-app/ios/ReactNativeHybridApp.mm:3–10`](https://github.com/Expensify/App/blob/a03cd743fa82af5700d65caaca3c7fd002f8175b/modules/hybrid-app/ios/ReactNativeHybridApp.mm#L3-L10) explicitly excludes App’s bridge implementation from HybridApp builds, which use OldDot’s implementation.\n- No definitions of the reported OldDot callback/review functions were found in App.\n- The inspected App snapshot is version [`9.5.71-0`](https://github.com/Expensify/App/blob/a03cd743fa82af5700d65caaca3c7fd002f8175b/package.json#L2-L3), not the reported incident release `9.5.68-4`.\n\nThe deployed OldDot source and raw Sentry events were unavailable, so the guard ordering, runtime `_` binding, and event relationship could not be independently verified.\n\n</details>\n\n### Alternative explanations checked\n\nAn undefined report alone cannot explain a non-callable `_.some`. Conversely, the issue’s reported successful `_.map` immediately beforehand weakens—but does not eliminate—a dependency-loading explanation. There is no verified evidence of a global overwrite.\n\n### Recommended next step\n\n**Escalate to an internal engineer with access to the OldDot repositories and Sentry.** Compare both raw events against the exact deployed OldDot bundle, verify the runtime utility binding and guard ordering, and investigate the two errors separately unless evidence connects them.\n\nThe implicated implementation is outside App. **No App code fix or root-cause solution is justified by the evidence currently available.**\n\n<!-- melvin-opencode:d3be698b-7229-4cb7-b726-13cb1a9e2bda -->\n<!-- melvin-debug: conversation=github-Expensify-App-111730 debug=https://melvinbot.exops.io/debug?conversationId=github-Expensify-App-111730 -->"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin low",
+  "enregistre_le": "2026-12-31T22:15:55Z"
+}
