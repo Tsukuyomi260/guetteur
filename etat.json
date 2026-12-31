@@ -80,6 +80,7 @@
     "110837:jouable": "2026-12-30T21:00:06Z",
     "110837:preparer": "2026-12-21T23:30:16Z",
     "110839:preparer": "2026-12-21T23:30:16Z",
+    "110918:jouable": "2026-12-31T01:36:32Z",
     "110918:preparer": "2026-12-22T18:07:40Z",
     "110949:preparer": "2026-12-22T18:07:40Z",
     "110974:preparer": "2026-12-22T18:07:40Z",
@@ -110,6 +111,7 @@
     "111566:preparer": "2026-12-30T06:57:06Z",
     "111588:preparer": "2026-12-30T14:54:31Z",
     "111589:preparer": "2026-12-30T14:54:31Z",
+    "111692:preparer": "2026-12-31T01:36:32Z",
     "98994:preparer": "2026-12-23T21:55:57Z"
   },
   "suivis": {
@@ -419,7 +421,7 @@
       ],
       "ferme": false,
       "help_wanted": true,
-      "propositions": 10,
+      "propositions": 11,
       "recommande": false
     },
     "110918": {
@@ -427,8 +429,8 @@
         "eVoloshchak"
       ],
       "ferme": false,
-      "help_wanted": false,
-      "propositions": 5,
+      "help_wanted": true,
+      "propositions": 18,
       "recommande": false
     },
     "111074": {
@@ -478,6 +480,15 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 1,
+      "recommande": false
+    },
+    "111692": {
+      "assignes": [
+        "ahmedGaber93"
+      ],
+      "ferme": false,
+      "help_wanted": false,
+      "propositions": 0,
       "recommande": false
     },
     "98994": {

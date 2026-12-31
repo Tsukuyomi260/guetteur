@@ -1,0 +1,39 @@
+{
+  "numero": 111692,
+  "repo": "Expensify/App",
+  "titre": "[$175] [Sentry: APP-QJ6] iOS Guided Review crashes on job.setNetworkState during refresh",
+  "lien": "https://github.com/Expensify/App/issues/111692",
+  "montant": 175,
+  "labels": [
+    "External",
+    "Daily",
+    "Bug"
+  ],
+  "assignes": [
+    "ahmedGaber93"
+  ],
+  "plateformes": [
+    "non précisées"
+  ],
+  "corps": "## Sentry\n\n[APP-QJ6](https://expensify.sentry.io/issues/APP-QJ6)\n\n## Impact\n\n- Reported impact at triage: **1 user, 1 event** since first seen on **2026-12-21 at 18:00 UTC**.\n- **Platform:** iOS HybridApp (OldDot native).\n- **Release:** `new.expensify@9.5.64-6`.\n- **Severity:** unhandled fatal JavaScript exception during Guided Review report pull-to-refresh.\n\n## Error\n\n```text\nTypeError: undefined is not an object (evaluating 'job.setNetworkState')\n```\n\n## Expected behavior\n\nPull-to-refresh should refresh the report, or safely stop if the review is no longer available, without crashing.\n\n## Root cause and suggested fix\n\nThis appears to be a backend/internal issue. A separate internal investigation is needed.\n\nThe first-party stack and implementation details are available in the linked Sentry event and Slack investigation; private-repository paths, symbols, and code links are omitted from this public issue. An internal engineer with access to the affected native implementation should handle the investigation and fix.\n\n## Reproduction\n\nNot yet reproduced deterministically. The production exception occurred during Guided Review pull-to-refresh. A callback arriving after review cancellation or completion is a suspected trigger, not a confirmed reproduction sequence.\n\n**Slack thread:** https://expensify.slack.com/archives/C027V2LD9D1/p1797952228060979\n\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022138389855950278350\">https://www.upwork.com/jobs/~022138389855950278350</a></li>\n        <li>Upwork Job ID: 2138389855950278350</li>\n        <li>Last Price Increase: 2026-12-30</li>\n    </ul>\n</details>",
+  "melvin_confiance": "low",
+  "commentaires": [
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-30T21:40:42Z",
+      "texte": "Triggered auto assignment to Contributor-plus team member for initial proposal review - @ahmedGaber93 (`External`)"
+    },
+    {
+      "auteur": "expensify-chore-bot[bot]",
+      "date": "2026-12-30T21:40:47Z",
+      "texte": "Job added to Upwork: https://www.upwork.com/jobs/~022138389855950278350"
+    },
+    {
+      "auteur": "melvin-bot[bot]",
+      "date": "2026-12-30T21:44:01Z",
+      "texte": "> ⚠️ **Preliminary analysis (low confidence)** — the crash mechanism remains unverified.\n\n### Reported behavior\nGuided Review pull-to-refresh crashed on iOS HybridApp with:\n```text\nTypeError: undefined is not an object (evaluating 'job.setNetworkState')\n```\nThe issue reports **1 user / 1 event**, first seen December 21, 2026, on release `new.expensify@9.5.64-6`. These counts have not been independently refreshed.\n\n### Findings\nThe error indicates that `job` was undefined when accessed; it does **not** establish why. A refresh callback arriving after review cancellation or completion is plausible, but missing initialization or another lifecycle failure could produce the same exception.\n\nThe public App source search did not locate the failing implementation. **This appears to be a backend/internal issue. A separate internal investigation is needed.** That routing assessment does not establish a backend service failure.\n\n### Verification blocker\nSentry access was unavailable, so I could not inspect the symbolicated stack or breadcrumbs to establish the sequence of events. There is no confirmed reproduction or verified offending PR.\n\n### Recommended next steps\nAn internal engineer with access to the affected implementation should:\n1. Inspect the [Sentry event](https://expensify.sentry.io/issues/APP-QJ6) and release-matched stack.\n2. Establish whether cancellation/completion actually preceded the failing callback, or whether the job was never initialized.\n3. Reproduce that sequence before selecting a fix.\n\n**No App-side code change is justified by the evidence currently verified.**\n\n<!-- melvin-opencode:623bb1a4-fafc-4953-a869-466a25695bd7 -->\n<!-- melvin-debug: conversation=github-Expensify-App-111692 debug=https://melvinbot.exops.io/debug?conversationId=github-Expensify-App-111692 -->"
+    }
+  ],
+  "raison_suivi": "À préparer : External posé, Melvin low",
+  "enregistre_le": "2026-12-31T01:36:32Z"
+}
