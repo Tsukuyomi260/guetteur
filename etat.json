@@ -7,6 +7,7 @@
     "108552:preparer": "2026-12-02T01:54:42Z",
     "108581:preparer": "2026-12-02T01:54:42Z",
     "108584:preparer": "2026-12-02T01:54:42Z",
+    "108592:jouable": "2026-12-31T16:42:32Z",
     "108592:preparer": "2026-12-02T01:54:42Z",
     "108736:jouable": "2026-12-17T15:29:50Z",
     "108833:preparer": "2026-12-03T22:20:05Z",
@@ -63,6 +64,7 @@
     "110561:preparer": "2026-12-18T19:52:04Z",
     "110615:preparer": "2026-12-19T02:14:10Z",
     "110654:preparer": "2026-12-19T07:58:00Z",
+    "110655:jouable": "2026-12-31T16:42:32Z",
     "110655:preparer": "2026-12-19T07:58:00Z",
     "110656:preparer": "2026-12-19T07:58:00Z",
     "110692:preparer": "2026-12-19T23:52:44Z",
@@ -130,6 +132,7 @@
         "dmkt9",
         "garrettmknight",
         "iwiznia",
+        "luacmartins",
         "mallenexpensify"
       ],
       "ferme": false,
@@ -213,8 +216,8 @@
         "samranahm"
       ],
       "ferme": false,
-      "help_wanted": false,
-      "propositions": 2,
+      "help_wanted": true,
+      "propositions": 10,
       "recommande": false
     },
     "108833": {
@@ -418,7 +421,7 @@
       ],
       "ferme": false,
       "help_wanted": true,
-      "propositions": 12,
+      "propositions": 13,
       "recommande": false
     },
     "110918": {
@@ -427,7 +430,7 @@
       ],
       "ferme": false,
       "help_wanted": true,
-      "propositions": 20,
+      "propositions": 27,
       "recommande": false
     },
     "111074": {
