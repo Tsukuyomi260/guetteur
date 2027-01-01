@@ -2,14 +2,9 @@
   "deja_signale": {
     "101910:preparer": "2026-12-23T21:55:57Z",
     "105153:jouable": "2026-12-17T15:29:50Z",
-    "106265:preparer": "2026-12-02T01:54:42Z",
     "108358:preparer": "2026-12-31T22:15:55Z",
     "108443:preparer": "2026-12-06T17:16:14Z",
-    "108552:preparer": "2026-12-02T01:54:42Z",
-    "108581:preparer": "2026-12-02T01:54:42Z",
-    "108584:preparer": "2026-12-02T01:54:42Z",
     "108592:jouable": "2026-12-31T16:42:32Z",
-    "108592:preparer": "2026-12-02T01:54:42Z",
     "108736:jouable": "2026-12-17T15:29:50Z",
     "108833:preparer": "2026-12-03T22:20:05Z",
     "108846:preparer": "2026-12-03T22:20:05Z",
@@ -514,7 +509,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 0,
+      "propositions": 2,
       "recommande": false
     },
     "111743": {
@@ -523,7 +518,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 0,
+      "propositions": 1,
       "recommande": false
     },
     "111746": {
@@ -541,7 +536,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 0,
+      "propositions": 2,
       "recommande": false
     },
     "111749": {
