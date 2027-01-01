@@ -424,7 +424,7 @@
       ],
       "ferme": false,
       "help_wanted": true,
-      "propositions": 29,
+      "propositions": 31,
       "recommande": false
     },
     "111074": {
@@ -456,24 +456,6 @@
       "ferme": false,
       "help_wanted": false,
       "propositions": 3,
-      "recommande": false
-    },
-    "111588": {
-      "assignes": [
-        "suneox"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 2,
-      "recommande": false
-    },
-    "111589": {
-      "assignes": [
-        "mukhrr"
-      ],
-      "ferme": false,
-      "help_wanted": false,
-      "propositions": 2,
       "recommande": false
     },
     "111692": {
@@ -509,7 +491,7 @@
       ],
       "ferme": false,
       "help_wanted": false,
-      "propositions": 3,
+      "propositions": 4,
       "recommande": false
     },
     "111743": {
